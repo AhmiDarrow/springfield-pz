@@ -1,0 +1,21 @@
+{
+  "name": "gowrow",
+  "kind": "lizard",
+  "rig": "male",
+  "tris": 4186,
+  "verts": 2091,
+  "raw_tris": 4186,
+  "size": [
+    0.3802182078361511,
+    1.1500000953674316,
+    0.16411876678466797
+  ],
+  "height": 0.16411876678466797,
+  "length": 1.1500000953674316,
+  "exports": {
+    "glb": "assets/legends/models/gowrow/gowrow_rigged.glb",
+    "fbx": "assets/legends/models/gowrow/gowrow_rigged.fbx"
+  },
+  "texture": "assets/legends/models/gowrow/gowrow.png",
+  "tex_bytes": 387420
+}

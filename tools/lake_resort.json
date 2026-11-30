@@ -1,0 +1,88 @@
+{
+  "name": "Fellows Lake Lodge & Marina",
+  "notes": [
+    "Read by tools/add_lake_resort.py. Every position is [dx, dy] world tiles from 'anchor' (rects are [dx, dy, w, h]), so moving the whole site is one edit of 'anchor'.",
+    "Site: the north shore of Fellows Lake east of the real marina (OSM 'Fellows Lake Marina Store' at world 59254,35389), on the open lobe between the county road (y 35104-35125) and the lake. Surveyed from the SpringfieldMetro ground bitmap on 2026-11-18: open grass and dirt trails, three small generated sheds near the road, one service road (x 59956-59964) running down to a launch at 59820,35663.",
+    "Buildings are vanilla library entries by id (output/vanilla_library, tools/vanilla_library.py). 'front' rows set the lot edge the front faces on; 'snap' slides a stamp up to 'range' tiles along the named direction to the best water/land fit, for stamps that stand in the water (boathouses).",
+    "Tiles are the ones vanilla uses: asphalt blends_street_01_48/53/54/55 (vanilla car parks), dirt blends_natural_01_64/69/70/71 (vanilla camp and trailer-park tracks), sand blends_natural_01_0-7 (vanilla beach), dock planks floors_interior_tilesandwood_01_41 laid over the water (vanilla docks)."
+  ],
+  "anchor": [59440, 35104],
+  "seed": 1993,
+  "bounds": [-20, -10, 860, 600],
+  "tiles": {
+    "asphalt": ["blends_street_01_48", "blends_street_01_53", "blends_street_01_54", "blends_street_01_55"],
+    "dirt": ["blends_natural_01_64", "blends_natural_01_69", "blends_natural_01_70", "blends_natural_01_71"],
+    "path": ["blends_natural_01_64", "blends_natural_01_69", "blends_natural_01_70", "blends_natural_01_71"],
+    "sand": ["blends_natural_01_0", "blends_natural_01_1", "blends_natural_01_2", "blends_natural_01_3",
+             "blends_natural_01_4", "blends_natural_01_5", "blends_natural_01_6", "blends_natural_01_7"],
+    "plank": "floors_interior_tilesandwood_01_41",
+    "plank_wear": "overlay_grime_floor_01_28"
+  },
+  "buildings": [
+    {"name": "lodge", "role": "lodge", "entry": "33_56_0", "at": [160, 46]},
+    {"name": "restaurant", "role": "restaurant", "entry": "41_41_6", "at": [30, 108]},
+    {"name": "bar and grill", "role": "bar", "entry": "24_24_0", "at": [75, 108]},
+    {"name": "camp store", "role": "camp", "entry": "14_33_2", "at": [290, 160]},
+    {"name": "shower house", "role": "camp", "entry": "32_57_0", "at": [396, 246]},
+    {"name": "campground pavilion", "role": "camp", "entry": "14_22_4", "at": [338, 176]},
+    {"name": "bait and tackle", "role": "marina", "entry": "9_25_1", "at": [545, 481]},
+    {"name": "boathouse west", "role": "marina", "entry": "44_25_0", "at": [88, 268], "snap": {"dir": "S", "range": 16}},
+    {"name": "boathouse east", "role": "marina", "entry": "44_25_1", "at": [112, 268], "snap": {"dir": "S", "range": 16}},
+    {"name": "beach bar", "role": "bar", "entry": "9_57_1", "at": [760, 396]},
+    {"name": "beach pavilion", "role": "beach", "entry": "14_22_4", "at": [712, 401]}
+  ],
+  "rows": [
+    {"name": "cabins north", "role": "cabin", "front": "S", "line": 364, "x0": 50, "pitch": 30,
+     "entries": ["33_56_1", "32_56_4", "33_56_4", "32_56_3", "33_56_1", "32_56_4", "33_56_4"]},
+    {"name": "cabins south", "role": "cabin", "front": "N", "line": 371, "x0": 50, "pitch": 30,
+     "entries": ["33_56_5", "32_56_5", "33_56_6", "32_56_6", "33_56_5", "32_56_5", "33_56_6"]},
+    {"name": "lakefront cabins", "role": "cabin", "front": "N", "line": 441, "x0": 50, "pitch": 30,
+     "entries": ["32_56_6", "33_56_6", "32_56_5", "33_56_5", "32_56_6", "33_56_6", "32_56_5", "33_56_5"]}
+  ],
+  "surfaces": [
+    {"name": "lodge drive", "tile": "asphalt", "rect": [20, 99, 496, 6]},
+    {"name": "lodge parking", "tile": "asphalt", "rect": [160, 107, 100, 38], "stalls": "N", "vehicles": ""},
+    {"name": "restaurant parking", "tile": "asphalt", "rect": [112, 107, 45, 29], "stalls": "N", "vehicles": ""},
+    {"name": "cabin lane", "tile": "dirt", "rect": [30, 366, 486, 4]},
+    {"name": "lakefront link", "tile": "dirt", "rect": [30, 370, 4, 66]},
+    {"name": "lakefront lane", "tile": "dirt", "rect": [30, 436, 300, 4]},
+    {"name": "lodge to cabins path", "tile": "path", "rect": [278, 145, 2, 221]},
+    {"name": "rv loop", "tile": "dirt", "loop": [318, 166, 182, 185], "width": 4},
+    {"name": "rv loop spur", "tile": "dirt", "rect": [500, 256, 16, 4]},
+    {"name": "marina drive", "tile": "dirt", "rect": [526, 381, 4, 95]},
+    {"name": "marina road", "tile": "dirt", "rect": [526, 476, 114, 4]},
+    {"name": "marina parking", "tile": "asphalt", "rect": [575, 481, 60, 27], "stalls": "N", "vehicles": ""},
+    {"name": "beach parking", "tile": "asphalt", "rect": [640, 426, 60, 50], "stalls": "W", "vehicles": ""},
+    {"name": "beach path", "tile": "path", "rect": [700, 470, 10, 2]}
+  ],
+  "rv_pads": {"loop": "rv loop", "length": 10, "width": 4, "pitch": 8, "sides": ["W", "E"], "tile": "dirt", "vehicles": "trailerpark"},
+  "campsites": {"rect": [330, 210, 150, 145], "pitch": 22, "max": 16, "max_side": 7},
+  "piers": [
+    {"name": "marina pier west", "root": [590, 510], "dir": "S", "out": 40, "width": 3, "fingers": 8, "pitch": 6},
+    {"name": "marina pier east", "root": [620, 510], "dir": "S", "out": 34, "width": 3, "fingers": 8, "pitch": 6},
+    {"name": "swim dock", "root": [770, 500], "dir": "S", "out": 14, "width": 2, "fingers": 0, "pitch": 0}
+  ],
+  "beach": {"rect": [705, 436, 125, 124], "depth": 26},
+  "zones": [
+    {"type": "ZombiesType", "name": "HotelRich", "of": "lodge"},
+    {"type": "ZombiesType", "name": "Restaurant", "of": "restaurant"},
+    {"type": "ZombiesType", "name": "Bar", "of": "bar and grill"},
+    {"type": "ZombiesType", "name": "Bar", "of": "beach bar"},
+    {"type": "ZombiesType", "name": "TrailerPark", "rect": [318, 166, 182, 185]},
+    {"type": "TrailerPark", "name": "", "rect": [318, 166, 182, 185]},
+    {"type": "ZombiesType", "name": "Swimmer", "of": "beach"},
+    {"type": "ZoneStory", "name": "Beach", "of": "beach"}
+  ],
+  "density": [
+    {"of": "lodge", "level": 4},
+    {"of": "restaurant", "level": 3},
+    {"of": "bar and grill", "level": 3},
+    {"of": "beach bar", "level": 3},
+    {"of": "beach", "level": 3},
+    {"of": "cabins north", "level": 2},
+    {"of": "cabins south", "level": 2},
+    {"of": "lakefront cabins", "level": 2},
+    {"rect": [318, 166, 182, 185], "level": 2},
+    {"of": "bait and tackle", "level": 2}
+  ]
+}

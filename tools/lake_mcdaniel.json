@@ -1,0 +1,75 @@
+{
+  "name": "McDaniel Lake Fish Camp",
+  "picture": "fishcamp_plan.png",
+  "notes": [
+    "Read by tools/add_lake_resort.py with the other tools/lake_*.json sites. Every position is [dx, dy] world tiles from 'anchor' (rects are [dx, dy, w, h]).",
+    "Site: the east shore of McDaniel Lake's main basin, where the wooded bank (world 50440-50600, 37380-37470) runs down to the widest water on the lake; the cove at 50560-50660, 37330-37385 gives a second, sheltered shore. Surveyed from the SpringfieldMetro ground and vegetation bitmaps and the preview on 2026-11-18: the rest of the lake is narrow arms between wooded banks, and no road reaches the water here. The nearest county road runs north-south at x 50864-50869; the camp brings its own gravel road 400 tiles west from it, across an open meadow and down through the trees to a concrete boat ramp at the water.",
+    "Buildings are vanilla library entries: bait shop 47_26_9 (vanilla's own 'fishing' shack, dirt yard), camp store 14_22_2 (a country general store with the owner's rooms), four one-room bunk cabins of the vanilla camp row 18_30 (six bunks each) and a rental cabin 27_33_0 (vanilla's camp cabin with its picnic table and log piles).",
+    "Tiles are the ones vanilla uses: gravel blends_street_01_80/85/86/87 (vanilla's rural gravel drives and yards), dirt blends_natural_01_64/69/70/71 (vanilla camp tracks), concrete slab blends_street_01_96/101/102/103 for the boat ramp, dock planks floors_interior_tilesandwood_01_41 over the water.",
+    "Props are vanilla object tiles placed whole: picnic tables camping_01_8-15 (the tables of vanilla's campsites), and a fish-cleaning bench made of vanilla outdoor pieces, since vanilla has no single fish-cleaning object: a wood-top workbench (location_business_machinery_01_16/17), an industrial sink (fixtures_sinks_01_5), a rain collector barrel (carpentry_02_52) and a green garbage bin (trashcontainers_01_17).",
+    "Zones: ZombiesType TrailerPark over the camp (rednecks, retirees, veterans: the fish camp regulars) and Survivalist over the tent sites (survivalists and hunters); ZoneStory Lake on the bank by the launch (vanilla's Lake stories: fishing trips with their Fisherman, pickup and cooler, BBQs, van camps) and ZoneStory Forest over the tent sites (vanilla's camp stories). Car stalls are ParkingStall '' (parkingstall); the trailer spaces are ParkingStall 'farm', vanilla's only vehicle zone that spawns trailers with pickups."
+  ],
+  "anchor": [50400, 37330],
+  "seed": 1993,
+  "bounds": [0, 0, 480, 270],
+  "tiles": {
+    "gravel": ["blends_street_01_80", "blends_street_01_85", "blends_street_01_86", "blends_street_01_87"],
+    "dirt": ["blends_natural_01_64", "blends_natural_01_69", "blends_natural_01_70", "blends_natural_01_71"],
+    "path": ["blends_natural_01_64", "blends_natural_01_69", "blends_natural_01_70", "blends_natural_01_71"],
+    "concrete": ["blends_street_01_96", "blends_street_01_101", "blends_street_01_102", "blends_street_01_103"],
+    "sand": ["blends_natural_01_0", "blends_natural_01_5", "blends_natural_01_6", "blends_natural_01_7"],
+    "plank": "floors_interior_tilesandwood_01_41",
+    "plank_wear": "overlay_grime_floor_01_28"
+  },
+  "buildings": [
+    {"name": "bait shop", "role": "bait", "entry": "47_26_9", "at": [84, 144]},
+    {"name": "camp store", "role": "store", "entry": "14_22_2", "at": [212, 140]},
+    {"name": "rental cabin", "role": "cabin", "entry": "27_33_0", "at": [210, 70]}
+  ],
+  "rows": [
+    {"name": "bunk cabins", "role": "cabin", "front": "S", "line": 135, "x0": 100, "pitch": 24,
+     "entries": ["18_30_0", "18_30_2", "18_30_4", "18_30_7"]}
+  ],
+  "surfaces": [
+    {"name": "fish camp road", "tile": "gravel", "rect": [70, 136, 397, 4]},
+    {"name": "boat ramp", "tile": "concrete", "rect": [54, 132, 24, 10], "ramp": true},
+    {"name": "camp parking", "tile": "gravel", "rect": [116, 140, 40, 21], "stalls": "N", "vehicles": ""},
+    {"name": "trailer spaces", "tile": "gravel", "rect": [160, 140, 40, 18], "stalls": "W", "aisle": 0, "vehicles": "farm"},
+    {"name": "cove path", "tile": "path", "rect": [202, 44, 2, 92]},
+    {"name": "rental cabin spur", "tile": "path", "rect": [204, 89, 10, 2]},
+    {"name": "tent path", "tile": "path", "rect": [120, 161, 2, 49]},
+    {"name": "tent lane", "tile": "path", "rect": [40, 208, 82, 2]}
+  ],
+  "piers": [
+    {"name": "launch dock", "root": [78, 142], "dir": "W", "out": 18, "width": 2, "fingers": 0, "pitch": 0},
+    {"name": "cove fishing dock", "root": [202, 110], "dir": "N", "out": 14, "width": 3, "fingers": 3, "pitch": 5}
+  ],
+  "campsites": {"rect": [24, 176, 150, 80], "pitch": 21, "max": 10, "max_side": 7,
+                "need": ["camping_01_0", "camping_01_1", "camping_01_2", "camping_01_3", "camping_01_4", "camping_01_5", "camping_01_6"]},
+  "kits": {
+    "picnic table S": [[0, 0, ["camping_01_9"]], [0, 1, ["camping_01_8"]], [1, 0, ["camping_01_11"]], [1, 1, ["camping_01_10"]]],
+    "picnic table E": [[0, 0, ["camping_01_15"]], [0, 1, ["camping_01_12"]], [1, 0, ["camping_01_14"]], [1, 1, ["camping_01_13"]]],
+    "fish-cleaning bench": [[0, 0, ["trashcontainers_01_17"]], [1, 0, ["location_business_machinery_01_16"]],
+                            [2, 0, ["location_business_machinery_01_17"]], [3, 0, ["fixtures_sinks_01_5"]],
+                            [4, 0, ["carpentry_02_52"]]]
+  },
+  "props": [
+    {"name": "fish-cleaning bench", "kit": "fish-cleaning bench", "at": [52, 146], "group": "launch"},
+    {"name": "launch table 1", "kit": "picnic table S", "at": [60, 151], "group": "launch"},
+    {"name": "launch table 2", "kit": "picnic table S", "at": [66, 151], "group": "launch"},
+    {"name": "launch table 3", "kit": "picnic table E", "at": [62, 157], "group": "launch"},
+    {"name": "cove table 1", "kit": "picnic table E", "at": [195, 66], "group": "cove"},
+    {"name": "cove table 2", "kit": "picnic table E", "at": [195, 72], "group": "cove"},
+    {"name": "store table", "kit": "picnic table S", "at": [204, 166], "group": "store"}
+  ],
+  "zones": [
+    {"type": "ZombiesType", "name": "TrailerPark", "rect": [40, 60, 240, 115]},
+    {"type": "ZombiesType", "name": "Survivalist", "rect": [20, 175, 160, 80]},
+    {"type": "ZoneStory", "name": "Lake", "rect": [40, 150, 40, 30]},
+    {"type": "ZoneStory", "name": "Forest", "rect": [20, 175, 160, 80]}
+  ],
+  "density": [
+    {"rect": [40, 60, 240, 115], "level": 2},
+    {"rect": [20, 175, 160, 80], "level": 2}
+  ]
+}

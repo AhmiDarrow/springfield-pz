@@ -1,0 +1,21 @@
+{
+  "name": "graft",
+  "kind": "human",
+  "rig": "male",
+  "tris": 3861,
+  "verts": 2110,
+  "raw_tris": 3861,
+  "size": [
+    0.9615384340286255,
+    0.20118173956871033,
+    0.9807000160217285
+  ],
+  "height": 0.9807000160217285,
+  "length": 0.9615384340286255,
+  "exports": {
+    "glb": "assets/legends/models/graft/graft_rigged.glb",
+    "fbx": "assets/legends/models/graft/graft_rigged.fbx"
+  },
+  "texture": "assets/legends/models/graft/graft.png",
+  "tex_bytes": 426532
+}

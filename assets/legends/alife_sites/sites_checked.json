@@ -1,0 +1,2831 @@
+[
+ {
+  "town": "Willard",
+  "start": 1,
+  "spawn": [
+   39748,
+   41104
+  ],
+  "x": 39658,
+  "y": 41093,
+  "heading": 0,
+  "len": 120,
+  "width": 7,
+  "street": "East Hughes Road",
+  "d": 91,
+  "startTiles": [
+   "blends_street_01_69"
+  ],
+  "good": 31,
+  "total": 31,
+  "bad": []
+ },
+ {
+  "town": "Willard",
+  "start": 1,
+  "spawn": [
+   39748,
+   41104
+  ],
+  "x": 39764,
+  "y": 41015,
+  "heading": 90,
+  "len": 78,
+  "width": 7,
+  "street": "South Miller Road",
+  "d": 90,
+  "startTiles": [
+   "blends_street_01_71",
+   "street_trafficlines_01_16"
+  ],
+  "good": 20,
+  "total": 20,
+  "bad": []
+ },
+ {
+  "town": "Willard",
+  "start": 2,
+  "spawn": [
+   39051,
+   42264
+  ],
+  "x": 39140,
+  "y": 42260,
+  "heading": 180,
+  "len": 120,
+  "width": 4,
+  "street": "Matterdale Lane",
+  "d": 89,
+  "startTiles": [
+   "floors_interior_carpet_01_1",
+   "furniture_bedding_01_78"
+  ],
+  "good": 4,
+  "total": 31,
+  "bad": [
+   [
+    0,
+    [
+     "floors_interior_carpet_01_1",
+     "furniture_bedding_01_78"
+    ]
+   ],
+   [
+    4,
+    [
+     "blends_natural_01_22"
+    ]
+   ],
+   [
+    8,
+    [
+     "blends_natural_01_23"
+    ]
+   ],
+   [
+    12,
+    [
+     "blends_natural_01_21"
+    ]
+   ]
+  ]
+ },
+ {
+  "town": "Willard",
+  "start": 2,
+  "spawn": [
+   39051,
+   42264
+  ],
+  "x": 39061,
+  "y": 42176,
+  "heading": 90,
+  "len": 93,
+  "width": 6,
+  "street": "North Farm Road 89",
+  "d": 89,
+  "startTiles": [
+   "blends_street_01_70",
+   "street_trafficlines_01_16"
+  ],
+  "good": 24,
+  "total": 24,
+  "bad": []
+ },
+ {
+  "town": "Willard",
+  "start": 3,
+  "spawn": [
+   40601,
+   42076
+  ],
+  "x": 40643,
+  "y": 41995,
+  "heading": 90,
+  "len": 66,
+  "width": 6,
+  "street": "North Lester Jones Avenue",
+  "d": 91,
+  "startTiles": [
+   "blends_street_01_71",
+   "street_trafficlines_01_16"
+  ],
+  "good": 17,
+  "total": 17,
+  "bad": []
+ },
+ {
+  "town": "Willard",
+  "start": 4,
+  "spawn": [
+   40518,
+   40076
+  ],
+  "x": 40446,
+  "y": 40168,
+  "heading": 0,
+  "len": 120,
+  "width": 7,
+  "street": "West Farm Road 94",
+  "d": 117,
+  "startTiles": [
+   "blends_natural_01_23"
+  ],
+  "good": 1,
+  "total": 31,
+  "bad": [
+   [
+    0,
+    [
+     "blends_natural_01_23"
+    ]
+   ],
+   [
+    4,
+    [
+     "blends_natural_01_23"
+    ]
+   ],
+   [
+    8,
+    [
+     "blends_natural_01_23"
+    ]
+   ],
+   [
+    12,
+    [
+     "blends_natural_01_23"
+    ]
+   ]
+  ]
+ },
+ {
+  "town": "Willard",
+  "start": 4,
+  "spawn": [
+   40518,
+   40076
+  ],
+  "x": 40590,
+  "y": 40168,
+  "heading": 180,
+  "len": 120,
+  "width": 7,
+  "street": "West Farm Road 94",
+  "d": 117,
+  "startTiles": [
+   "blends_natural_01_23",
+   "blends_grassoverlays_01_21"
+  ],
+  "good": 5,
+  "total": 31,
+  "bad": [
+   [
+    0,
+    [
+     "blends_natural_01_23",
+     "blends_grassoverlays_01_21"
+    ]
+   ],
+   [
+    4,
+    [
+     "blends_natural_01_22"
+    ]
+   ],
+   [
+    28,
+    [
+     "blends_natural_01_22"
+    ]
+   ],
+   [
+    32,
+    [
+     "blends_natural_01_21"
+    ]
+   ]
+  ]
+ },
+ {
+  "town": "Willard",
+  "start": 5,
+  "spawn": [
+   39006,
+   40078
+  ],
+  "x": 39112,
+  "y": 40090,
+  "heading": 180,
+  "len": 41,
+  "width": 7,
+  "street": "West Farm Road 68",
+  "d": 107,
+  "startTiles": [
+   "blends_street_01_71",
+   "street_trafficlines_01_18"
+  ],
+  "good": 11,
+  "total": 11,
+  "bad": []
+ },
+ {
+  "town": "Willard",
+  "start": 6,
+  "spawn": [
+   40617,
+   41033
+  ],
+  "x": 40581,
+  "y": 40951,
+  "heading": 90,
+  "len": 71,
+  "width": 6,
+  "street": "South Ross Road",
+  "d": 90,
+  "startTiles": [
+   "blends_street_01_64",
+   "street_trafficlines_01_16"
+  ],
+  "good": 18,
+  "total": 18,
+  "bad": []
+ },
+ {
+  "town": "Willard",
+  "start": 6,
+  "spawn": [
+   40617,
+   41033
+  ],
+  "x": 40507,
+  "y": 41044,
+  "heading": 0,
+  "len": 40,
+  "width": 6,
+  "street": "East New Melville Road",
+  "d": 111,
+  "startTiles": [
+   "blends_street_01_64",
+   "street_trafficlines_01_18"
+  ],
+  "good": 11,
+  "total": 11,
+  "bad": []
+ },
+ {
+  "town": "Willard",
+  "start": 7,
+  "spawn": [
+   39811,
+   41892
+  ],
+  "x": 39725,
+  "y": 41865,
+  "heading": 0,
+  "len": 120,
+  "width": 6,
+  "street": "West Farm Road 106",
+  "d": 90,
+  "startTiles": [
+   "blends_street_01_69",
+   "street_trafficlines_01_18"
+  ],
+  "good": 31,
+  "total": 31,
+  "bad": []
+ },
+ {
+  "town": "Willard",
+  "start": 7,
+  "spawn": [
+   39811,
+   41892
+  ],
+  "x": 39898,
+  "y": 41865,
+  "heading": 180,
+  "len": 120,
+  "width": 6,
+  "street": "West Farm Road 106",
+  "d": 91,
+  "startTiles": [
+   "blends_street_01_71",
+   "street_trafficlines_01_18"
+  ],
+  "good": 31,
+  "total": 31,
+  "bad": []
+ },
+ {
+  "town": "Willard",
+  "start": 8,
+  "spawn": [
+   39003,
+   40874
+  ],
+  "x": 39050,
+  "y": 40796,
+  "heading": 90,
+  "len": 72,
+  "width": 6,
+  "street": "West Farm Road 84",
+  "d": 91,
+  "startTiles": [
+   "blends_street_01_69"
+  ],
+  "good": 19,
+  "total": 19,
+  "bad": []
+ },
+ {
+  "town": "Willard",
+  "start": 8,
+  "spawn": [
+   39003,
+   40874
+  ],
+  "x": 39090,
+  "y": 40793,
+  "heading": 180,
+  "len": 40,
+  "width": 6,
+  "street": "West Farm Road 84",
+  "d": 119,
+  "startTiles": [
+   "blends_street_01_64",
+   "street_trafficlines_01_18"
+  ],
+  "good": 11,
+  "total": 11,
+  "bad": []
+ },
+ {
+  "town": "Republic",
+  "start": 1,
+  "spawn": [
+   39504,
+   43994
+  ],
+  "x": 39529,
+  "y": 44074,
+  "heading": 270,
+  "len": 120,
+  "width": 6,
+  "street": "North Pine Avenue",
+  "d": 84,
+  "startTiles": [
+   "blends_street_01_96",
+   "blends_natural_01_29",
+   "blends_natural_01_30"
+  ],
+  "good": 25,
+  "total": 31,
+  "bad": [
+   [
+    88,
+    [
+     "blends_natural_01_21"
+    ]
+   ],
+   [
+    96,
+    [
+     "blends_natural_01_32",
+     "walls_exterior_house_01_52",
+     "walls_detailing_01_5"
+    ]
+   ],
+   [
+    104,
+    [
+     "blends_natural_02_6"
+    ]
+   ],
+   [
+    108,
+    [
+     "blends_natural_02_5"
+    ]
+   ]
+  ]
+ },
+ {
+  "town": "Republic",
+  "start": 1,
+  "spawn": [
+   39504,
+   43994
+  ],
+  "x": 39436,
+  "y": 43936,
+  "heading": 0,
+  "len": 93,
+  "width": 6,
+  "street": "Spruce Street",
+  "d": 89,
+  "startTiles": [
+   "blends_natural_01_16"
+  ],
+  "good": 8,
+  "total": 24,
+  "bad": [
+   [
+    0,
+    [
+     "blends_natural_01_16"
+    ]
+   ],
+   [
+    4,
+    [
+     "blends_natural_01_22"
+    ]
+   ],
+   [
+    8,
+    [
+     "blends_natural_01_16"
+    ]
+   ],
+   [
+    12,
+    [
+     "blends_natural_01_22"
+    ]
+   ]
+  ]
+ },
+ {
+  "town": "Republic",
+  "start": 2,
+  "spawn": [
+   40544,
+   42623
+  ],
+  "x": 40571,
+  "y": 42709,
+  "heading": 270,
+  "len": 104,
+  "width": 7,
+  "street": "South Haseltine Road",
+  "d": 90,
+  "startTiles": [
+   "blends_street_01_71"
+  ],
+  "good": 27,
+  "total": 27,
+  "bad": []
+ },
+ {
+  "town": "Republic",
+  "start": 2,
+  "spawn": [
+   40544,
+   42623
+  ],
+  "x": 40457,
+  "y": 42596,
+  "heading": 0,
+  "len": 84,
+  "width": 7,
+  "street": "West Farm Road 140",
+  "d": 91,
+  "startTiles": [
+   "blends_street_01_64",
+   "street_trafficlines_01_18"
+  ],
+  "good": 22,
+  "total": 22,
+  "bad": []
+ },
+ {
+  "town": "Republic",
+  "start": 3,
+  "spawn": [
+   40643,
+   45047
+  ],
+  "x": 40544,
+  "y": 44973,
+  "heading": 90,
+  "len": 103,
+  "width": 6,
+  "street": "Hazeltine Road",
+  "d": 124,
+  "startTiles": [
+   "blends_street_01_70",
+   "street_trafficlines_01_16"
+  ],
+  "good": 26,
+  "total": 26,
+  "bad": []
+ },
+ {
+  "town": "Republic",
+  "start": 4,
+  "spawn": [
+   38573,
+   42762
+  ],
+  "x": 38658,
+  "y": 42746,
+  "heading": 180,
+  "len": 90,
+  "width": 7,
+  "street": "West Farm Road 144",
+  "d": 86,
+  "startTiles": [
+   "blends_street_01_70",
+   "street_trafficlines_01_18"
+  ],
+  "good": 23,
+  "total": 23,
+  "bad": []
+ },
+ {
+  "town": "Republic",
+  "start": 5,
+  "spawn": [
+   38573,
+   45078
+  ],
+  "x": 38569,
+  "y": 44989,
+  "heading": 90,
+  "len": 98,
+  "width": 7,
+  "street": "North Farm Road 97",
+  "d": 89,
+  "startTiles": [
+   "blends_natural_01_23"
+  ],
+  "good": 1,
+  "total": 25,
+  "bad": [
+   [
+    0,
+    [
+     "blends_natural_01_23"
+    ]
+   ],
+   [
+    4,
+    [
+     "blends_natural_01_22"
+    ]
+   ],
+   [
+    8,
+    [
+     "blends_natural_01_21"
+    ]
+   ],
+   [
+    12,
+    [
+     "blends_natural_01_16"
+    ]
+   ]
+  ]
+ },
+ {
+  "town": "Republic",
+  "start": 5,
+  "spawn": [
+   38573,
+   45078
+  ],
+  "x": 38565,
+  "y": 45167,
+  "heading": 270,
+  "len": 80,
+  "width": 7,
+  "street": "North Farm Road 97",
+  "d": 89,
+  "startTiles": [
+   "blends_natural_01_23",
+   "blends_grassoverlays_01_20"
+  ],
+  "good": 0,
+  "total": 21,
+  "bad": [
+   [
+    0,
+    [
+     "blends_natural_01_23",
+     "blends_grassoverlays_01_20"
+    ]
+   ],
+   [
+    4,
+    [
+     "blends_natural_01_16",
+     "blends_grassoverlays_01_21"
+    ]
+   ],
+   [
+    8,
+    [
+     "blends_natural_01_21",
+     "blends_grassoverlays_01_20"
+    ]
+   ],
+   [
+    12,
+    [
+     "blends_natural_01_23",
+     "blends_grassoverlays_01_16"
+    ]
+   ]
+  ]
+ },
+ {
+  "town": "Republic",
+  "start": 6,
+  "spawn": [
+   40584,
+   43916
+  ],
+  "x": 40495,
+  "y": 43903,
+  "heading": 0,
+  "len": 120,
+  "width": 7,
+  "street": "West Republic Road",
+  "d": 90,
+  "startTiles": [
+   "blends_street_01_37",
+   "street_trafficlines_01_18"
+  ],
+  "good": 31,
+  "total": 31,
+  "bad": []
+ },
+ {
+  "town": "Republic",
+  "start": 6,
+  "spawn": [
+   40584,
+   43916
+  ],
+  "x": 40619,
+  "y": 43999,
+  "heading": 270,
+  "len": 120,
+  "width": 7,
+  "street": "North Farm Road 101",
+  "d": 90,
+  "startTiles": [
+   "blends_natural_01_16"
+  ],
+  "good": 8,
+  "total": 31,
+  "bad": [
+   [
+    0,
+    [
+     "blends_natural_01_16"
+    ]
+   ],
+   [
+    4,
+    [
+     "blends_natural_01_16",
+     "blends_grassoverlays_01_18"
+    ]
+   ],
+   [
+    28,
+    [
+     "blends_natural_01_23"
+    ]
+   ],
+   [
+    32,
+    [
+     "blends_natural_01_21"
+    ]
+   ]
+  ]
+ },
+ {
+  "town": "Republic",
+  "start": 7,
+  "spawn": [
+   39596,
+   45009
+  ],
+  "x": 39684,
+  "y": 44933,
+  "heading": 90,
+  "len": 54,
+  "width": 6,
+  "street": "Double Spring Road",
+  "d": 116,
+  "startTiles": [
+   "blends_street_01_71",
+   "street_trafficlines_01_16"
+  ],
+  "good": 14,
+  "total": 14,
+  "bad": []
+ },
+ {
+  "town": "Republic",
+  "start": 8,
+  "spawn": [
+   39556,
+   42603
+  ],
+  "x": 39595,
+  "y": 42742,
+  "heading": 270,
+  "len": 40,
+  "width": 7,
+  "street": "South Farm Road 97",
+  "d": 144,
+  "startTiles": [
+   "blends_street_01_69",
+   "street_trafficlines_01_16"
+  ],
+  "good": 11,
+  "total": 11,
+  "bad": []
+ },
+ {
+  "town": "Battlefield",
+  "start": 1,
+  "spawn": [
+   41511,
+   61828
+  ],
+  "x": 41426,
+  "y": 61803,
+  "heading": 0,
+  "len": 120,
+  "width": 7,
+  "street": "West Weaver Road",
+  "d": 89,
+  "startTiles": [
+   "blends_street_01_71",
+   "street_trafficlines_01_18"
+  ],
+  "good": 31,
+  "total": 31,
+  "bad": []
+ },
+ {
+  "town": "Battlefield",
+  "start": 1,
+  "spawn": [
+   41511,
+   61828
+  ],
+  "x": 41598,
+  "y": 61802,
+  "heading": 180,
+  "len": 48,
+  "width": 7,
+  "street": "West Weaver Road",
+  "d": 91,
+  "startTiles": [
+   "blends_street_01_69",
+   "street_trafficlines_01_18"
+  ],
+  "good": 13,
+  "total": 13,
+  "bad": []
+ },
+ {
+  "town": "Battlefield",
+  "start": 2,
+  "spawn": [
+   41791,
+   61288
+  ],
+  "x": 41754,
+  "y": 61371,
+  "heading": 270,
+  "len": 52,
+  "width": 6,
+  "street": "South el Salvador Avenue",
+  "d": 91,
+  "startTiles": [
+   "blends_street_01_64",
+   "street_trafficlines_01_16"
+  ],
+  "good": 14,
+  "total": 14,
+  "bad": []
+ },
+ {
+  "town": "Battlefield",
+  "start": 2,
+  "spawn": [
+   41791,
+   61288
+  ],
+  "x": 41699,
+  "y": 61308,
+  "heading": 0,
+  "len": 41,
+  "width": 6,
+  "street": "West el Castile Street",
+  "d": 94,
+  "startTiles": [
+   "blends_street_01_70",
+   "street_trafficlines_01_18"
+  ],
+  "good": 11,
+  "total": 11,
+  "bad": []
+ },
+ {
+  "town": "Battlefield",
+  "start": 3,
+  "spawn": [
+   41021,
+   61513
+  ],
+  "x": 41078,
+  "y": 61444,
+  "heading": 90,
+  "len": 55,
+  "width": 7,
+  "street": "South Farm Road 174",
+  "d": 89,
+  "startTiles": [
+   "blends_street_01_69",
+   "street_trafficlines_01_16"
+  ],
+  "good": 14,
+  "total": 14,
+  "bad": []
+ },
+ {
+  "town": "Battlefield",
+  "start": 3,
+  "spawn": [
+   41021,
+   61513
+  ],
+  "x": 41078,
+  "y": 61402,
+  "heading": 90,
+  "len": 97,
+  "width": 7,
+  "street": "South Farm Road 174",
+  "d": 125,
+  "startTiles": [
+   "blends_street_01_71",
+   "street_trafficlines_01_16"
+  ],
+  "good": 25,
+  "total": 25,
+  "bad": []
+ },
+ {
+  "town": "Battlefield",
+  "start": 4,
+  "spawn": [
+   41070,
+   62178
+  ],
+  "x": 41222,
+  "y": 62131,
+  "heading": 180,
+  "len": 40,
+  "width": 6,
+  "street": "West Cloverleaf Terrace",
+  "d": 159,
+  "startTiles": [
+   "blends_street_01_70",
+   "street_trafficlines_01_18"
+  ],
+  "good": 11,
+  "total": 11,
+  "bad": []
+ },
+ {
+  "town": "Battlefield",
+  "start": 5,
+  "spawn": [
+   41674,
+   62239
+  ],
+  "x": 41672,
+  "y": 62150,
+  "heading": 90,
+  "len": 79,
+  "width": 6,
+  "street": "South Winsor Drive",
+  "d": 89,
+  "startTiles": [
+   "blends_street_01_70",
+   "street_trafficlines_01_16"
+  ],
+  "good": 20,
+  "total": 20,
+  "bad": []
+ },
+ {
+  "town": "Battlefield",
+  "start": 5,
+  "spawn": [
+   41674,
+   62239
+  ],
+  "x": 41633,
+  "y": 62159,
+  "heading": 90,
+  "len": 70,
+  "width": 6,
+  "street": "South Eldon Drive",
+  "d": 90,
+  "startTiles": [
+   "blends_street_01_69",
+   "street_trafficlines_01_16"
+  ],
+  "good": 18,
+  "total": 18,
+  "bad": []
+ },
+ {
+  "town": "Battlefield",
+  "start": 6,
+  "spawn": [
+   41363,
+   61315
+  ],
+  "x": 41383,
+  "y": 61403,
+  "heading": 270,
+  "len": 99,
+  "width": 7,
+  "street": "South Farm Road 123",
+  "d": 90,
+  "startTiles": [
+   "blends_street_01_71",
+   "street_trafficlines_01_16"
+  ],
+  "good": 25,
+  "total": 25,
+  "bad": []
+ },
+ {
+  "town": "Battlefield",
+  "start": 6,
+  "spawn": [
+   41363,
+   61315
+  ],
+  "x": 41434,
+  "y": 61370,
+  "heading": 180,
+  "len": 51,
+  "width": 7,
+  "street": "Wilson Creek Marketplace Road",
+  "d": 90,
+  "startTiles": [
+   "blends_street_01_39"
+  ],
+  "good": 13,
+  "total": 13,
+  "bad": []
+ },
+ {
+  "town": "Battlefield",
+  "start": 7,
+  "spawn": [
+   41163,
+   61824
+  ],
+  "x": 41252,
+  "y": 61803,
+  "heading": 180,
+  "len": 120,
+  "width": 7,
+  "street": "West Coach Drive",
+  "d": 91,
+  "startTiles": [
+   "blends_street_01_64",
+   "street_trafficlines_01_18"
+  ],
+  "good": 31,
+  "total": 31,
+  "bad": []
+ },
+ {
+  "town": "Battlefield",
+  "start": 7,
+  "spawn": [
+   41163,
+   61824
+  ],
+  "x": 41131,
+  "y": 61740,
+  "heading": 90,
+  "len": 63,
+  "width": 6,
+  "street": "South Butterfield Place",
+  "d": 90,
+  "startTiles": [
+   "blends_street_01_64",
+   "street_trafficlines_01_16"
+  ],
+  "good": 16,
+  "total": 16,
+  "bad": []
+ },
+ {
+  "town": "Battlefield",
+  "start": 8,
+  "spawn": [
+   41773,
+   61615
+  ],
+  "x": 41685,
+  "y": 61596,
+  "heading": 0,
+  "len": 108,
+  "width": 6,
+  "street": "West Sexton Street",
+  "d": 90,
+  "startTiles": [
+   "blends_street_01_71",
+   "street_trafficlines_01_18"
+  ],
+  "good": 28,
+  "total": 28,
+  "bad": []
+ },
+ {
+  "town": "Battlefield",
+  "start": 8,
+  "spawn": [
+   41773,
+   61615
+  ],
+  "x": 41754,
+  "y": 61694,
+  "heading": 315,
+  "len": 53,
+  "width": 6,
+  "street": "South Ridgecrest Drive",
+  "d": 81,
+  "startTiles": [
+   "blends_street_01_69",
+   "street_trafficlines_01_18"
+  ],
+  "good": 14,
+  "total": 14,
+  "bad": []
+ },
+ {
+  "town": "Nixa",
+  "start": 1,
+  "spawn": [
+   42998,
+   62138
+  ],
+  "x": 42989,
+  "y": 62228,
+  "heading": 270,
+  "len": 69,
+  "width": 6,
+  "street": "New Street",
+  "d": 90,
+  "startTiles": [
+   "blends_street_01_39"
+  ],
+  "good": 18,
+  "total": 18,
+  "bad": []
+ },
+ {
+  "town": "Nixa",
+  "start": 1,
+  "spawn": [
+   42998,
+   62138
+  ],
+  "x": 43057,
+  "y": 62207,
+  "heading": 270,
+  "len": 109,
+  "width": 11,
+  "street": "North Main Street",
+  "d": 91,
+  "startTiles": [
+   "blends_street_01_64"
+  ],
+  "good": 28,
+  "total": 28,
+  "bad": []
+ },
+ {
+  "town": "Nixa",
+  "start": 3,
+  "spawn": [
+   43721,
+   63153
+  ],
+  "x": 43633,
+  "y": 63140,
+  "heading": 0,
+  "len": 51,
+  "width": 6,
+  "street": "McLean Road",
+  "d": 89,
+  "startTiles": [
+   "blends_street_01_70",
+   "street_trafficlines_01_18"
+  ],
+  "good": 13,
+  "total": 13,
+  "bad": []
+ },
+ {
+  "town": "Nixa",
+  "start": 3,
+  "spawn": [
+   43721,
+   63153
+  ],
+  "x": 43824,
+  "y": 63150,
+  "heading": 135,
+  "len": 44,
+  "width": 6,
+  "street": "McLean Road",
+  "d": 103,
+  "startTiles": [
+   "blends_street_01_70"
+  ],
+  "good": 12,
+  "total": 12,
+  "bad": []
+ },
+ {
+  "town": "Nixa",
+  "start": 4,
+  "spawn": [
+   43769,
+   61230
+  ],
+  "x": 43681,
+  "y": 61254,
+  "heading": 0,
+  "len": 81,
+  "width": 4,
+  "street": "East Lambert Road",
+  "d": 91,
+  "startTiles": [
+   "blends_street_01_39"
+  ],
+  "good": 21,
+  "total": 21,
+  "bad": []
+ },
+ {
+  "town": "Nixa",
+  "start": 4,
+  "spawn": [
+   43769,
+   61230
+  ],
+  "x": 43704,
+  "y": 61294,
+  "heading": 0,
+  "len": 53,
+  "width": 6,
+  "street": "East Wilder Court",
+  "d": 91,
+  "startTiles": [
+   "blends_street_01_71",
+   "street_trafficlines_01_18"
+  ],
+  "good": 14,
+  "total": 14,
+  "bad": []
+ },
+ {
+  "town": "Nixa",
+  "start": 5,
+  "spawn": [
+   42325,
+   61272
+  ],
+  "x": 42344,
+  "y": 61360,
+  "heading": 270,
+  "len": 95,
+  "width": 7,
+  "street": "North Nicholas Road",
+  "d": 90,
+  "startTiles": [
+   "blends_street_01_69",
+   "street_trafficlines_01_16"
+  ],
+  "good": 24,
+  "total": 24,
+  "bad": []
+ },
+ {
+  "town": "Nixa",
+  "start": 6,
+  "spawn": [
+   43879,
+   62145
+  ],
+  "x": 43756,
+  "y": 62193,
+  "heading": 0,
+  "len": 42,
+  "width": 6,
+  "street": "East Lakota Street",
+  "d": 132,
+  "startTiles": [
+   "blends_street_01_64",
+   "street_trafficlines_01_18"
+  ],
+  "good": 11,
+  "total": 11,
+  "bad": []
+ },
+ {
+  "town": "Nixa",
+  "start": 6,
+  "spawn": [
+   43879,
+   62145
+  ],
+  "x": 43767,
+  "y": 62054,
+  "heading": 90,
+  "len": 52,
+  "width": 6,
+  "street": "North Cheyenne Valley Road",
+  "d": 144,
+  "startTiles": [
+   "blends_street_01_70",
+   "street_trafficlines_01_16"
+  ],
+  "good": 14,
+  "total": 14,
+  "bad": []
+ },
+ {
+  "town": "Nixa",
+  "start": 7,
+  "spawn": [
+   42177,
+   62363
+  ],
+  "x": 42303,
+  "y": 62377,
+  "heading": 180,
+  "len": 40,
+  "width": 4,
+  "street": "West Snyder Boulevard",
+  "d": 127,
+  "startTiles": [
+   "blends_street_01_38"
+  ],
+  "good": 11,
+  "total": 11,
+  "bad": []
+ },
+ {
+  "town": "Nixa",
+  "start": 7,
+  "spawn": [
+   42177,
+   62363
+  ],
+  "x": 42260,
+  "y": 62240,
+  "heading": 180,
+  "len": 90,
+  "width": 17,
+  "street": "West Mount Vernon Street",
+  "d": 148,
+  "startTiles": [
+   "blends_street_01_39"
+  ],
+  "good": 23,
+  "total": 23,
+  "bad": []
+ },
+ {
+  "town": "Nixa",
+  "start": 8,
+  "spawn": [
+   42949,
+   62941
+  ],
+  "x": 43039,
+  "y": 62941,
+  "heading": 180,
+  "len": 54,
+  "width": 6,
+  "street": "Longview Drive",
+  "d": 90,
+  "startTiles": [
+   "blends_street_01_64",
+   "street_trafficlines_01_18"
+  ],
+  "good": 14,
+  "total": 14,
+  "bad": []
+ },
+ {
+  "town": "Nixa",
+  "start": 8,
+  "spawn": [
+   42949,
+   62941
+  ],
+  "x": 42964,
+  "y": 63031,
+  "heading": 270,
+  "len": 54,
+  "width": 7,
+  "street": "Massey Boulevard",
+  "d": 91,
+  "startTiles": [
+   "blends_street_01_38",
+   "street_trafficlines_01_16"
+  ],
+  "good": 14,
+  "total": 14,
+  "bad": []
+ },
+ {
+  "town": "Ozark",
+  "start": 1,
+  "spawn": [
+   45075,
+   62422
+  ],
+  "x": 45165,
+  "y": 62435,
+  "heading": 180,
+  "len": 120,
+  "width": 6,
+  "street": "Misty River Road",
+  "d": 91,
+  "startTiles": [
+   "blends_natural_01_48",
+   "blends_grassoverlays_01_66"
+  ],
+  "good": 3,
+  "total": 31,
+  "bad": [
+   [
+    0,
+    [
+     "blends_natural_01_48",
+     "blends_grassoverlays_01_66"
+    ]
+   ],
+   [
+    4,
+    [
+     "blends_natural_01_54",
+     "e_americanlinden_1_2"
+    ]
+   ],
+   [
+    8,
+    [
+     "blends_natural_01_54",
+     "blends_natural_01_29",
+     "blends_grassoverlays_01_66"
+    ]
+   ],
+   [
+    12,
+    [
+     "blends_natural_01_55"
+    ]
+   ]
+  ]
+ },
+ {
+  "town": "Ozark",
+  "start": 1,
+  "spawn": [
+   45075,
+   62422
+  ],
+  "x": 44991,
+  "y": 62391,
+  "heading": 0,
+  "len": 71,
+  "width": 14,
+  "street": "Jackson Street",
+  "d": 90,
+  "startTiles": [
+   "blends_street_01_37",
+   "street_trafficlines_01_18"
+  ],
+  "good": 18,
+  "total": 18,
+  "bad": []
+ },
+ {
+  "town": "Ozark",
+  "start": 2,
+  "spawn": [
+   44511,
+   63797
+  ],
+  "x": 44577,
+  "y": 63723,
+  "heading": 180,
+  "len": 98,
+  "width": 6,
+  "street": "Crabapple Road",
+  "d": 99,
+  "startTiles": [
+   "blends_street_01_69",
+   "street_trafficlines_01_18"
+  ],
+  "good": 25,
+  "total": 25,
+  "bad": []
+ },
+ {
+  "town": "Ozark",
+  "start": 2,
+  "spawn": [
+   44511,
+   63797
+  ],
+  "x": 44518,
+  "y": 63683,
+  "heading": 90,
+  "len": 40,
+  "width": 6,
+  "street": "Hog Creek Road",
+  "d": 114,
+  "startTiles": [
+   "blends_street_01_71",
+   "street_trafficlines_01_16"
+  ],
+  "good": 11,
+  "total": 11,
+  "bad": []
+ },
+ {
+  "town": "Ozark",
+  "start": 3,
+  "spawn": [
+   44452,
+   61311
+  ],
+  "x": 44443,
+  "y": 61402,
+  "heading": 270,
+  "len": 71,
+  "width": 6,
+  "street": "Friebe Road",
+  "d": 91,
+  "startTiles": [
+   "blends_street_01_70",
+   "street_trafficlines_01_16"
+  ],
+  "good": 18,
+  "total": 18,
+  "bad": []
+ },
+ {
+  "town": "Ozark",
+  "start": 3,
+  "spawn": [
+   44452,
+   61311
+  ],
+  "x": 44538,
+  "y": 61338,
+  "heading": 180,
+  "len": 95,
+  "width": 6,
+  "street": "West Westwind Drive",
+  "d": 90,
+  "startTiles": [
+   "blends_street_01_71",
+   "street_trafficlines_01_18"
+  ],
+  "good": 24,
+  "total": 24,
+  "bad": []
+ },
+ {
+  "town": "Ozark",
+  "start": 4,
+  "spawn": [
+   45642,
+   63472
+  ],
+  "x": 45554,
+  "y": 63454,
+  "heading": 0,
+  "len": 89,
+  "width": 6,
+  "street": "Wild Prairie Road",
+  "d": 90,
+  "startTiles": [
+   "blends_street_01_71",
+   "street_trafficlines_01_18"
+  ],
+  "good": 23,
+  "total": 23,
+  "bad": []
+ },
+ {
+  "town": "Ozark",
+  "start": 4,
+  "spawn": [
+   45642,
+   63472
+  ],
+  "x": 45562,
+  "y": 63511,
+  "heading": 0,
+  "len": 120,
+  "width": 6,
+  "street": "Skyline View Lane",
+  "d": 89,
+  "startTiles": [
+   "blends_natural_01_23"
+  ],
+  "good": 0,
+  "total": 31,
+  "bad": [
+   [
+    0,
+    [
+     "blends_natural_01_23"
+    ]
+   ],
+   [
+    4,
+    [
+     "blends_natural_01_23"
+    ]
+   ],
+   [
+    8,
+    [
+     "blends_natural_01_22",
+     "blends_grassoverlays_01_17"
+    ]
+   ],
+   [
+    12,
+    [
+     "blends_natural_01_21",
+     "blends_grassoverlays_01_18"
+    ]
+   ]
+  ]
+ },
+ {
+  "town": "Ozark",
+  "start": 5,
+  "spawn": [
+   45584,
+   61339
+  ],
+  "x": 45506,
+  "y": 61292,
+  "heading": 0,
+  "len": 88,
+  "width": 6,
+  "street": "Southernview Road",
+  "d": 91,
+  "startTiles": [
+   "blends_street_01_71"
+  ],
+  "good": 23,
+  "total": 23,
+  "bad": []
+ },
+ {
+  "town": "Ozark",
+  "start": 5,
+  "spawn": [
+   45584,
+   61339
+  ],
+  "x": 45513,
+  "y": 61427,
+  "heading": 0,
+  "len": 84,
+  "width": 6,
+  "street": "Melton Road",
+  "d": 113,
+  "startTiles": [
+   "blends_street_01_71",
+   "street_trafficlines_01_18"
+  ],
+  "good": 22,
+  "total": 22,
+  "bad": []
+ },
+ {
+  "town": "Ozark",
+  "start": 6,
+  "spawn": [
+   44486,
+   62983
+  ],
+  "x": 44556,
+  "y": 63039,
+  "heading": 180,
+  "len": 92,
+  "width": 6,
+  "street": "Riverdale Road",
+  "d": 90,
+  "startTiles": [
+   "blends_street_01_69",
+   "street_trafficlines_01_18"
+  ],
+  "good": 24,
+  "total": 24,
+  "bad": []
+ },
+ {
+  "town": "Ozark",
+  "start": 7,
+  "spawn": [
+   44446,
+   62046
+  ],
+  "x": 44515,
+  "y": 61959,
+  "heading": 180,
+  "len": 75,
+  "width": 7,
+  "street": "East North Road",
+  "d": 111,
+  "startTiles": [
+   "blends_street_01_71",
+   "street_trafficlines_01_18"
+  ],
+  "good": 19,
+  "total": 19,
+  "bad": []
+ },
+ {
+  "town": "Ozark",
+  "start": 8,
+  "spawn": [
+   45007,
+   61683
+  ],
+  "x": 45084,
+  "y": 61662,
+  "heading": 180,
+  "len": 104,
+  "width": 6,
+  "street": "Cobblefield Way",
+  "d": 80,
+  "startTiles": [
+   "blends_street_01_69"
+  ],
+  "good": 27,
+  "total": 27,
+  "bad": []
+ },
+ {
+  "town": "Ozark",
+  "start": 8,
+  "spawn": [
+   45007,
+   61683
+  ],
+  "x": 44932,
+  "y": 61749,
+  "heading": 270,
+  "len": 69,
+  "width": 6,
+  "street": "North 17th Street",
+  "d": 100,
+  "startTiles": [
+   "blends_street_01_71",
+   "street_trafficlines_01_16"
+  ],
+  "good": 18,
+  "total": 18,
+  "bad": []
+ },
+ {
+  "town": "Rogersville",
+  "start": 1,
+  "spawn": [
+   63569,
+   42174
+  ],
+  "x": 63638,
+  "y": 42117,
+  "heading": 135,
+  "len": 70,
+  "width": 7,
+  "street": "West Old Route 66",
+  "d": 89,
+  "startTiles": [
+   "blends_street_01_54",
+   "blends_natural_01_19",
+   "industry_railroad_01_16"
+  ],
+  "good": 4,
+  "total": 18,
+  "bad": [
+   [
+    4,
+    [
+     "blends_natural_01_22",
+     "blends_grassoverlays_01_20"
+    ]
+   ],
+   [
+    8,
+    [
+     "blends_natural_01_16"
+    ]
+   ],
+   [
+    12,
+    [
+     "blends_natural_01_69"
+    ]
+   ],
+   [
+    20,
+    [
+     "blends_natural_01_22"
+    ]
+   ]
+  ]
+ },
+ {
+  "town": "Rogersville",
+  "start": 1,
+  "spawn": [
+   63569,
+   42174
+  ],
+  "x": 63554,
+  "y": 42262,
+  "heading": 270,
+  "len": 53,
+  "width": 6,
+  "street": "South Farm Road 249",
+  "d": 89,
+  "startTiles": [
+   "blends_street_01_71"
+  ],
+  "good": 14,
+  "total": 14,
+  "bad": []
+ },
+ {
+  "town": "Rogersville",
+  "start": 2,
+  "spawn": [
+   62317,
+   41388
+  ],
+  "x": 62443,
+  "y": 41482,
+  "heading": 270,
+  "len": 56,
+  "width": 6,
+  "street": "South Farm Road 219",
+  "d": 157,
+  "startTiles": [
+   "blends_street_01_70",
+   "street_trafficlines_01_16"
+  ],
+  "good": 15,
+  "total": 15,
+  "bad": []
+ },
+ {
+  "town": "Rogersville",
+  "start": 3,
+  "spawn": [
+   64836,
+   42878
+  ],
+  "x": 64811,
+  "y": 42791,
+  "heading": 90,
+  "len": 40,
+  "width": 6,
+  "street": "Liberty Road",
+  "d": 91,
+  "startTiles": [
+   "blends_street_01_69"
+  ],
+  "good": 11,
+  "total": 11,
+  "bad": []
+ },
+ {
+  "town": "Rogersville",
+  "start": 4,
+  "spawn": [
+   62343,
+   42902
+  ],
+  "x": 62432,
+  "y": 42918,
+  "heading": 180,
+  "len": 108,
+  "width": 7,
+  "street": "East County Line Road",
+  "d": 90,
+  "startTiles": [
+   "blends_street_01_70",
+   "street_trafficlines_01_18"
+  ],
+  "good": 28,
+  "total": 28,
+  "bad": []
+ },
+ {
+  "town": "Rogersville",
+  "start": 5,
+  "spawn": [
+   64541,
+   41306
+  ],
+  "x": 64629,
+  "y": 41324,
+  "heading": 180,
+  "len": 120,
+  "width": 6,
+  "street": "Bobcat Road",
+  "d": 90,
+  "startTiles": [
+   "blends_street_01_64",
+   "street_trafficlines_01_18"
+  ],
+  "good": 31,
+  "total": 31,
+  "bad": []
+ },
+ {
+  "town": "Rogersville",
+  "start": 5,
+  "spawn": [
+   64541,
+   41306
+  ],
+  "x": 64562,
+  "y": 41395,
+  "heading": 270,
+  "len": 48,
+  "width": 6,
+  "street": "White Oak Road",
+  "d": 91,
+  "startTiles": [
+   "blends_street_01_71",
+   "street_trafficlines_01_16"
+  ],
+  "good": 13,
+  "total": 13,
+  "bad": []
+ },
+ {
+  "town": "Rogersville",
+  "start": 6,
+  "spawn": [
+   63241,
+   41338
+  ],
+  "x": 63228,
+  "y": 41427,
+  "heading": 270,
+  "len": 93,
+  "width": 6,
+  "street": "South Farm Road 241",
+  "d": 90,
+  "startTiles": [
+   "blends_street_01_64",
+   "street_trafficlines_01_16"
+  ],
+  "good": 24,
+  "total": 24,
+  "bad": []
+ },
+ {
+  "town": "Rogersville",
+  "start": 6,
+  "spawn": [
+   63241,
+   41338
+  ],
+  "x": 63172,
+  "y": 41418,
+  "heading": 0,
+  "len": 56,
+  "width": 6,
+  "street": "East Wildflower Lane",
+  "d": 106,
+  "startTiles": [
+   "blends_street_01_69",
+   "street_trafficlines_01_18"
+  ],
+  "good": 15,
+  "total": 15,
+  "bad": []
+ },
+ {
+  "town": "Rogersville",
+  "start": 7,
+  "spawn": [
+   64393,
+   42143
+  ],
+  "x": 64304,
+  "y": 42124,
+  "heading": 0,
+  "len": 59,
+  "width": 6,
+  "street": "Indian Grove Lane",
+  "d": 91,
+  "startTiles": [
+   "blends_street_01_64",
+   "street_trafficlines_01_18"
+  ],
+  "good": 15,
+  "total": 15,
+  "bad": []
+ },
+ {
+  "town": "Rogersville",
+  "start": 7,
+  "spawn": [
+   64393,
+   42143
+  ],
+  "x": 64367,
+  "y": 42226,
+  "heading": 270,
+  "len": 53,
+  "width": 6,
+  "street": "Indian Grove Lane",
+  "d": 87,
+  "startTiles": [
+   "blends_street_01_71"
+  ],
+  "good": 14,
+  "total": 14,
+  "bad": []
+ },
+ {
+  "town": "Rogersville",
+  "start": 8,
+  "spawn": [
+   62746,
+   42130
+  ],
+  "x": 62836,
+  "y": 42127,
+  "heading": 180,
+  "len": 78,
+  "width": 6,
+  "street": "East Farm Road 174",
+  "d": 90,
+  "startTiles": [
+   "blends_street_01_71",
+   "street_trafficlines_01_18"
+  ],
+  "good": 20,
+  "total": 20,
+  "bad": []
+ },
+ {
+  "town": "Rogersville",
+  "start": 8,
+  "spawn": [
+   62746,
+   42130
+  ],
+  "x": 62758,
+  "y": 42040,
+  "heading": 90,
+  "len": 86,
+  "width": 6,
+  "street": "South Farm Road 227",
+  "d": 91,
+  "startTiles": [
+   "blends_street_01_71",
+   "street_trafficlines_01_16"
+  ],
+  "good": 22,
+  "total": 22,
+  "bad": []
+ },
+ {
+  "town": "Strafford",
+  "start": 1,
+  "spawn": [
+   63619,
+   40555
+  ],
+  "x": 63521,
+  "y": 40566,
+  "heading": 0,
+  "len": 41,
+  "width": 6,
+  "street": "Chestnut Street",
+  "d": 99,
+  "startTiles": [
+   "blends_street_01_69",
+   "street_trafficlines_01_18"
+  ],
+  "good": 11,
+  "total": 11,
+  "bad": []
+ },
+ {
+  "town": "Strafford",
+  "start": 1,
+  "spawn": [
+   63619,
+   40555
+  ],
+  "x": 63548,
+  "y": 40611,
+  "heading": 0,
+  "len": 40,
+  "width": 6,
+  "street": "East Pine Street",
+  "d": 90,
+  "startTiles": [
+   "blends_street_01_70"
+  ],
+  "good": 11,
+  "total": 11,
+  "bad": []
+ },
+ {
+  "town": "Strafford",
+  "start": 2,
+  "spawn": [
+   62368,
+   41062
+  ],
+  "x": 62440,
+  "y": 40996,
+  "heading": 90,
+  "len": 56,
+  "width": 6,
+  "street": "North Sunny Acres Lane",
+  "d": 98,
+  "startTiles": [
+   "blends_street_01_69",
+   "street_trafficlines_01_16"
+  ],
+  "good": 15,
+  "total": 15,
+  "bad": []
+ },
+ {
+  "town": "Strafford",
+  "start": 3,
+  "spawn": [
+   64747,
+   40172
+  ],
+  "x": 64727,
+  "y": 40260,
+  "heading": 270,
+  "len": 49,
+  "width": 6,
+  "street": "Midwest Lane",
+  "d": 90,
+  "startTiles": [
+   "blends_street_01_71",
+   "street_trafficlines_01_16"
+  ],
+  "good": 13,
+  "total": 13,
+  "bad": []
+ },
+ {
+  "town": "Strafford",
+  "start": 3,
+  "spawn": [
+   64747,
+   40172
+  ],
+  "x": 64675,
+  "y": 40249,
+  "heading": 0,
+  "len": 52,
+  "width": 6,
+  "street": "Georgia Road",
+  "d": 105,
+  "startTiles": [
+   "blends_street_01_64",
+   "street_trafficlines_01_18"
+  ],
+  "good": 14,
+  "total": 14,
+  "bad": []
+ },
+ {
+  "town": "Strafford",
+  "start": 4,
+  "spawn": [
+   62600,
+   39973
+  ],
+  "x": 62582,
+  "y": 39885,
+  "heading": 90,
+  "len": 120,
+  "width": 7,
+  "street": "North Farm Road 205",
+  "d": 90,
+  "startTiles": null,
+  "good": 2,
+  "total": 31,
+  "bad": [
+   [
+    0,
+    []
+   ],
+   [
+    4,
+    []
+   ],
+   [
+    8,
+    []
+   ],
+   [
+    12,
+    []
+   ]
+  ]
+ },
+ {
+  "town": "Strafford",
+  "start": 4,
+  "spawn": [
+   62600,
+   39973
+  ],
+  "x": 62582,
+  "y": 40060,
+  "heading": 270,
+  "len": 120,
+  "width": 7,
+  "street": "North Farm Road 205",
+  "d": 89,
+  "startTiles": [
+   "blends_natural_01_21"
+  ],
+  "good": 2,
+  "total": 31,
+  "bad": [
+   [
+    0,
+    [
+     "blends_natural_01_21"
+    ]
+   ],
+   [
+    4,
+    [
+     "blends_natural_01_21"
+    ]
+   ],
+   [
+    8,
+    [
+     "blends_natural_01_22",
+     "blends_grassoverlays_01_18"
+    ]
+   ],
+   [
+    12,
+    [
+     "blends_natural_01_16"
+    ]
+   ]
+  ]
+ },
+ {
+  "town": "Strafford",
+  "start": 5,
+  "spawn": [
+   64350,
+   41085
+  ],
+  "x": 64333,
+  "y": 40996,
+  "heading": 90,
+  "len": 109,
+  "width": 6,
+  "street": "North Farm Road 249",
+  "d": 91,
+  "startTiles": [
+   "blends_street_01_70",
+   "street_trafficlines_01_16"
+  ],
+  "good": 28,
+  "total": 28,
+  "bad": []
+ },
+ {
+  "town": "Strafford",
+  "start": 6,
+  "spawn": [
+   63098,
+   41028
+  ],
+  "x": 63113,
+  "y": 40939,
+  "heading": 90,
+  "len": 120,
+  "width": 9,
+  "street": "Peachtree Lane",
+  "d": 90,
+  "startTiles": [
+   "blends_street_01_70"
+  ],
+  "good": 31,
+  "total": 31,
+  "bad": []
+ },
+ {
+  "town": "Strafford",
+  "start": 6,
+  "spawn": [
+   63098,
+   41028
+  ],
+  "x": 63188,
+  "y": 40963,
+  "heading": 180,
+  "len": 41,
+  "width": 6,
+  "street": "Cinnabar Ln",
+  "d": 111,
+  "startTiles": [
+   "blends_street_01_70",
+   "street_trafficlines_01_18"
+  ],
+  "good": 11,
+  "total": 11,
+  "bad": []
+ },
+ {
+  "town": "Strafford",
+  "start": 7,
+  "spawn": [
+   64064,
+   40035
+  ],
+  "x": 64026,
+  "y": 40118,
+  "heading": 270,
+  "len": 120,
+  "width": 6,
+  "street": "North Farm Road 243",
+  "d": 91,
+  "startTiles": [
+   "blends_street_01_69",
+   "street_trafficlines_01_16"
+  ],
+  "good": 31,
+  "total": 31,
+  "bad": []
+ },
+ {
+  "town": "Strafford",
+  "start": 7,
+  "spawn": [
+   64064,
+   40035
+  ],
+  "x": 64138,
+  "y": 40087,
+  "heading": 180,
+  "len": 58,
+  "width": 4,
+  "street": "Walnut Hollow Lane",
+  "d": 90,
+  "startTiles": [
+   "blends_street_01_38"
+  ],
+  "good": 15,
+  "total": 15,
+  "bad": []
+ },
+ {
+  "town": "Strafford",
+  "start": 8,
+  "spawn": [
+   63231,
+   40003
+  ],
+  "x": 63214,
+  "y": 40092,
+  "heading": 270,
+  "len": 114,
+  "width": 6,
+  "street": "North Farm Road 223",
+  "d": 91,
+  "startTiles": [
+   "blends_street_01_71",
+   "street_trafficlines_01_16"
+  ],
+  "good": 29,
+  "total": 29,
+  "bad": []
+ },
+ {
+  "town": "Downtown",
+  "start": 1,
+  "spawn": [
+   51751,
+   47493
+  ],
+  "x": 51769,
+  "y": 47573,
+  "heading": 270,
+  "len": 63,
+  "width": 4,
+  "street": "Park Central Square",
+  "d": 82,
+  "startTiles": [
+   "blends_street_01_70"
+  ],
+  "good": 16,
+  "total": 16,
+  "bad": []
+ },
+ {
+  "town": "Downtown",
+  "start": 1,
+  "spawn": [
+   51751,
+   47493
+  ],
+  "x": 51669,
+  "y": 47456,
+  "heading": 0,
+  "len": 45,
+  "width": 11,
+  "street": "West Olive Street",
+  "d": 90,
+  "startTiles": [
+   "blends_street_01_70"
+  ],
+  "good": 12,
+  "total": 12,
+  "bad": []
+ },
+ {
+  "town": "Downtown",
+  "start": 2,
+  "spawn": [
+   51636,
+   47527
+  ],
+  "x": 51556,
+  "y": 47543,
+  "heading": 0,
+  "len": 120,
+  "width": 7,
+  "street": "Park Central West",
+  "d": 82,
+  "startTiles": [
+   "blends_street_01_70"
+  ],
+  "good": 31,
+  "total": 31,
+  "bad": []
+ },
+ {
+  "town": "Downtown",
+  "start": 3,
+  "spawn": [
+   51717,
+   47649
+  ],
+  "x": 51636,
+  "y": 47629,
+  "heading": 0,
+  "len": 96,
+  "width": 11,
+  "street": "West McDaniel Street",
+  "d": 83,
+  "startTiles": [
+   "blends_street_01_71"
+  ],
+  "good": 25,
+  "total": 25,
+  "bad": []
+ },
+ {
+  "town": "Downtown",
+  "start": 3,
+  "spawn": [
+   51717,
+   47649
+  ],
+  "x": 51732,
+  "y": 47737,
+  "heading": 270,
+  "len": 108,
+  "width": 7,
+  "street": "South South Avenue",
+  "d": 89,
+  "startTiles": [
+   "blends_street_01_69",
+   "street_trafficlines_01_16"
+  ],
+  "good": 28,
+  "total": 28,
+  "bad": []
+ },
+ {
+  "town": "Downtown",
+  "start": 4,
+  "spawn": [
+   51684,
+   47444
+  ],
+  "x": 51594,
+  "y": 47456,
+  "heading": 0,
+  "len": 120,
+  "width": 11,
+  "street": "West Olive Street",
+  "d": 91,
+  "startTiles": [
+   "blends_street_01_69",
+   "street_trafficlines_01_18"
+  ],
+  "good": 31,
+  "total": 31,
+  "bad": []
+ },
+ {
+  "town": "Downtown",
+  "start": 4,
+  "spawn": [
+   51684,
+   47444
+  ],
+  "x": 51714,
+  "y": 47358,
+  "heading": 90,
+  "len": 98,
+  "width": 11,
+  "street": "North Boonville Avenue",
+  "d": 91,
+  "startTiles": [
+   "blends_street_01_69"
+  ],
+  "good": 25,
+  "total": 25,
+  "bad": []
+ },
+ {
+  "town": "Downtown",
+  "start": 5,
+  "spawn": [
+   51870,
+   47499
+  ],
+  "x": 51943,
+  "y": 47461,
+  "heading": 180,
+  "len": 63,
+  "width": 7,
+  "street": "East Olive Street",
+  "d": 82,
+  "startTiles": [
+   "blends_street_01_64"
+  ],
+  "good": 16,
+  "total": 16,
+  "bad": []
+ },
+ {
+  "town": "Downtown",
+  "start": 5,
+  "spawn": [
+   51870,
+   47499
+  ],
+  "x": 51942,
+  "y": 47542,
+  "heading": 180,
+  "len": 120,
+  "width": 7,
+  "street": "Park Central East",
+  "d": 84,
+  "startTiles": [
+   "blends_street_01_71"
+  ],
+  "good": 31,
+  "total": 31,
+  "bad": []
+ },
+ {
+  "town": "Downtown",
+  "start": 6,
+  "spawn": [
+   51740,
+   47365
+  ],
+  "x": 51714,
+  "y": 47280,
+  "heading": 90,
+  "len": 120,
+  "width": 11,
+  "street": "North Boonville Avenue",
+  "d": 89,
+  "startTiles": [
+   "blends_street_01_71",
+   "street_trafficlines_01_16"
+  ],
+  "good": 31,
+  "total": 31,
+  "bad": []
+ },
+ {
+  "town": "Downtown",
+  "start": 6,
+  "spawn": [
+   51740,
+   47365
+  ],
+  "x": 51714,
+  "y": 47450,
+  "heading": 270,
+  "len": 120,
+  "width": 11,
+  "street": "North Boonville Avenue",
+  "d": 89,
+  "startTiles": [
+   "blends_street_01_69"
+  ],
+  "good": 31,
+  "total": 31,
+  "bad": []
+ },
+ {
+  "town": "Downtown",
+  "start": 7,
+  "spawn": [
+   51897,
+   47414
+  ],
+  "x": 51943,
+  "y": 47492,
+  "heading": 270,
+  "len": 92,
+  "width": 7,
+  "street": "North Jefferson Avenue",
+  "d": 91,
+  "startTiles": [
+   "blends_street_01_69",
+   "street_trafficlines_01_0"
+  ],
+  "good": 24,
+  "total": 24,
+  "bad": []
+ },
+ {
+  "town": "Downtown",
+  "start": 7,
+  "spawn": [
+   51897,
+   47414
+  ],
+  "x": 51816,
+  "y": 47452,
+  "heading": 0,
+  "len": 55,
+  "width": 7,
+  "street": "East Olive Street",
+  "d": 89,
+  "startTiles": [
+   "blends_street_01_64"
+  ],
+  "good": 14,
+  "total": 14,
+  "bad": []
+ },
+ {
+  "town": "Downtown",
+  "start": 8,
+  "spawn": [
+   51831,
+   47725
+  ],
+  "x": 51817,
+  "y": 47814,
+  "heading": 270,
+  "len": 120,
+  "width": 7,
+  "street": "South Robberson Avenue",
+  "d": 90,
+  "startTiles": [
+   "blends_street_01_69",
+   "blends_street_01_27",
+   "street_trafficlines_01_6"
+  ],
+  "good": 31,
+  "total": 31,
+  "bad": []
+ },
+ {
+  "town": "Downtown",
+  "start": 8,
+  "spawn": [
+   51831,
+   47725
+  ],
+  "x": 51817,
+  "y": 47635,
+  "heading": 90,
+  "len": 120,
+  "width": 7,
+  "street": "South Robberson Avenue",
+  "d": 91,
+  "startTiles": [
+   "blends_street_01_32"
+  ],
+  "good": 31,
+  "total": 31,
+  "bad": []
+ },
+ {
+  "town": "Downtown",
+  "start": 9,
+  "spawn": [
+   51640,
+   47362
+  ],
+  "x": 51556,
+  "y": 47330,
+  "heading": 0,
+  "len": 120,
+  "width": 7,
+  "street": "West Water Street",
+  "d": 90,
+  "startTiles": [
+   "blends_street_01_70"
+  ],
+  "good": 31,
+  "total": 31,
+  "bad": []
+ },
+ {
+  "town": "Downtown",
+  "start": 10,
+  "spawn": [
+   51537,
+   47596
+  ],
+  "x": 51556,
+  "y": 47684,
+  "heading": 270,
+  "len": 120,
+  "width": 17,
+  "street": "South Campbell Avenue",
+  "d": 90,
+  "startTiles": [
+   "blends_street_01_64",
+   "street_trafficlines_01_0"
+  ],
+  "good": 31,
+  "total": 31,
+  "bad": []
+ },
+ {
+  "town": "Downtown",
+  "start": 11,
+  "spawn": [
+   51754,
+   47767
+  ],
+  "x": 51841,
+  "y": 47750,
+  "heading": 180,
+  "len": 109,
+  "width": 7,
+  "street": "East Walnut Street",
+  "d": 89,
+  "startTiles": [
+   "blends_street_01_70",
+   "street_trafficlines_01_18"
+  ],
+  "good": 28,
+  "total": 28,
+  "bad": []
+ },
+ {
+  "town": "Downtown",
+  "start": 11,
+  "spawn": [
+   51754,
+   47767
+  ],
+  "x": 51732,
+  "y": 47680,
+  "heading": 90,
+  "len": 120,
+  "width": 7,
+  "street": "South South Avenue",
+  "d": 90,
+  "startTiles": [
+   "blends_street_01_64",
+   "street_trafficlines_01_16"
+  ],
+  "good": 31,
+  "total": 31,
+  "bad": []
+ },
+ {
+  "town": "Downtown",
+  "start": 12,
+  "spawn": [
+   51849,
+   47346
+  ],
+  "x": 51937,
+  "y": 47330,
+  "heading": 180,
+  "len": 120,
+  "width": 7,
+  "street": "East Water Street",
+  "d": 89,
+  "startTiles": [
+   "blends_street_01_64",
+   "street_trafficlines_01_18"
+  ],
+  "good": 31,
+  "total": 31,
+  "bad": []
+ },
+ {
+  "town": "Downtown",
+  "start": 12,
+  "spawn": [
+   51849,
+   47346
+  ],
+  "x": 51759,
+  "y": 47330,
+  "heading": 0,
+  "len": 120,
+  "width": 7,
+  "street": "East Water Street",
+  "d": 91,
+  "startTiles": [
+   "blends_street_01_71",
+   "street_trafficlines_01_18"
+  ],
+  "good": 31,
+  "total": 31,
+  "bad": []
+ }
+]

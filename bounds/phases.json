@@ -1,0 +1,79 @@
+{
+  "project": "springfield-pz",
+  "city": "Springfield, Missouri, USA",
+  "center": {
+    "lat": 37.2089372,
+    "lon": -93.2924099,
+    "name": "Park Central Square",
+    "source": "USGS/GNIS"
+  },
+  "scale": {
+    "meters_per_tile": 1.0,
+    "rationale": "KnoxMap/knoxify recommended 1:1; matches PZ door/tile ~1m convention",
+    "cell_size_b41_editor": 300,
+    "cell_size_b42_runtime": 256
+  },
+  "phases": {
+    "phase1_square_core": {
+      "description": "Park Central Square + ~2 blocks each way (~600m)",
+      "bbox": {
+        "south": 37.2062423,
+        "west": -93.2957936,
+        "north": 37.2116321,
+        "east": -93.2890262,
+        "width_m": 600,
+        "height_m": 600,
+        "tiles_at_1m": 600,
+        "cells_b42_approx": 2.34
+      },
+      "landmarks": [
+        "Park Central Square",
+        "Heers Building",
+        "History Museum on the Square",
+        "Landers Theatre area"
+      ]
+    },
+    "phase2_downtown_cid": {
+      "description": "Downtown Springfield Association / CID approx (Chestnut Expwy\u2013Elm, Douglas\u2013Kimbrough)",
+      "bbox": {
+        "south": 37.2015,
+        "west": -93.305,
+        "north": 37.2205,
+        "east": -93.28,
+        "note": "Approx DSA bounds; refine against OSM/Google before generate"
+      },
+      "landmarks": [
+        "Park Central Square",
+        "Commercial Street approach",
+        "Jordan Valley Park south edge",
+        "MSU north fringe"
+      ]
+    },
+    "phase3_midtown_cstreet": {
+      "description": "Expand north to Historic Commercial Street + Midtown",
+      "note": "Ring expansion after phase2 playtest"
+    },
+    "phase4_full_city": {
+      "description": "Full Springfield city administrative boundary (Nominatim relation 141244)",
+      "bbox": {
+        "south": 37.0887889,
+        "west": -93.4132228,
+        "north": 37.2769839,
+        "east": -93.1784958,
+        "source": "Nominatim city=Springfield state=Missouri",
+        "tiles_at_1m_approx": "20818x20950",
+        "cells_b42_approx": 6724,
+        "note": "Rust knoxlots backend required (WorldEd pixel cap exceeded)"
+      },
+      "mapName": "SpringfieldMO"
+    }
+  },
+  "target_build": "Project Zomboid Build 42",
+  "generator": "KnoxMap (OSM \u2192 B42 map mod)",
+  "compat": [
+    "vanilla B42",
+    "Project Viewpoint",
+    "ZombieBuddy",
+    "standard map mods"
+  ]
+}

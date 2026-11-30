@@ -1,0 +1,7 @@
+{
+    "Sandbox_SpringfieldMO": "Springfield",
+    "Sandbox_SpringfieldMO_LocalLegends": "Local legends",
+    "Sandbox_SpringfieldMO_LegendHours": "Legend sightings: hours apart",
+    "Sandbox_SpringfieldMO_LegendHours_tooltip": "About how many game hours pass between roaming legends turning up near a player: Howlers at night, Gowrows by day, Ratmen in town at night, and once each the Snawfus and the Blue Man. Lower is more. 0 leaves only the fixed sites.",
+    "Sandbox_SpringfieldMO_LocalLegends_tooltip": "The things the July 1993 News-Leader was joking about. On by default. Off, none of the eight show up: Subject, Graft, Gowrow, Howler, the Kept, Snawfus, the Blue Man, Ratman. Hazmat suits and lab coats are ordinary dead in the bunker either way."
+}

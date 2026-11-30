@@ -1,0 +1,11 @@
+{
+ "task": "01a1de62-fd92-7284-bca5-e4234b6128cf",
+ "asked": {
+  "should_remesh": true,
+  "topology": "triangle",
+  "target_polycount": 3000,
+  "should_texture": true,
+  "enable_pbr": false
+ },
+ "seconds": 57
+}

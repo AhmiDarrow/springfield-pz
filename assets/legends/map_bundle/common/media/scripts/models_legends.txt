@@ -1,0 +1,64 @@
+module SpringfieldLegends
+{
+
+    model Subject
+    {
+        mesh = Skinned/Legends/Subject,
+        static = false,
+        animationsMesh = Human,
+    }
+
+    model Graft
+    {
+        mesh = Skinned/Legends/Graft,
+        static = false,
+        animationsMesh = Human,
+    }
+
+    model Kept
+    {
+        mesh = Skinned/Legends/Kept,
+        static = false,
+        animationsMesh = Human,
+        scale = 1.25,
+    }
+
+    model BlueMan
+    {
+        mesh = Skinned/Legends/BlueMan,
+        static = false,
+        animationsMesh = Human,
+    }
+
+    model Ratman
+    {
+        mesh = Skinned/Legends/Ratman,
+        static = false,
+        animationsMesh = Human,
+        scale = 0.72,
+    }
+
+    model Gowrow
+    {
+        mesh = Skinned/Legends/Gowrow,
+        static = false,
+        animationsMesh = Human,
+    }
+
+    model Howler
+    {
+        mesh = Skinned/Legends/Howler,
+        shader = animalEffect,
+        static = false,
+        animationsMesh = Pig_BoarAndSow,
+        scale = 2.0,
+    }
+
+    model Snawfus
+    {
+        mesh = Skinned/Legends/Snawfus,
+        shader = animalEffect,
+        static = false,
+        animationsMesh = Deer_Stag,
+    }
+}

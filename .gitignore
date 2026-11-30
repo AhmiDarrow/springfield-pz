@@ -1,0 +1,49 @@
+# Generated map binaries (output/ also holds lot backups and samples)
+output/
+mod/**/*.lotpack
+mod/**/*.lotheader
+mod/**/chunkdata_*.bin
+mod/**/bin/
+
+# KnoxMap runtime / downloads
+tools/knoxmap/KnoxMap/output/
+tools/knoxmap/KnoxMap/.venv/
+tools/knoxmap/KnoxMap/venv/
+tools/knoxmap/KnoxMap/tools/bin/
+tools/knoxmap/KnoxMap/tools/Tiles/
+tools/knoxmap/KnoxMap/tools/PZWorldEd*/
+tools/knoxmap/KnoxMap/tools/TileZed*/
+tools/knoxmap/*.zip
+tools/knoxmap/KnoxMap/logs/
+tools/knoxmap/KnoxMap/cache/
+**/__pycache__/
+*.pyc
+
+# Local scratch
+reference/*.png
+reference/*.jpg
+.DS_Store
+Thumbs.db
+
+# Editors, test caches, logs
+.idea/
+.vscode/
+*.swp
+*~
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.log
+
+# Backup files from in-place edits
+*.bak
+*.bak-*
+
+# Vendored generator download
+tools/*.zip
+
+# Compiled Java classes (SpringfieldSave.jar is tracked)
+tools/savebuffer/classes/
+
+# Legends staging scratch
+assets/legends/_stage_*

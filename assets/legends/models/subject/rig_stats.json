@@ -1,0 +1,21 @@
+{
+  "name": "subject",
+  "kind": "human",
+  "rig": "male",
+  "tris": 4209,
+  "verts": 2107,
+  "raw_tris": 4209,
+  "size": [
+    1.0070109367370605,
+    0.18210874497890472,
+    0.9806999564170837
+  ],
+  "height": 0.9806999564170837,
+  "length": 1.0070109367370605,
+  "exports": {
+    "glb": "assets/legends/models/subject/subject_rigged.glb",
+    "fbx": "assets/legends/models/subject/subject_rigged.fbx"
+  },
+  "texture": "assets/legends/models/subject/subject.png",
+  "tex_bytes": 417036
+}

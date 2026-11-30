@@ -1,0 +1,22 @@
+{
+  "name": "blueman",
+  "kind": "human",
+  "rig": "male",
+  "tris": 4200,
+  "verts": 2180,
+  "size": [
+    1.070014238357544,
+    0.2324191927909851,
+    1.0799999237060547
+  ],
+  "height": 1.0799999237060547,
+  "length": 1.070014238357544,
+  "exports": {
+    "glb": "assets/legends/models/blueman/blueman_rigged.glb",
+    "fbx": "assets/legends/models/blueman/blueman_rigged.fbx"
+  },
+  "texture": "assets/legends/models/blueman/blueman.png",
+  "tex_bytes": 250179,
+  "fbx_bytes": 276220,
+  "bones": 36
+}

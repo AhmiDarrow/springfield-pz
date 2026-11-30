@@ -1,0 +1,22 @@
+{
+  "name": "kept",
+  "kind": "human",
+  "rig": "male",
+  "tris": 5789,
+  "verts": 2897,
+  "size": [
+    1.5506536960601807,
+    0.47680503129959106,
+    1.2300000190734863
+  ],
+  "height": 1.2300000190734863,
+  "length": 1.5506536960601807,
+  "exports": {
+    "glb": "assets/legends/models/kept/kept_rigged.glb",
+    "fbx": "assets/legends/models/kept/kept_rigged.fbx"
+  },
+  "texture": "assets/legends/models/kept/kept.png",
+  "tex_bytes": 689732,
+  "fbx_bytes": 346412,
+  "bones": 36
+}

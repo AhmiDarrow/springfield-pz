@@ -1,0 +1,810 @@
+/* Local Legends loot. Written by tools/make_legend_loot.py; edit that, not this. */
+module Base
+{
+    model SGF_Club
+    {
+        mesh = Legends/Loot/SGF_Club,
+        texture = legends/loot/club,
+
+        attachment world
+        {
+            offset = -0.0285 0.2419 -0.0,
+            rotate = -0.0 0.0 0.1866,
+        }
+        attachment Bip01_Prop2
+        {
+            offset = -0.0067 -0.0091 -0.0022,
+            rotate = 0.0 0.0 0.0,
+        }
+    }
+
+    model SGF_ClawKnife
+    {
+        mesh = Legends/Loot/SGF_ClawKnife,
+        texture = legends/loot/claw_knife,
+
+        attachment world
+        {
+            offset = 0.0022 0.115 -0.0089,
+            rotate = 180.0 0.0 180.0,
+        }
+        attachment Bip01_Prop2
+        {
+            offset = -0.0166 -0.0017 0.0064,
+            rotate = 0.0 -82.5857 2.9014,
+        }
+    }
+
+    model SGF_Shackle
+    {
+        mesh = Legends/Loot/SGF_Shackle,
+        texture = legends/loot/shackle,
+
+        attachment world
+        {
+            offset = -0.0285 0.2419 -0.0,
+            rotate = -0.0 0.0 0.1866,
+        }
+        attachment Bip01_Prop2
+        {
+            offset = -0.0067 -0.0091 -0.0022,
+            rotate = 0.0 0.0 0.0,
+        }
+    }
+
+    model SGF_KeptHide
+    {
+        mesh = Legends/Loot/SGF_KeptHide,
+        texture = legends/loot/kept_hide,
+    }
+
+    model SGF_GowrowHide
+    {
+        mesh = Legends/Loot/SGF_GowrowHide,
+        texture = legends/loot/gowrow_hide,
+    }
+
+    model SGF_HowlerPelt
+    {
+        mesh = Legends/Loot/SGF_HowlerPelt,
+        texture = legends/loot/howler_pelt,
+    }
+
+    model SGF_SnawfusHide
+    {
+        mesh = Legends/Loot/SGF_SnawfusHide,
+        texture = legends/loot/snawfus_hide,
+    }
+
+    model SGF_GowrowClaws
+    {
+        mesh = Legends/Loot/SGF_GowrowClaws,
+        texture = legends/loot/gowrow_claws,
+    }
+
+    model SGF_GowrowJaw
+    {
+        mesh = Legends/Loot/SGF_GowrowJaw,
+        texture = legends/loot/gowrow_jaw,
+    }
+
+    model SGF_HowlerHorns
+    {
+        mesh = Legends/Loot/SGF_HowlerHorns,
+        texture = legends/loot/howler_horns,
+    }
+
+    model SGF_SnawfusAntlers
+    {
+        mesh = Legends/Loot/SGF_SnawfusAntlers,
+        texture = legends/loot/snawfus_antlers,
+    }
+
+    model SGF_HoardPouch
+    {
+        mesh = Legends/Loot/SGF_HoardPouch,
+        texture = legends/loot/hoard_pouch,
+    }
+
+    model SGF_SurgicalKit
+    {
+        mesh = Legends/Loot/SGF_SurgicalKit,
+        texture = legends/loot/surgical_kit,
+    }
+
+    item SGF_Club
+    {
+        DisplayCategory = Weapon,
+        ItemType = base:weapon,
+        Weight = 3.4,
+        Icon = SGF_Club,
+        AttachmentType = Shovel,
+        BaseSpeed = 0.82,
+        BreakSound = BaseballBatBreak,
+        Categories = base:blunt,
+        ConditionLowerChanceOneIn = 30,
+        ConditionMax = 22,
+        CriticalChance = 25.0,
+        CritDmgMultiplier = 2.5,
+        DoorDamage = 14,
+        DoorHitSound = BaseballBatHit,
+        DropSound = BaseballBatDrop,
+        EquipSound = BaseballBatEquip,
+        HitAngleMod = -30.0,
+        HitFloorSound = BaseballBatHit,
+        HitSound = BaseballBatHit,
+        IdleAnim = Idle_Weapon2,
+        KnockBackOnNoDeath = true,
+        KnockdownMod = 3.5,
+        MaxDamage = 2.1,
+        MaxHitcount = 2,
+        MaxRange = 1.38,
+        MinAngle = 0.75,
+        MinDamage = 1.3,
+        MinRange = 0.61,
+        MinimumSwingtime = 4.0,
+        PushBackMod = 0.9,
+        RunAnim = Run_Weapon2,
+        SplatBloodOnNoDeath = false,
+        SplatNumber = 1,
+        SubCategory = Swinging,
+        SwingAmountBeforeImpact = 0.02,
+        SwingAnim = Bat,
+        SwingSound = BaseballBatSwing,
+        Swingtime = 4.0,
+        TreeDamage = 2,
+        TwoHandWeapon = true,
+        UnequipSound = BaseballBatUnEquip,
+        WeaponLength = 0.55,
+        WeaponSprite = SGF_Club,
+        Tags = base:isfirefuel;base:repairwithglue;base:repairwithtape,
+        Tooltip = Tooltip_SGF_Club,
+    }
+
+    item SGF_Shackle
+    {
+        DisplayCategory = Weapon,
+        ItemType = base:weapon,
+        Weight = 2.8,
+        Icon = SGF_Shackle,
+        AttachmentType = Shovel,
+        BaseSpeed = 0.9,
+        BreakSound = BaseballBatBreak,
+        Categories = base:blunt,
+        ConditionLowerChanceOneIn = 40,
+        ConditionMax = 30,
+        CriticalChance = 30.0,
+        CritDmgMultiplier = 2.0,
+        DoorDamage = 5,
+        DoorHitSound = BaseballBatHit,
+        DropSound = BaseballBatDrop,
+        EquipSound = BaseballBatEquip,
+        HitAngleMod = -30.0,
+        HitFloorSound = BaseballBatHit,
+        HitSound = BaseballBatHit,
+        IdleAnim = Idle_Weapon2,
+        KnockBackOnNoDeath = true,
+        KnockdownMod = 1.6,
+        MaxDamage = 1.5,
+        MaxHitcount = 2,
+        MaxRange = 1.5,
+        MinAngle = 0.75,
+        MinDamage = 0.7,
+        MinRange = 0.61,
+        MinimumSwingtime = 3.6,
+        PushBackMod = 0.5,
+        RunAnim = Run_Weapon2,
+        SplatBloodOnNoDeath = false,
+        SplatNumber = 1,
+        SubCategory = Swinging,
+        SwingAmountBeforeImpact = 0.02,
+        SwingAnim = Bat,
+        SwingSound = BaseballBatSwing,
+        Swingtime = 3.6,
+        TreeDamage = 1,
+        TwoHandWeapon = false,
+        UnequipSound = BaseballBatUnEquip,
+        WeaponLength = 0.6,
+        WeaponSprite = SGF_Shackle,
+        Tags = base:hasmetal,
+        Tooltip = Tooltip_SGF_Shackle,
+    }
+
+    item SGF_ClawKnife
+    {
+        DisplayCategory = Weapon,
+        ItemType = base:weapon,
+        Weight = 0.5,
+        AimingMod = 0.8,
+        AttachmentType = Knife,
+        BreakSound = HuntingKnifeBreak,
+        Categories = base:smallblade,
+        CloseKillMove = Jaw_Stab,
+        ConditionLowerChanceOneIn = 12,
+        ConditionMax = 8,
+        CritDmgMultiplier = 4.0,
+        CriticalChance = 70.0,
+        DamageCategory = Slash,
+        DamageMakeHole = true,
+        DoorDamage = 1,
+        DoorHitSound = HuntingKnifeHit,
+        DropSound = HuntingKnifeDrop,
+        EquipSound = HuntingKnifeEquip,
+        HitFloorSound = HuntingKnifeHit,
+        HitSound = HuntingKnifeHit,
+        IdleAnim = Idle_Weapon2,
+        ImpactSound = HuntingKnifeHit,
+        IsAimedHandWeapon = true,
+        KnockBackOnNoDeath = false,
+        KnockdownMod = 0.0,
+        MaxDamage = 1.0,
+        MaxHitcount = 1,
+        MaxRange = 0.9,
+        MinAngle = 0.65,
+        MinDamage = 0.5,
+        MinRange = 0.61,
+        MinimumSwingtime = 2.0,
+        PushBackMod = 0.01,
+        RunAnim = Run_Weapon2,
+        SplatBloodOnNoDeath = true,
+        SplatNumber = 4,
+        SubCategory = Stab,
+        SwingAmountBeforeImpact = 0.02,
+        SwingAnim = Stab,
+        SwingSound = HuntingKnifeSwing,
+        Swingtime = 2.0,
+        TreeDamage = 0,
+        UnequipSound = HuntingKnifeUnEquip,
+        WeaponLength = 0.2,
+        Tags = base:cutplant;base:sharpknife;base:butcheranimal;base:killanimal,
+        Icon = SGF_ClawKnife,
+        WeaponSprite = SGF_ClawKnife,
+        Tooltip = Tooltip_SGF_ClawKnife,
+    }
+
+    item SGF_KeptHide_Raw
+    {
+        DisplayCategory = Material,
+        ItemType = base:normal,
+        Weight = 6.0,
+        Icon = SGF_KeptHide,
+        WorldStaticModel = SGF_KeptHide,
+        Tooltip = Tooltip_SGF_KeptHide_Raw,
+    }
+
+    item SGF_KeptHide
+    {
+        DisplayCategory = Material,
+        ItemType = base:normal,
+        Weight = 4.800000000000001,
+        Icon = SGF_KeptHide,
+        WorldStaticModel = SGF_KeptHide,
+        Tags = base:leathercrudetannedmedium,
+        Tooltip = Tooltip_SGF_KeptHide,
+    }
+
+    item SGF_GowrowHide_Raw
+    {
+        DisplayCategory = Material,
+        ItemType = base:normal,
+        Weight = 4.5,
+        Icon = SGF_GowrowHide,
+        WorldStaticModel = SGF_GowrowHide,
+        Tooltip = Tooltip_SGF_GowrowHide_Raw,
+    }
+
+    item SGF_GowrowHide
+    {
+        DisplayCategory = Material,
+        ItemType = base:normal,
+        Weight = 3.6,
+        Icon = SGF_GowrowHide,
+        WorldStaticModel = SGF_GowrowHide,
+        Tags = base:leatherfurtannedmedium,
+        Tooltip = Tooltip_SGF_GowrowHide,
+    }
+
+    item SGF_HowlerPelt_Raw
+    {
+        DisplayCategory = Material,
+        ItemType = base:normal,
+        Weight = 5.0,
+        Icon = SGF_HowlerPelt,
+        WorldStaticModel = SGF_HowlerPelt,
+        Tooltip = Tooltip_SGF_HowlerPelt_Raw,
+    }
+
+    item SGF_HowlerPelt
+    {
+        DisplayCategory = Material,
+        ItemType = base:normal,
+        Weight = 4.0,
+        Icon = SGF_HowlerPelt,
+        WorldStaticModel = SGF_HowlerPelt,
+        Tags = base:leatherfurtannedmedium,
+        Tooltip = Tooltip_SGF_HowlerPelt,
+    }
+
+    item SGF_SnawfusHide_Raw
+    {
+        DisplayCategory = Material,
+        ItemType = base:normal,
+        Weight = 2.5,
+        Icon = SGF_SnawfusHide,
+        WorldStaticModel = SGF_SnawfusHide,
+        Tooltip = Tooltip_SGF_SnawfusHide_Raw,
+    }
+
+    item SGF_SnawfusHide
+    {
+        DisplayCategory = Material,
+        ItemType = base:normal,
+        Weight = 2.0,
+        Icon = SGF_SnawfusHide,
+        WorldStaticModel = SGF_SnawfusHide,
+        Tags = base:leatherfurtannedmedium,
+        Tooltip = Tooltip_SGF_SnawfusHide,
+    }
+
+    item SGF_GowrowClaws
+    {
+        DisplayCategory = Material,
+        ItemType = base:normal,
+        Weight = 0.3,
+        Icon = SGF_GowrowClaws,
+        WorldStaticModel = SGF_GowrowClaws,
+        Tooltip = Tooltip_SGF_GowrowClaws,
+    }
+
+    item SGF_GowrowJaw
+    {
+        DisplayCategory = Junk,
+        ItemType = base:normal,
+        Weight = 2.0,
+        Icon = SGF_GowrowJaw,
+        WorldStaticModel = SGF_GowrowJaw,
+        Tooltip = Tooltip_SGF_GowrowJaw,
+    }
+
+    item SGF_HowlerHorns
+    {
+        DisplayCategory = Junk,
+        ItemType = base:normal,
+        Weight = 1.6,
+        Icon = SGF_HowlerHorns,
+        WorldStaticModel = SGF_HowlerHorns,
+        Tooltip = Tooltip_SGF_HowlerHorns,
+    }
+
+    item SGF_SnawfusAntlers
+    {
+        DisplayCategory = Junk,
+        ItemType = base:normal,
+        Weight = 1.4,
+        Icon = SGF_SnawfusAntlers,
+        WorldStaticModel = SGF_SnawfusAntlers,
+        Tooltip = Tooltip_SGF_SnawfusAntlers,
+    }
+
+    item SGF_Mount_GowrowJaw
+    {
+        DisplayCategory = Furniture,
+        ItemType = base:normal,
+        Weight = 2.6,
+        Icon = SGF_GowrowJaw,
+        WorldStaticModel = SGF_GowrowJaw,
+        Tooltip = Tooltip_SGF_Mount_GowrowJaw,
+    }
+
+    item SGF_Mount_HowlerHorns
+    {
+        DisplayCategory = Furniture,
+        ItemType = base:normal,
+        Weight = 2.6,
+        Icon = SGF_HowlerHorns,
+        WorldStaticModel = SGF_HowlerHorns,
+        Tooltip = Tooltip_SGF_Mount_HowlerHorns,
+    }
+
+    item SGF_Mount_SnawfusAntlers
+    {
+        DisplayCategory = Furniture,
+        ItemType = base:normal,
+        Weight = 2.6,
+        Icon = SGF_SnawfusAntlers,
+        WorldStaticModel = SGF_SnawfusAntlers,
+        Tooltip = Tooltip_SGF_Mount_SnawfusAntlers,
+    }
+
+    item SGF_DogwoodBlossoms
+    {
+        DisplayCategory = FirstAid,
+        ItemType = base:normal,
+        Weight = 0.1,
+        Icon = MashedHerbs,
+        Tooltip = Tooltip_SGF_DogwoodBlossoms,
+    }
+
+    item SGF_Poultice
+    {
+        DisplayCategory = FirstAid,
+        ItemType = base:normal,
+        Weight = 0.2,
+        Icon = MashedHerbs,
+        WorldStaticModel = Poultice,
+        Tooltip = Tooltip_SGF_Poultice,
+    }
+
+    item SGF_HoardPouch
+    {
+        DisplayCategory = Junk,
+        ItemType = base:normal,
+        Weight = 0.4,
+        Icon = SGF_HoardPouch,
+        WorldStaticModel = SGF_HoardPouch,
+        Tooltip = Tooltip_SGF_HoardPouch,
+    }
+
+    item SGF_Wristband
+    {
+        DisplayCategory = Junk,
+        ItemType = base:normal,
+        Weight = 0.01,
+        Icon = SGF_Wristband,
+        Tooltip = Tooltip_SGF_Wristband,
+    }
+
+    item SGF_LabReport
+    {
+        DisplayCategory = Literature,
+        Weight = 0.05,
+        ItemType = base:literature,
+        Icon = Paperwork1,
+        ReadType = newspaper,
+        StaticModel = Paperwork1,
+        WorldStaticModel = Paperwork1,
+        Tags = base:fastread,
+        Tooltip = Tooltip_SGF_LabReport,
+    }
+
+    item SGF_SurgicalKit
+    {
+        DisplayCategory = Container,
+        ItemType = base:container,
+        Weight = 0.8,
+        Icon = SGF_SurgicalKit,
+        CanHaveHoles = false,
+        Capacity = 4,
+        CloseSound = CloseSmallMetalBox,
+        Medical = true,
+        MetalValue = 15.0,
+        OpenSound = OpenSmallMetalBox,
+        PutInSound = StoreItemSmallMetalBox,
+        ReplaceInPrimaryHand = Bag_FirstAidKit_RHand holdingbagright,
+        ReplaceInSecondHand = Bag_FirstAidKit_LHand holdingbagleft,
+        WeightReduction = 50,
+        WorldStaticModel = SGF_SurgicalKit,
+        MaxItemSize = 1.0,
+        Tags = base:neverempty;base:bagsfillexception;base:hasmetal,
+        Tooltip = Tooltip_SGF_SurgicalKit,
+    }
+
+    item SGF_HowlerCloak
+    {
+        DisplayCategory = Clothing,
+        ItemType = base:clothing,
+        Icon = SGF_HowlerPelt,
+        BloodLocation = Shirt;Neck;FullHelmet;ShortsShort,
+        BodyLocation = base:jackethat,
+        ClothingItem = SGF_HowlerCloak,
+        Insulation = 1.0,
+        RunSpeedModifier = 0.86,
+        ScratchDefense = 25,
+        WaterResistance = 0.6,
+        WindResistance = 0.95,
+        WorldStaticModel = Poncho_Ground,
+        BiteDefense = 10,
+        Weight = 4.0,
+        DiscomfortModifier = 0.15,
+        Tooltip = Tooltip_SGF_HowlerCloak,
+    }
+
+    item SGF_GowrowVest
+    {
+        DisplayCategory = ProtectiveGear,
+        ItemType = base:clothing,
+        Icon = SGF_GowrowHide,
+        BiteDefense = 55,
+        BloodLocation = ShirtNoSleeves,
+        BodyLocation = base:torsoextravestbullet,
+        BulletDefense = 0,
+        ClothingItem = SGF_GowrowVest,
+        Insulation = 0.4,
+        ScratchDefense = 80,
+        WindResistance = 0.3,
+        WorldStaticModel = BulletVest_Ground,
+        BreakSound = ArmourBreakKevlar,
+        Weight = 4.5,
+        DiscomfortModifier = 0.3,
+        Tooltip = Tooltip_SGF_GowrowVest,
+    }
+
+    item SGF_KeptPack
+    {
+        DisplayCategory = Bag,
+        ItemType = base:container,
+        Weight = 3.6,
+        Icon = SGF_KeptHide,
+        AttachmentReplacement = Bag,
+        BloodLocation = Bag,
+        CanBeEquipped = base:back,
+        CanHaveHoles = false,
+        Capacity = 30,
+        CloseSound = CloseBag,
+        ClothingItem = SGF_KeptPack,
+        EquipSound = EquipBackpackLarge,
+        OpenSound = OpenBag,
+        PutInSound = PutItemInBag,
+        ReplaceInPrimaryHand = Bag_ALICEpack_RHand holdingbagright,
+        ReplaceInSecondHand = Bag_ALICEpack_LHand holdingbagleft,
+        RunSpeedModifier = 0.9,
+        WeightReduction = 80,
+        WorldStaticModel = ALICE_Pack_Ground,
+        Tags = base:ignorezombiedensity;base:isfirefuel;base:isfiretinder,
+        Tooltip = Tooltip_SGF_KeptPack,
+    }
+
+    craftRecipe SGF_TanKeptHide
+    {
+        timedAction = Making,
+        time = 400,
+        AllowBatchCraft = false,
+        Tags = AnySurfaceCraft,
+        category = Farming,
+        xpAward = Tailoring:6,
+        inputs
+        {
+            item 1 [Base.SGF_KeptHide_Raw],
+            item 1 tags[base:braintan],
+        }
+        outputs
+        {
+            item 1 Base.SGF_KeptHide,
+            item 1 Base.Bowl,
+        }
+    }
+
+    craftRecipe SGF_TanGowrowHide
+    {
+        timedAction = Making,
+        time = 400,
+        AllowBatchCraft = false,
+        Tags = AnySurfaceCraft,
+        category = Farming,
+        xpAward = Tailoring:6,
+        inputs
+        {
+            item 1 [Base.SGF_GowrowHide_Raw],
+            item 1 tags[base:braintan],
+        }
+        outputs
+        {
+            item 1 Base.SGF_GowrowHide,
+            item 1 Base.Bowl,
+        }
+    }
+
+    craftRecipe SGF_TanHowlerPelt
+    {
+        timedAction = Making,
+        time = 400,
+        AllowBatchCraft = false,
+        Tags = AnySurfaceCraft,
+        category = Farming,
+        xpAward = Tailoring:6,
+        inputs
+        {
+            item 1 [Base.SGF_HowlerPelt_Raw],
+            item 1 tags[base:braintan],
+        }
+        outputs
+        {
+            item 1 Base.SGF_HowlerPelt,
+            item 1 Base.Bowl,
+        }
+    }
+
+    craftRecipe SGF_TanSnawfusHide
+    {
+        timedAction = Making,
+        time = 400,
+        AllowBatchCraft = false,
+        Tags = AnySurfaceCraft,
+        category = Farming,
+        xpAward = Tailoring:6,
+        inputs
+        {
+            item 1 [Base.SGF_SnawfusHide_Raw],
+            item 1 tags[base:braintan],
+        }
+        outputs
+        {
+            item 1 Base.SGF_SnawfusHide,
+            item 1 Base.Bowl,
+        }
+    }
+
+    craftRecipe SGF_MountGowrowJaw
+    {
+        timedAction = Making,
+        time = 250,
+        AllowBatchCraft = false,
+        Tags = AnySurfaceCraft,
+        category = Carpentry,
+        SkillRequired = Carving:2,
+        xpAward = Carving:10,
+        inputs
+        {
+            item 1 [Base.SGF_GowrowJaw],
+            item 1 [Base.Plank],
+            item 2 [Base.Nails],
+            item 1 tags[base:clubhammer;base:hammer] mode:keep flags[MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 Base.SGF_Mount_GowrowJaw,
+        }
+    }
+
+    craftRecipe SGF_MountHowlerHorns
+    {
+        timedAction = Making,
+        time = 250,
+        AllowBatchCraft = false,
+        Tags = AnySurfaceCraft,
+        category = Carpentry,
+        SkillRequired = Carving:2,
+        xpAward = Carving:10,
+        inputs
+        {
+            item 1 [Base.SGF_HowlerHorns],
+            item 1 [Base.Plank],
+            item 2 [Base.Nails],
+            item 1 tags[base:clubhammer;base:hammer] mode:keep flags[MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 Base.SGF_Mount_HowlerHorns,
+        }
+    }
+
+    craftRecipe SGF_MountSnawfusAntlers
+    {
+        timedAction = Making,
+        time = 250,
+        AllowBatchCraft = false,
+        Tags = AnySurfaceCraft,
+        category = Carpentry,
+        SkillRequired = Carving:2,
+        xpAward = Carving:10,
+        inputs
+        {
+            item 1 [Base.SGF_SnawfusAntlers],
+            item 1 [Base.Plank],
+            item 2 [Base.Nails],
+            item 1 tags[base:clubhammer;base:hammer] mode:keep flags[MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 Base.SGF_Mount_SnawfusAntlers,
+        }
+    }
+
+    craftRecipe SGF_MakePoultice
+    {
+        timedAction = MixingBowl,
+        time = 120,
+        AllowBatchCraft = false,
+        Tags = AnySurfaceCraft,
+        category = Medical,
+        xpAward = Doctor:10,
+        inputs
+        {
+            item 1 [Base.SGF_DogwoodBlossoms],
+            item 1 [Base.RippedSheets],
+            item 1 [Base.MortarPestle] mode:keep,
+        }
+        outputs
+        {
+            item 2 Base.SGF_Poultice,
+        }
+    }
+
+    craftRecipe SGF_MakeClawKnife
+    {
+        timedAction = CraftWeapon1H,
+        time = 200,
+        AllowBatchCraft = false,
+        Tags = AnySurfaceCraft,
+        category = Weaponry,
+        SkillRequired = Carving:3,
+        xpAward = Carving:15,
+        inputs
+        {
+            item 1 [Base.SGF_GowrowClaws],
+            item 1 [Base.WoodenStick2;Base.TreeBranch2],
+            item 1 [Base.Twine],
+            item 1 tags[base:sharpknife] mode:keep flags[MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 Base.SGF_ClawKnife,
+        }
+    }
+
+    craftRecipe SGF_SewHowlerCloak
+    {
+        timedAction = SewingCloth,
+        time = 600,
+        AllowBatchCraft = false,
+        Tags = AnySurfaceCraft,
+        category = Tailoring,
+        SkillRequired = Tailoring:6,
+        xpAward = Tailoring:40,
+        inputs
+        {
+            item 1 tags[base:sewingneedle;base:awl] mode:keep flags[MayDegradeLight],
+            item 2 [Base.SGF_HowlerPelt],
+            item 3 tags[base:thread;base:twine],
+            item 2 [Base.LeatherStrips],
+        }
+        outputs
+        {
+            item 1 Base.SGF_HowlerCloak,
+        }
+    }
+
+    craftRecipe SGF_SewGowrowVest
+    {
+        timedAction = SewingCloth,
+        time = 600,
+        AllowBatchCraft = false,
+        Tags = AnySurfaceCraft,
+        category = Tailoring,
+        SkillRequired = Tailoring:6,
+        xpAward = Tailoring:40,
+        inputs
+        {
+            item 1 tags[base:sewingneedle;base:awl] mode:keep flags[MayDegradeLight],
+            item 2 [Base.SGF_GowrowHide],
+            item 3 tags[base:thread;base:twine],
+            item 2 [Base.LeatherStrips],
+        }
+        outputs
+        {
+            item 1 Base.SGF_GowrowVest,
+        }
+    }
+
+    craftRecipe SGF_SewKeptPack
+    {
+        timedAction = SewingCloth,
+        time = 600,
+        AllowBatchCraft = false,
+        Tags = AnySurfaceCraft,
+        category = Tailoring,
+        SkillRequired = Tailoring:5,
+        xpAward = Tailoring:40,
+        inputs
+        {
+            item 1 tags[base:sewingneedle;base:awl] mode:keep flags[MayDegradeLight],
+            item 2 [Base.SGF_KeptHide],
+            item 3 tags[base:thread;base:twine],
+            item 2 [Base.LeatherStrips],
+        }
+        outputs
+        {
+            item 1 Base.SGF_KeptPack,
+        }
+    }
+}

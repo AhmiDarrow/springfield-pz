@@ -1,0 +1,616 @@
+{
+ "warp": "discs",
+ "world_offset": [
+  40960,
+  39936
+ ],
+ "town_scale": 0.5,
+ "band": 9.5,
+ "profile": {
+  "kind": "plateau",
+  "ramp_in": 0.1,
+  "ramp_out": 0.2122
+ },
+ "targets": {
+  "aniso_max": 1.35,
+  "sigma_max": 1.25,
+  "tune_margin": 0.0005
+ },
+ "include": 1500.0,
+ "canvas_gap": 100.0,
+ "zone_gap": 100.0,
+ "canvas": [
+  0,
+  0,
+  21000,
+  21000
+ ],
+ "city_bbox": [
+  37.0887889,
+  -93.4132228,
+  37.2769839,
+  -93.1784958
+ ],
+ "city_rotation": 1.3131578246131976,
+ "towns": [
+  {
+   "key": "nixa",
+   "name": "Nixa",
+   "map_name": "SgfNixa",
+   "core_latlon": [
+    37.0076128,
+    -93.3345944,
+    37.0787906,
+    -93.2575144
+   ],
+   "core_canvas": [
+    7299.4,
+    21983.858,
+    14308.883,
+    30014.163
+   ],
+   "centre_latlon": [
+    37.0431,
+    -93.2958
+   ],
+   "centre_canvas": [
+    10825.398,
+    26010.507
+   ],
+   "scale": 0.5,
+   "R": 394,
+   "D": 3743.0,
+   "R_cap": 2000.0,
+   "K_canvas": [
+    10431.398,
+    25616.507,
+    11219.398,
+    26404.507
+   ],
+   "disc_world_box": [
+    51588,
+    65749,
+    51983,
+    66144
+   ],
+   "world_box": [
+    48258,
+    61918,
+    55269,
+    69953
+   ],
+   "world_box_side": "south",
+   "zone_world_box": [
+    47648,
+    61809,
+    55923,
+    70084
+   ]
+  },
+  {
+   "key": "ozark",
+   "name": "Ozark",
+   "map_name": "SgfOzark",
+   "core_latlon": [
+    37.0,
+    -93.2558959,
+    37.0845603,
+    -93.1774084
+   ],
+   "core_canvas": [
+    14280.195,
+    21197.048,
+    21451.992,
+    30719.768
+   ],
+   "centre_latlon": [
+    37.0208,
+    -93.2058
+   ],
+   "centre_canvas": [
+    18878.467,
+    28321.496
+   ],
+   "scale": 0.5,
+   "R": 394,
+   "D": 3743.0,
+   "R_cap": 2000.0,
+   "K_canvas": [
+    18484.467,
+    27927.496,
+    19272.467,
+    28715.496
+   ],
+   "disc_world_box": [
+    59641,
+    68060,
+    60036,
+    68455
+   ],
+   "world_box": [
+    55296,
+    61184,
+    62413,
+    70657
+   ],
+   "world_box_side": "south",
+   "zone_world_box": [
+    55701,
+    64120,
+    63976,
+    72395
+   ]
+  },
+  {
+   "key": "republic",
+   "name": "Republic",
+   "map_name": "SgfRepublic",
+   "core_latlon": [
+    37.0858203,
+    -93.5010654,
+    37.1985164,
+    -93.3835323
+   ],
+   "core_canvas": [
+    -7729.224,
+    8923.065,
+    2935.609,
+    21613.84
+   ],
+   "centre_latlon": [
+    37.1197,
+    -93.4808
+   ],
+   "centre_canvas": [
+    -5774.96,
+    17823.933
+   ],
+   "scale": 0.5,
+   "R": 540,
+   "D": 5130.0,
+   "R_cap": 2000.0,
+   "K_canvas": [
+    -6314.96,
+    17283.933,
+    -5234.96,
+    18363.933
+   ],
+   "disc_world_box": [
+    34915,
+    57489,
+    35456,
+    58030
+   ],
+   "world_box": [
+    33230,
+    48858,
+    40960,
+    61553
+   ],
+   "world_box_side": "west",
+   "zone_world_box": [
+    29515,
+    52089,
+    40856,
+    63430
+   ]
+  },
+  {
+   "key": "willard",
+   "name": "Willard",
+   "map_name": "SgfWillard",
+   "core_latlon": [
+    37.2433271,
+    -93.4585865,
+    37.3230256,
+    -93.3860856
+   ],
+   "core_canvas": [
+    -4209.613,
+    -4883.23,
+    2379.4,
+    4075.655
+   ],
+   "centre_latlon": [
+    37.3047,
+    -93.4289
+   ],
+   "centre_canvas": [
+    -1542.462,
+    -2779.928
+   ],
+   "scale": 0.5,
+   "R": 293,
+   "D": 2783.5,
+   "R_cap": 1500.0,
+   "K_canvas": [
+    -1835.462,
+    -3072.928,
+    -1249.462,
+    -2486.928
+   ],
+   "disc_world_box": [
+    39271,
+    37009,
+    39565,
+    37303
+   ],
+   "world_box": [
+    36750,
+    35050,
+    40960,
+    44013
+   ],
+   "world_box_side": "west",
+   "zone_world_box": [
+    36341,
+    34079,
+    42495,
+    40233
+   ]
+  },
+  {
+   "key": "strafford",
+   "name": "Strafford",
+   "map_name": "SgfStrafford",
+   "core_latlon": [
+    37.2516858,
+    -93.169355,
+    37.2915206,
+    -93.0612933
+   ],
+   "core_canvas": [
+    21484.962,
+    -1980.323,
+    31159.205,
+    2645.736
+   ],
+   "centre_latlon": [
+    37.2692,
+    -93.1175
+   ],
+   "centre_canvas": [
+    26133.77,
+    604.779
+   ],
+   "scale": 0.5,
+   "R": 479,
+   "D": 4550.5,
+   "R_cap": 1200.0,
+   "K_canvas": [
+    25654.77,
+    125.779,
+    26612.77,
+    1083.779
+   ],
+   "disc_world_box": [
+    66854,
+    40301,
+    67334,
+    40781
+   ],
+   "world_box": [
+    62442,
+    37954,
+    72121,
+    42585
+   ],
+   "world_box_side": "east",
+   "zone_world_box": [
+    62064,
+    35511,
+    72124,
+    45571
+   ]
+  },
+  {
+   "key": "rogersville",
+   "name": "Rogersville",
+   "map_name": "SgfRogersville",
+   "core_latlon": [
+    37.0897746,
+    -93.1544097,
+    37.1623593,
+    -93.010693
+   ],
+   "core_canvas": [
+    23114.361,
+    12243.715,
+    36055.002,
+    20575.461
+   ],
+   "centre_latlon": [
+    37.1194,
+    -93.0561
+   ],
+   "centre_canvas": [
+    31947.274,
+    17099.227
+   ],
+   "scale": 0.5,
+   "R": 1033,
+   "D": 9813.5,
+   "R_cap": 1500.0,
+   "K_canvas": [
+    30914.274,
+    16066.227,
+    32980.274,
+    18132.227
+   ],
+   "disc_world_box": [
+    72390,
+    56518,
+    73424,
+    57552
+   ],
+   "world_box": [
+    64078,
+    52182,
+    76629,
+    60505
+   ],
+   "world_box_side": "east",
+   "zone_world_box": [
+    62060,
+    46188,
+    83754,
+    67882
+   ]
+  },
+  {
+   "key": "caverns",
+   "name": "Fantastic Caverns",
+   "map_name": "SgfCaverns",
+   "core_latlon": [
+    37.28273,
+    -93.36634,
+    37.29377,
+    -93.35066
+   ],
+   "core_canvas": [
+    4023.796,
+    -1697.894,
+    5436.846,
+    -446.755
+   ],
+   "K_canvas": [
+    4023.796,
+    -1697.894,
+    5436.846,
+    -446.755
+   ],
+   "scale": 1.0,
+   "fixed": true,
+   "disc_world_box": [
+    44983,
+    38238,
+    46397,
+    39490
+   ],
+   "world_box": [
+    44983,
+    38238,
+    46397,
+    39490
+   ],
+   "world_box_side": null
+  }
+ ],
+ "region_world": [
+  31232,
+  33536,
+  77568,
+  72704
+ ],
+ "region_cells": [
+  122,
+  131,
+  303,
+  284
+ ],
+ "knoxmap_canvas": [
+  46200,
+  39000
+ ],
+ "city_world_box": [
+  40960,
+  39936,
+  61960,
+  60936
+ ],
+ "notes": [
+  "Hard limits, on a 25-tile grid over the whole region (real ground and map tiles): det J > 0.15, largest singular value of J <= 1.25 (no ground stretched beyond 1.25x real size), ratio of singular values <= 1.35. These are the targets the band is tuned to (TARGET_ANISO, TARGET_SIGMA); the previous round's limits were 2.0 / 1.6 (band 2.2 R, smoothstep profile: ratio 1.894, largest 1.508).",
+  "The blueprint's compressed background b = q + k (p - q) cannot meet the ratio limit round a half-size town beside the canvas: beside the canvas b keeps the scale along the edge at 1 and squeezes the scale across it to k, so the band round a town at s = 0.5 must stretch along the edge while it is squeezed across it (round-1 json, k 0.55: ratio up to 33.6, largest singular value 4.2). So the countryside stays 1:1 and each town is a disc round its real centre (the centre stays where it is), half size inside radius R, with a band out to Z = R + D that takes the map back to the identity radially: map radius r g(r), g = s (1/s)^P(t), t = ln(r/R)/ln(Z/R). A radial band has no shear or turn: across it the ground is squeezed round the town (g, 0.5..1) and stretched along the radius (g + r g').",
+  "Profile: the 'plateau' P (metro_warp.Profile): P' is flat over the middle of the band and rises and falls by smoothsteps over its first 0.1 and last 0.2122 (in log radius), so P and the map are C2 with no crease at either edge. The ratio of singular values is 1 + ln 2 P'(t) / ln(Z/R), so a flat P' over a band wide in log radius spreads the shrink evenly and the band widens with the distance from the town; the long outer ramp holds the radial stretch g (1 + ...) down where g nears 1. The ratio and the largest singular value do not depend on R, so they hold over all ground. tune_profile picks the least band (to 0.001) whose best outer ramp keeps both 0.0005 under the targets: D = 9.5 R (Z = 10.500 R), ratio 1.3493, largest 1.2495, smallest 0.500.",
+  "Trade-off (the band against the half-size disc): a band of Z/R in log radius cannot do better than ratio 1 + ln 2 / ln(Z/R) (an ideal flat profile), and the largest singular value needs ln(Z/R) >= 1.1 even with no ratio limit; with C2 ramps the targets need Z = 10.5 R. Republic, Willard, Nixa and Ozark have only 3.2 R of room at their last-round R (the canvas, or each other), where the best profile reaches ratio 1.763 / largest 1.545, so meeting the targets cuts their R (the room is fixed). Even the best possible warp of any kind (the conformal modulus of the ring between the half-size disc and the canvas) cannot get the ratio under about 1.38 at Republic or Willard with last-round R and the centre fixed. The half-size discs are now R = Nixa 394, Ozark 394, Republic 540, Willard 293, Strafford 479, Rogersville 1033 tiles (caps Nixa 2000, Ozark 2000, Republic 2000, Willard 1500, Strafford 1200, Rogersville 1500); make_metro_region.py --tune prints the table (band, ratio, largest, R per town) for narrower bands with bigger discs.",
+  "R per town: its cap (1993 built-up radius), cut so each zone keeps 100 tiles off the canvas (the canvas stays exactly the identity), 100 off every other zone and off the Fantastic Caverns crop; Nixa and Ozark share the room between them in proportion to their caps. Moved buildings are drawn at clip(smallest singular value of J at the centroid, 0.7, 1.0): 0.7 in a town's disc, up to 1.0 (unchanged) off the zones.",
+  "Fantastic Caverns is a fixed crop at scale 1.0 on identity ground (no zone reaches it).",
+  "world_box is the whole town as drawn (spawns, town_at, loot-map crops, town cells): the bounding box of the world tiles that belong to the town on the ground (metro_warp.Region.town_index: its disc, its inner band where weight >= 0.5, and the rest of its 1993 core box), kept on the side of the city canvas that holds most of them with its city-facing edge on the first lot-cell line clear of the city's cells, clipped to the region, and split from an overlapping town box on a lot-cell line (Nixa / Ozark). So the boxes are disjoint from each other and from city_world_box, in tiles and in lot cells, and Region.town_at_world goes by them. disc_world_box is the half-size disc alone; zone_world_box the whole zone. Willard's core wraps the canvas's NW corner: its box is the part west of the canvas, and the part of its core box north of the canvas and east of its west edge counts as the city. checks.world_box gives, per town, the share of its tiles its box holds and how much city ground the box takes in.",
+  "The region is the box round the canvas, each town's image out to 1500 real tiles beyond its 1993 built-up radius (or its disc, if larger) and its real core box, and the Caverns crop, plus 512 tiles; corner snapped down to lot cells. knoxmap_canvas is that box rounded up to whole 300-tile KnoxMap cells, stored explicitly; region_world/region_cells cover the whole KnoxMap canvas, rounded up to whole lot cells: 46.34 x 39.17 km, 181 x 153 lot cells. Its size is set by where the towns really are (Republic 5.8 km west of the canvas, Willard 2.8 km north, Rogersville 11 km east, Ozark 7.3 km south), since the ground between them and the city is 1:1. The zones reach further than the region on the far side of a town (the outer band beyond the drawn ground is real ground that is not drawn).",
+  "nixa: R 468 (cap 2000) so its zone keeps 100 tiles off the canvas",
+  "ozark: R 688 (cap 2000) so its zone keeps 100 tiles off the canvas",
+  "republic: R 540 (cap 2000) so its zone keeps 100 tiles off the canvas",
+  "willard: R 293 (cap 1500) so its zone keeps 100 tiles off the canvas",
+  "strafford: R 479 (cap 1200) so its zone keeps 100 tiles off the canvas",
+  "rogersville: R 1033 (cap 1500) so its zone keeps 100 tiles off the canvas",
+  "nixa and ozark zones would touch (8378 tiles between centres): R 468 -> 394, 688 -> 394",
+  "nixa and ozark world_boxes overlapped; split on world x = 55296"
+ ],
+ "tradeoff": [
+  {
+   "band": 2.2,
+   "ramp_out": 0.3385,
+   "aniso_max": 1.7633,
+   "sigma_max": 1.5452,
+   "tuned": false,
+   "R": {
+    "nixa": 1293,
+    "ozark": 1293,
+    "republic": 1773,
+    "willard": 962,
+    "strafford": 1200,
+    "rogersville": 1500
+   }
+  },
+  {
+   "band": 3.0,
+   "ramp_out": 0.3052,
+   "aniso_max": 1.627,
+   "sigma_max": 1.4479,
+   "tuned": false,
+   "R": {
+    "nixa": 1034,
+    "ozark": 1034,
+    "republic": 1418,
+    "willard": 769,
+    "strafford": 1200,
+    "rogersville": 1500
+   }
+  },
+  {
+   "band": 4.0,
+   "ramp_out": 0.2775,
+   "aniso_max": 1.5309,
+   "sigma_max": 1.3792,
+   "tuned": false,
+   "R": {
+    "nixa": 827,
+    "ozark": 827,
+    "republic": 1134,
+    "willard": 615,
+    "strafford": 1006,
+    "rogersville": 1500
+   }
+  },
+  {
+   "band": 5.0,
+   "ramp_out": 0.2581,
+   "aniso_max": 1.4712,
+   "sigma_max": 1.3366,
+   "tuned": false,
+   "R": {
+    "nixa": 689,
+    "ozark": 689,
+    "republic": 945,
+    "willard": 513,
+    "strafford": 838,
+    "rogersville": 1500
+   }
+  },
+  {
+   "band": 6.5,
+   "ramp_out": 0.2377,
+   "aniso_max": 1.4139,
+   "sigma_max": 1.2956,
+   "tuned": false,
+   "R": {
+    "nixa": 551,
+    "ozark": 551,
+    "republic": 756,
+    "willard": 410,
+    "strafford": 671,
+    "rogersville": 1446
+   }
+  },
+  {
+   "band": 9.5,
+   "ramp_out": 0.2122,
+   "aniso_max": 1.3493,
+   "sigma_max": 1.2495,
+   "tuned": true,
+   "R": {
+    "nixa": 394,
+    "ozark": 394,
+    "republic": 540,
+    "willard": 293,
+    "strafford": 479,
+    "rogersville": 1033
+   }
+  }
+ ],
+ "checks": {
+  "det_min_real": 0.25,
+  "det_min_map": 0.25,
+  "sigma_max_real": 1.2494938536165936,
+  "sigma_max_map": 1.2494938536243145,
+  "sigma_min_real": 0.5,
+  "aniso_max_real": 1.3493112157166898,
+  "aniso_max_map": 1.3493112157166898,
+  "aniso_max_at": [
+   23800.0,
+   675.0
+  ],
+  "sigma_max_at": [
+   -4900.0,
+   21375.0
+  ],
+  "profile_aniso_max": 1.3493112157166893,
+  "profile_sigma_max": 1.2494938536228384,
+  "identity_max_error": 0.0,
+  "inverse_max_error": 1.0289757937229989e-11,
+  "forward_inverse_max_error": 1.0289757937229989e-11,
+  "inverse_zone_max_error": 8.134767913360665e-12,
+  "scalar_vs_vector": 7.275957614183426e-12,
+  "inverse_scalar_vs_vector": 7.275957614183426e-12,
+  "jacobian_fd_max_error": 7.81141373806804e-09,
+  "real_grid_points": 2945607,
+  "grid_tiles": 25,
+  "world_box": {
+   "nixa": {
+    "drawn_km2": 56.23,
+    "held_fraction": 1.0,
+    "outside_box_km2": 0.0,
+    "box_city_ground_km2": 0.13,
+    "box_other_town_km2": 0.04
+   },
+   "ozark": {
+    "drawn_km2": 66.9,
+    "held_fraction": 0.9913,
+    "outside_box_km2": 0.58,
+    "box_city_ground_km2": 1.24,
+    "box_other_town_km2": 0.0
+   },
+   "republic": {
+    "drawn_km2": 97.13,
+    "held_fraction": 0.9816,
+    "outside_box_km2": 1.79,
+    "box_city_ground_km2": 2.84,
+    "box_other_town_km2": 0.0
+   },
+   "willard": {
+    "drawn_km2": 49.1,
+    "held_fraction": 0.7632,
+    "outside_box_km2": 11.63,
+    "box_city_ground_km2": 0.23,
+    "box_other_town_km2": 0.0
+   },
+   "strafford": {
+    "drawn_km2": 41.95,
+    "held_fraction": 1.0,
+    "outside_box_km2": 0.0,
+    "box_city_ground_km2": 2.81,
+    "box_other_town_km2": 0.0
+   },
+   "rogersville": {
+    "drawn_km2": 89.1,
+    "held_fraction": 1.0,
+    "outside_box_km2": 0.0,
+    "box_city_ground_km2": 15.4,
+    "box_other_town_km2": 0.0
+   },
+   "caverns": {
+    "drawn_km2": 1.78,
+    "held_fraction": 1.0,
+    "outside_box_km2": 0.0,
+    "box_city_ground_km2": 0.0,
+    "box_other_town_km2": 0.0
+   }
+  },
+  "limits": {
+   "det_min": 0.15,
+   "sigma_max": 1.25,
+   "aniso_max": 1.35,
+   "inverse_tol": 0.01
+  }
+ }
+}

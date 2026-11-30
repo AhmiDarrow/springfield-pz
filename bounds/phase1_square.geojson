@@ -1,0 +1,39 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Springfield PZ Phase 1 \u2014 Park Central Square core",
+        "phase": 1
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -93.2957936,
+              37.2062423
+            ],
+            [
+              -93.2890262,
+              37.2062423
+            ],
+            [
+              -93.2890262,
+              37.2116321
+            ],
+            [
+              -93.2957936,
+              37.2116321
+            ],
+            [
+              -93.2957936,
+              37.2062423
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

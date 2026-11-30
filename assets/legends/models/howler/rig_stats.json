@@ -1,0 +1,21 @@
+{
+  "name": "howler",
+  "kind": "animal",
+  "rig": "boar",
+  "tris": 3986,
+  "verts": 2041,
+  "raw_tris": 3986,
+  "size": [
+    0.3139650225639343,
+    0.9545890092849731,
+    0.4443359971046448
+  ],
+  "height": 0.4443359971046448,
+  "length": 0.9545890092849731,
+  "exports": {
+    "glb": "assets/legends/models/howler/howler_rigged.glb",
+    "fbx": "assets/legends/models/howler/howler_rigged.fbx"
+  },
+  "texture": "assets/legends/models/howler/howler.png",
+  "tex_bytes": 222902
+}

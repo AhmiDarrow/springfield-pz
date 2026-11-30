@@ -1,0 +1,12 @@
+{
+ "task": "01a1de67-2235-77d9-a2ec-753290adb7fe",
+ "asked": {
+  "should_remesh": true,
+  "topology": "triangle",
+  "target_polycount": 3000,
+  "should_texture": true,
+  "enable_pbr": false,
+  "ai_model": "meshy-6-lite"
+ },
+ "seconds": 41
+}

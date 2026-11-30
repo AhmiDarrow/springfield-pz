@@ -1,0 +1,21 @@
+{
+  "name": "ratman",
+  "kind": "human",
+  "rig": "male",
+  "tris": 4062,
+  "verts": 2112,
+  "raw_tris": 4062,
+  "size": [
+    0.589866042137146,
+    0.1723996102809906,
+    0.7200000882148743
+  ],
+  "height": 0.7200000882148743,
+  "length": 0.589866042137146,
+  "exports": {
+    "glb": "assets/legends/models/ratman/ratman_rigged.glb",
+    "fbx": "assets/legends/models/ratman/ratman_rigged.fbx"
+  },
+  "texture": "assets/legends/models/ratman/ratman.png",
+  "tex_bytes": 371980
+}

@@ -1,0 +1,22 @@
+{
+  "name": "snawfus",
+  "kind": "animal",
+  "rig": "deer",
+  "tris": 4247,
+  "verts": 2124,
+  "raw_tris": 4247,
+  "size": [
+    0.4458010792732239,
+    0.8930670022964478,
+    0.9531250596046448
+  ],
+  "height": 0.9531250596046448,
+  "exports": {
+    "glb": "assets/legends/models/snawfus/snawfus_rigged.glb",
+    "fbx": "assets/legends/models/snawfus/snawfus_rigged.fbx"
+  },
+  "tex_bytes": 479291,
+  "fbx_bytes": 291932,
+  "mod_fbx_bytes": 291932,
+  "bones": 39
+}

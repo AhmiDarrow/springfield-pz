@@ -1,0 +1,857 @@
+{
+ "note": "Real places of the old stitched map's hand-placed tiles that lay on a satellite sheet (tile centre -> real lat/lon through the sheet's projector and scale), and each town bus stop's real centre road, as tools/metro_remap.py worked them out while every sheet's KnoxMap output (_info.json, _turned_osm.json.gz) was on disk. They do not depend on the warp. metro_remap uses them for a sheet whose output is gone.",
+ "tiles": {
+  "45600,39300": {
+   "sheet": "SgfCaverns",
+   "latlon": [
+    37.2868776,
+    -93.3579949
+   ]
+  },
+  "40480,43700": {
+   "sheet": "SgfRepublic",
+   "latlon": [
+    37.1480847,
+    -93.3921631
+   ]
+  },
+  "40480,43680": {
+   "sheet": "SgfRepublic",
+   "latlon": [
+    37.1480847,
+    -93.3921631
+   ],
+   "note": "print-media pin snawfus: its row is centred on the Legends site, so this is the site's place"
+  },
+  "39112,40090": {
+   "sheet": "SgfWillard",
+   "latlon": [
+    37.3217688,
+    -93.452267
+   ]
+  },
+  "39090,40793": {
+   "sheet": "SgfWillard",
+   "latlon": [
+    37.2964652,
+    -93.4543684
+   ]
+  },
+  "39050,40796": {
+   "sheet": "SgfWillard",
+   "latlon": [
+    37.2964075,
+    -93.456177
+   ]
+  },
+  "40581,40951": {
+   "sheet": "SgfWillard",
+   "latlon": [
+    37.2888877,
+    -93.3873791
+   ]
+  },
+  "39764,41015": {
+   "sheet": "SgfWillard",
+   "latlon": [
+    37.2876152,
+    -93.4243239
+   ]
+  },
+  "40507,41044": {
+   "sheet": "SgfWillard",
+   "latlon": [
+    37.2856303,
+    -93.3908636
+   ]
+  },
+  "39658,41093": {
+   "sheet": "SgfWillard",
+   "latlon": [
+    37.2849385,
+    -93.4292273
+   ]
+  },
+  "39725,41865": {
+   "sheet": "SgfWillard",
+   "latlon": [
+    37.2570362,
+    -93.4274263
+   ]
+  },
+  "39898,41865": {
+   "sheet": "SgfWillard",
+   "latlon": [
+    37.2568176,
+    -93.4196255
+   ]
+  },
+  "40643,41995": {
+   "sheet": "SgfWillard",
+   "latlon": [
+    37.2511905,
+    -93.3862387
+   ]
+  },
+  "39061,42176": {
+   "sheet": "SgfWillard",
+   "latlon": [
+    37.2466677,
+    -93.4578576
+   ]
+  },
+  "40457,42596": {
+   "sheet": "SgfRepublic",
+   "latlon": [
+    37.1980327,
+    -93.3925184
+   ]
+  },
+  "40571,42709": {
+   "sheet": "SgfRepublic",
+   "latlon": [
+    37.1928438,
+    -93.3861736
+   ]
+  },
+  "39595,42742": {
+   "sheet": "SgfRepublic",
+   "latlon": [
+    37.1920174,
+    -93.4413497
+   ]
+  },
+  "38658,42746": {
+   "sheet": "SgfRepublic",
+   "latlon": [
+    37.1924713,
+    -93.4942974
+   ]
+  },
+  "39503,43892": {
+   "sheet": "SgfRepublic",
+   "latlon": [
+    37.1400672,
+    -93.4475241
+   ]
+  },
+  "40495,43903": {
+   "sheet": "SgfRepublic",
+   "latlon": [
+    37.138893,
+    -93.3914893
+   ]
+  },
+  "39406,43980": {
+   "sheet": "SgfRepublic",
+   "latlon": [
+    37.1361529,
+    -93.4530789
+   ]
+  },
+  "39419,44039": {
+   "sheet": "SgfRepublic",
+   "latlon": [
+    37.1334756,
+    -93.4523945
+   ]
+  },
+  "39585,44055": {
+   "sheet": "SgfRepublic",
+   "latlon": [
+    37.1326392,
+    -93.4430299
+   ]
+  },
+  "39431,44062": {
+   "sheet": "SgfRepublic",
+   "latlon": [
+    37.1324272,
+    -93.4517361
+   ]
+  },
+  "39546,44083": {
+   "sheet": "SgfRepublic",
+   "latlon": [
+    37.1313993,
+    -93.4452569
+   ]
+  },
+  "38616,44931": {
+   "sheet": "SgfRepublic",
+   "latlon": [
+    37.0936751,
+    -93.4985119
+   ]
+  },
+  "39684,44933": {
+   "sheet": "SgfRepublic",
+   "latlon": [
+    37.0928611,
+    -93.438183
+   ]
+  },
+  "38616,44959": {
+   "sheet": "SgfRepublic",
+   "latlon": [
+    37.0924087,
+    -93.4985355
+   ]
+  },
+  "40544,44973": {
+   "sheet": "SgfRepublic",
+   "latlon": [
+    37.0904649,
+    -93.3896364
+   ]
+  },
+  "38616,44985": {
+   "sheet": "SgfRepublic",
+   "latlon": [
+    37.0912328,
+    -93.4985574
+   ]
+  },
+  "38616,45015": {
+   "sheet": "SgfRepublic",
+   "latlon": [
+    37.0898759,
+    -93.4985827
+   ]
+  },
+  "41699,61308": {
+   "sheet": "SgfBattlefield",
+   "latlon": [
+    37.1418934,
+    -93.3551999
+   ]
+  },
+  "41434,61370": {
+   "sheet": "SgfBattlefield",
+   "latlon": [
+    37.1399154,
+    -93.367204
+   ]
+  },
+  "41754,61371": {
+   "sheet": "SgfBattlefield",
+   "latlon": [
+    37.1395694,
+    -93.3528003
+   ]
+  },
+  "41078,61402": {
+   "sheet": "SgfBattlefield",
+   "latlon": [
+    37.1391064,
+    -93.383268
+   ]
+  },
+  "41383,61403": {
+   "sheet": "SgfBattlefield",
+   "latlon": [
+    37.1387754,
+    -93.3695396
+   ]
+  },
+  "41078,61444": {
+   "sheet": "SgfBattlefield",
+   "latlon": [
+    37.1375926,
+    -93.3833187
+   ]
+  },
+  "41685,61596": {
+   "sheet": "SgfBattlefield",
+   "latlon": [
+    37.1315265,
+    -93.3561787
+   ]
+  },
+  "41754,61694": {
+   "sheet": "SgfBattlefield",
+   "latlon": [
+    37.1279273,
+    -93.3531914
+   ]
+  },
+  "41131,61740": {
+   "sheet": "SgfBattlefield",
+   "latlon": [
+    37.1268725,
+    -93.3812903
+   ]
+  },
+  "41598,61802": {
+   "sheet": "SgfBattlefield",
+   "latlon": [
+    37.1241858,
+    -93.3603442
+   ]
+  },
+  "41252,61803": {
+   "sheet": "SgfBattlefield",
+   "latlon": [
+    37.1244847,
+    -93.3759198
+   ]
+  },
+  "41426,61803": {
+   "sheet": "SgfBattlefield",
+   "latlon": [
+    37.1243164,
+    -93.3680876
+   ]
+  },
+  "41222,62131": {
+   "sheet": "SgfBattlefield",
+   "latlon": [
+    37.1126915,
+    -93.3776664
+   ]
+  },
+  "41672,62150": {
+   "sheet": "SgfBattlefield",
+   "latlon": [
+    37.111571,
+    -93.3574344
+   ]
+  },
+  "41633,62159": {
+   "sheet": "SgfBattlefield",
+   "latlon": [
+    37.1112844,
+    -93.3592007
+   ]
+  },
+  "43681,61254": {
+   "sheet": "SgfNixa",
+   "latlon": [
+    37.0779046,
+    -93.2654821
+   ]
+  },
+  "43704,61294": {
+   "sheet": "SgfNixa",
+   "latlon": [
+    37.076441,
+    -93.2644952
+   ]
+  },
+  "42344,61360": {
+   "sheet": "SgfNixa",
+   "latlon": [
+    37.0753503,
+    -93.3257328
+   ]
+  },
+  "43767,62054": {
+   "sheet": "SgfNixa",
+   "latlon": [
+    37.0489872,
+    -93.2625632
+   ]
+  },
+  "43756,62193": {
+   "sheet": "SgfNixa",
+   "latlon": [
+    37.0439875,
+    -93.2632226
+   ]
+  },
+  "43057,62207": {
+   "sheet": "SgfNixa",
+   "latlon": [
+    37.0441461,
+    -93.2946701
+   ]
+  },
+  "42989,62228": {
+   "sheet": "SgfNixa",
+   "latlon": [
+    37.0434535,
+    -93.2977526
+   ]
+  },
+  "42260,62240": {
+   "sheet": "SgfNixa",
+   "latlon": [
+    37.0437103,
+    -93.3305466
+   ]
+  },
+  "42303,62377": {
+   "sheet": "SgfNixa",
+   "latlon": [
+    37.0387315,
+    -93.3287745
+   ]
+  },
+  "43039,62941": {
+   "sheet": "SgfNixa",
+   "latlon": [
+    37.0177063,
+    -93.2963468
+   ]
+  },
+  "42964,63031": {
+   "sheet": "SgfNixa",
+   "latlon": [
+    37.0145333,
+    -93.2998252
+   ]
+  },
+  "43633,63140": {
+   "sheet": "SgfNixa",
+   "latlon": [
+    37.00997,
+    -93.2698753
+   ]
+  },
+  "43824,63150": {
+   "sheet": "SgfNixa",
+   "latlon": [
+    37.0094281,
+    -93.2612997
+   ]
+  },
+  "45506,61292": {
+   "sheet": "SgfOzark",
+   "latlon": [
+    37.0838288,
+    -93.1832849
+   ]
+  },
+  "44538,61338": {
+   "sheet": "SgfOzark",
+   "latlon": [
+    37.0825174,
+    -93.2483301
+   ]
+  },
+  "44443,61402": {
+   "sheet": "SgfOzark",
+   "latlon": [
+    37.079187,
+    -93.2548026
+   ]
+  },
+  "45513,61427": {
+   "sheet": "SgfOzark",
+   "latlon": [
+    37.0765549,
+    -93.1830181
+   ]
+  },
+  "45084,61662": {
+   "sheet": "SgfOzark",
+   "latlon": [
+    37.0644245,
+    -93.2121665
+   ]
+  },
+  "44932,61749": {
+   "sheet": "SgfOzark",
+   "latlon": [
+    37.0599251,
+    -93.2224994
+   ]
+  },
+  "44515,61959": {
+   "sheet": "SgfOzark",
+   "latlon": [
+    37.0491241,
+    -93.2508029
+   ]
+  },
+  "44991,62391": {
+   "sheet": "SgfOzark",
+   "latlon": [
+    37.0253031,
+    -93.2195021
+   ]
+  },
+  "44556,63039": {
+   "sheet": "SgfOzark",
+   "latlon": [
+    36.9909516,
+    -93.2496668
+   ]
+  },
+  "45554,63454": {
+   "sheet": "SgfOzark",
+   "latlon": [
+    36.9674168,
+    -93.1833146
+   ]
+  },
+  "44518,63683": {
+   "sheet": "SgfOzark",
+   "latlon": [
+    36.9563383,
+    -93.2531801
+   ]
+  },
+  "44577,63723": {
+   "sheet": "SgfOzark",
+   "latlon": [
+    36.9541149,
+    -93.2492807
+   ]
+  },
+  "62606,40047": {
+   "sheet": "SgfStrafford",
+   "latlon": [
+    37.2885944,
+    -93.1588105
+   ]
+  },
+  "62606,40073": {
+   "sheet": "SgfStrafford",
+   "latlon": [
+    37.2876571,
+    -93.1587875
+   ]
+  },
+  "64138,40087": {
+   "sheet": "SgfStrafford",
+   "latlon": [
+    37.2882297,
+    -93.0896656
+   ]
+  },
+  "63214,40092": {
+   "sheet": "SgfStrafford",
+   "latlon": [
+    37.2874009,
+    -93.1313435
+   ]
+  },
+  "62606,40101": {
+   "sheet": "SgfStrafford",
+   "latlon": [
+    37.2866477,
+    -93.1587627
+   ]
+  },
+  "64026,40118": {
+   "sheet": "SgfStrafford",
+   "latlon": [
+    37.2870338,
+    -93.0946908
+   ]
+  },
+  "62588,40119": {
+   "sheet": "SgfStrafford",
+   "latlon": [
+    37.2859861,
+    -93.1595588
+   ]
+  },
+  "64675,40249": {
+   "sheet": "SgfStrafford",
+   "latlon": [
+    37.282765,
+    -93.0652996
+   ]
+  },
+  "64727,40260": {
+   "sheet": "SgfStrafford",
+   "latlon": [
+    37.2824047,
+    -93.0629443
+   ]
+  },
+  "63521,40566": {
+   "sheet": "SgfStrafford",
+   "latlon": [
+    37.2705295,
+    -93.1170778
+   ]
+  },
+  "63548,40611": {
+   "sheet": "SgfStrafford",
+   "latlon": [
+    37.2689263,
+    -93.1158204
+   ]
+  },
+  "63113,40939": {
+   "sheet": "SgfStrafford",
+   "latlon": [
+    37.2567962,
+    -93.1351532
+   ]
+  },
+  "63188,40963": {
+   "sheet": "SgfStrafford",
+   "latlon": [
+    37.2559838,
+    -93.1317491
+   ]
+  },
+  "62440,40996": {
+   "sheet": "SgfStrafford",
+   "latlon": [
+    37.2542665,
+    -93.1654591
+   ]
+  },
+  "64333,40996": {
+   "sheet": "SgfStrafford",
+   "latlon": [
+    37.2555974,
+    -93.0800739
+   ]
+  },
+  "64629,41324": {
+   "sheet": "SgfRogersville",
+   "latlon": [
+    37.1611849,
+    -93.0197618
+   ]
+  },
+  "64562,41395": {
+   "sheet": "SgfRogersville",
+   "latlon": [
+    37.1579976,
+    -93.0237116
+   ]
+  },
+  "63172,41418": {
+   "sheet": "SgfRogersville",
+   "latlon": [
+    37.1585366,
+    -93.1035676
+   ]
+  },
+  "63228,41427": {
+   "sheet": "SgfRogersville",
+   "latlon": [
+    37.1580587,
+    -93.1003645
+   ]
+  },
+  "62443,41482": {
+   "sheet": "SgfRogersville",
+   "latlon": [
+    37.1564271,
+    -93.1455229
+   ]
+  },
+  "62758,42040": {
+   "sheet": "SgfRogersville",
+   "latlon": [
+    37.130411,
+    -93.1282298
+   ]
+  },
+  "64304,42124": {
+   "sheet": "SgfRogersville",
+   "latlon": [
+    37.1247761,
+    -93.0395755
+   ]
+  },
+  "62836,42127": {
+   "sheet": "SgfRogersville",
+   "latlon": [
+    37.1263217,
+    -93.123875
+   ]
+  },
+  "64367,42226": {
+   "sheet": "SgfRogersville",
+   "latlon": [
+    37.1200137,
+    -93.0361046
+   ]
+  },
+  "63554,42262": {
+   "sheet": "SgfRogersville",
+   "latlon": [
+    37.1192925,
+    -93.0828394
+   ]
+  },
+  "64811,42791": {
+   "sheet": "SgfRogersville",
+   "latlon": [
+    37.0935239,
+    -93.0114237
+   ]
+  },
+  "62432,42918": {
+   "sheet": "SgfRogersville",
+   "latlon": [
+    37.0904133,
+    -93.1482002
+   ]
+  },
+  "41539,61799": {
+   "sheet": null,
+   "latlon": [
+    37.1243511,
+    -93.3629963
+   ]
+  },
+  "42883,62301": {
+   "sheet": null,
+   "latlon": [
+    37.0409226,
+    -93.3026051
+   ]
+  },
+  "44968,62277": {
+   "sheet": null,
+   "latlon": [
+    37.031466,
+    -93.2208748
+   ]
+  },
+  "39949,43915": {
+   "sheet": null,
+   "latlon": [
+    37.1387234,
+    -93.4223464
+   ]
+  },
+  "63523,42108": {
+   "sheet": null,
+   "latlon": [
+    37.1264089,
+    -93.0843989
+   ]
+  },
+  "63462,40508": {
+   "sheet": null,
+   "latlon": [
+    37.2725789,
+    -93.1197902
+   ]
+  },
+  "39688,40952": {
+   "sheet": null,
+   "latlon": [
+    37.2899813,
+    -93.4276516
+   ]
+  },
+  "45568,39168": {
+   "sheet": "SgfCaverns",
+   "latlon": [
+    37.2880774,
+    -93.3582998
+   ]
+  }
+ },
+ "roads": {
+  "sgf_battlefield": {
+   "highway": "secondary",
+   "name": "West 3rd Street",
+   "point": [
+    37.1156639,
+    -93.3701988
+   ],
+   "metres": 7.1,
+   "axis": "EW",
+   "centre": [
+    37.1156,
+    -93.3702
+   ],
+   "city": {
+    "kerb": [
+     45017,
+     58018
+    ],
+    "facing": "S",
+    "snap_tiles": 3.5,
+    "note": "on the city canvas (the identity): the kerb last worked out by snapping to the city's own streets.xml (its West 3rd Street, width-based offset)"
+   }
+  },
+  "sgf_nixa": {
+   "highway": "primary",
+   "name": "East Mount Vernon Street",
+   "point": [
+    37.0435664,
+    -93.2943813
+   ],
+   "metres": 18.6,
+   "axis": "EW",
+   "centre": [
+    37.0434,
+    -93.2944
+   ]
+  },
+  "sgf_ozark": {
+   "highway": "primary",
+   "name": "North 3rd Street",
+   "point": [
+    37.0209086,
+    -93.2063535
+   ],
+   "metres": 31.4,
+   "axis": "NS",
+   "centre": [
+    37.0209,
+    -93.206
+   ]
+  },
+  "sgf_republic": {
+   "highway": "secondary",
+   "name": "North Main Avenue",
+   "point": [
+    37.1200089,
+    -93.4804969
+   ],
+   "metres": 26.4,
+   "axis": "NS",
+   "centre": [
+    37.12,
+    -93.4802
+   ]
+  },
+  "sgf_rogersville": {
+   "highway": "secondary",
+   "name": "East Center Street",
+   "point": [
+    37.1170453,
+    -93.0557974
+   ],
+   "metres": 5.0,
+   "axis": "EW",
+   "centre": [
+    37.117,
+    -93.0558
+   ]
+  },
+  "sgf_strafford": {
+   "highway": "secondary",
+   "name": "East Old Route 66",
+   "point": [
+    37.2685382,
+    -93.1171258
+   ],
+   "metres": 15.6,
+   "axis": "EW",
+   "centre": [
+    37.2684,
+    -93.1171
+   ]
+  },
+  "sgf_willard": {
+   "highway": "tertiary",
+   "name": "West Jackson Street",
+   "point": [
+    37.3050576,
+    -93.4284446
+   ],
+   "metres": 8.1,
+   "axis": "EW",
+   "centre": [
+    37.305,
+    -93.4285
+   ]
+  }
+ }
+}

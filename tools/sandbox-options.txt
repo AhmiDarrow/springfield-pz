@@ -1,0 +1,9 @@
+VERSION = 1,
+
+option SpringfieldMO.LocalLegends = {
+	type = boolean, default = true, page = SpringfieldMO, translation = SpringfieldMO_LocalLegends,
+}
+
+option SpringfieldMO.LegendHours = {
+	type = integer, min = 0, max = 168, default = 24, page = SpringfieldMO, translation = SpringfieldMO_LegendHours,
+}

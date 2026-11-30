@@ -1,0 +1,95 @@
+module SpringfieldLegends
+{
+
+    item SubjectBody
+    {
+        DisplayCategory = Clothing,
+        ItemType = base:clothing,
+        Icon = Heart,
+        ClothingItem = SL_Subject_Body,
+        BodyLocation = SpringfieldMO:LegendBody,
+        WorldRender = false,
+        hidden = true,
+        Tags = base:noragdoll,
+    }
+
+    item GraftBody
+    {
+        DisplayCategory = Clothing,
+        ItemType = base:clothing,
+        Icon = Heart,
+        ClothingItem = SL_Graft_Body,
+        BodyLocation = SpringfieldMO:LegendBody,
+        WorldRender = false,
+        hidden = true,
+        Tags = base:noragdoll,
+    }
+
+    item KeptBody
+    {
+        DisplayCategory = Clothing,
+        ItemType = base:clothing,
+        Icon = Heart,
+        ClothingItem = SL_Kept_Body,
+        BodyLocation = SpringfieldMO:LegendBody,
+        WorldRender = false,
+        hidden = true,
+        Tags = base:noragdoll,
+    }
+
+    item BlueManBody
+    {
+        DisplayCategory = Clothing,
+        ItemType = base:clothing,
+        Icon = Heart,
+        ClothingItem = SL_BlueMan_Body,
+        BodyLocation = SpringfieldMO:LegendBody,
+        WorldRender = false,
+        hidden = true,
+        Tags = base:noragdoll,
+    }
+
+    item RatmanBody
+    {
+        DisplayCategory = Clothing,
+        ItemType = base:clothing,
+        Icon = Heart,
+        ClothingItem = SL_Ratman_Body,
+        BodyLocation = SpringfieldMO:LegendBody,
+        WorldRender = false,
+        hidden = true,
+        Tags = base:noragdoll,
+    }
+
+    item GowrowBody
+    {
+        DisplayCategory = Clothing,
+        ItemType = base:clothing,
+        Icon = Heart,
+        ClothingItem = SL_Gowrow_Body,
+        BodyLocation = SpringfieldMO:LegendBody,
+        WorldRender = false,
+        hidden = true,
+        Tags = base:noragdoll,
+    }
+
+    item HazmatSuit
+    {
+        DisplayCategory = Clothing,
+        ItemType = base:clothing,
+        Icon = Heart,
+        ClothingItem = SL_Hazmat,
+        BodyLocation = FullSuitHead,
+        WorldRender = false,
+    }
+
+    item LabCoat
+    {
+        DisplayCategory = Clothing,
+        ItemType = base:clothing,
+        Icon = Heart,
+        ClothingItem = SL_LabCoat,
+        BodyLocation = Jacket,
+        WorldRender = false,
+    }
+}

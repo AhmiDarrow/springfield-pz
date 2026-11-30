@@ -1,0 +1,115 @@
+module SpringfieldMO
+{
+    imports
+    {
+        Base
+    }
+
+    item SgfMapSpringfield
+    {
+        DisplayCategory = Cartography,
+        ItemType = base:map,
+        Weight = 0.2,
+        Icon = Map,
+        Map = SgfMapSpringfield,
+        StaticModel = MapInHand,
+        WorldStaticModel = Map,
+        Tags = base:ignorezombiedensity,
+    }
+
+    item SgfMapMetro
+    {
+        DisplayCategory = Cartography,
+        ItemType = base:map,
+        Weight = 0.2,
+        Icon = Map,
+        Map = SgfMapMetro,
+        StaticModel = MapInHand,
+        WorldStaticModel = Map,
+        Tags = base:ignorezombiedensity,
+    }
+
+    item SgfMapNixa
+    {
+        DisplayCategory = Cartography,
+        ItemType = base:map,
+        Weight = 0.2,
+        Icon = Map,
+        Map = SgfMapNixa,
+        StaticModel = MapInHand,
+        WorldStaticModel = Map,
+        Tags = base:ignorezombiedensity,
+    }
+
+    item SgfMapOzark
+    {
+        DisplayCategory = Cartography,
+        ItemType = base:map,
+        Weight = 0.2,
+        Icon = Map,
+        Map = SgfMapOzark,
+        StaticModel = MapInHand,
+        WorldStaticModel = Map,
+        Tags = base:ignorezombiedensity,
+    }
+
+    item SgfMapWillard
+    {
+        DisplayCategory = Cartography,
+        ItemType = base:map,
+        Weight = 0.2,
+        Icon = Map,
+        Map = SgfMapWillard,
+        StaticModel = MapInHand,
+        WorldStaticModel = Map,
+        Tags = base:ignorezombiedensity,
+    }
+
+    item SgfMapRepublic
+    {
+        DisplayCategory = Cartography,
+        ItemType = base:map,
+        Weight = 0.2,
+        Icon = Map,
+        Map = SgfMapRepublic,
+        StaticModel = MapInHand,
+        WorldStaticModel = Map,
+        Tags = base:ignorezombiedensity,
+    }
+
+    item SgfMapStrafford
+    {
+        DisplayCategory = Cartography,
+        ItemType = base:map,
+        Weight = 0.2,
+        Icon = Map,
+        Map = SgfMapStrafford,
+        StaticModel = MapInHand,
+        WorldStaticModel = Map,
+        Tags = base:ignorezombiedensity,
+    }
+
+    item SgfMapRogersville
+    {
+        DisplayCategory = Cartography,
+        ItemType = base:map,
+        Weight = 0.2,
+        Icon = Map,
+        Map = SgfMapRogersville,
+        StaticModel = MapInHand,
+        WorldStaticModel = Map,
+        Tags = base:ignorezombiedensity,
+    }
+
+    item SgfMapCaverns
+    {
+        DisplayCategory = Cartography,
+        ItemType = base:map,
+        Weight = 0.2,
+        Icon = Map,
+        Map = SgfMapCaverns,
+        StaticModel = MapInHand,
+        WorldStaticModel = Map,
+        Tags = base:ignorezombiedensity,
+    }
+}

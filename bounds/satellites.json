@@ -1,0 +1,365 @@
+{
+  "version": 1,
+  "origin_shift_cells": [160, 156],
+  "note": "Streets are at most 1:4, and shorter when a quarter of the real town would still be over 2500 m. OpenStreetMap and Microsoft roofs are scaled together. Buildings are at least 9 m on the short side so they can be walked into. Fantastic Caverns is full size. place_cell is the lot cell where that map's cell 0,0 was copied onto the unshifted city. Live cells are place_cell plus origin_shift_cells: 10 east, 6 south put the northwest corner on cell 0,0 (rebase_origin.py), then shift_world.py added 150 each way, so the northwest corner is cell 150,150. Do not run stitch_satellites.py again. Do not generate SpringfieldMO again for this.",
+  "city_cells": [
+    0,
+    0,
+    82,
+    82
+  ],
+  "towns": [
+    {
+      "selection_bbox": [
+        37.12039094132482,
+        -93.37362910981345,
+        37.129663403352424,
+        -93.36406749578266
+      ],
+      "cover_bbox": [
+        37.11778767020092,
+        -93.37789020237153,
+        37.132266192102726,
+        -93.35980869429758
+      ],
+      "cache": "tools/knoxmap/KnoxMap/output/SgfBattlefield/SgfBattlefield_turned_osm.json.gz",
+      "tiles": [
+        900,
+        1200
+      ],
+      "cells": [
+        4,
+        5
+      ],
+      "features": 2382,
+      "buildings": 1523,
+      "roads": 722,
+      "map": "SgfBattlefield",
+      "title": "Battlefield",
+      "side": "south",
+      "scale": 0.25,
+      "real_bbox": [
+        37.10768817147955,
+        -93.3863673818892,
+        37.14236109338444,
+        -93.35135771829009
+      ],
+      "real_size_m": [
+        3107,
+        3860
+      ],
+      "place_cell": [
+        0,
+        83
+      ]
+    },
+    {
+      "selection_bbox": [
+        37.033999484868666,
+        -93.30608546935112,
+        37.052408753654014,
+        -93.28587276823949
+      ],
+      "cover_bbox": [
+        37.02932406754004,
+        -93.3132977048895,
+        37.05708254432041,
+        -93.2786692360717
+      ],
+      "cache": "tools/knoxmap/KnoxMap/output/SgfNixa/SgfNixa_turned_osm.json.gz",
+      "tiles": [
+        2100,
+        2100
+      ],
+      "cells": [
+        9,
+        9
+      ],
+      "features": 7478,
+      "buildings": 4761,
+      "roads": 2445,
+      "map": "SgfNixa",
+      "title": "Nixa",
+      "side": "south",
+      "scale": 0.25,
+      "real_bbox": [
+        37.007612827133066,
+        -93.33459438142793,
+        37.078790555253136,
+        -93.25751443319143
+      ],
+      "real_size_m": [
+        6849,
+        7924
+      ],
+      "place_cell": [
+        4,
+        83
+      ]
+    },
+    {
+      "selection_bbox": [
+        37.0059722830389,
+        -93.22362470434038,
+        37.029060830683456,
+        -93.20965826525737
+      ],
+      "cover_bbox": [
+        37.0031107414638,
+        -93.23460950045828,
+        37.031920097099544,
+        -93.19868232601837
+      ],
+      "cache": "tools/knoxmap/KnoxMap/output/SgfOzark/SgfOzark_turned_osm.json.gz",
+      "tiles": [
+        1500,
+        2700
+      ],
+      "cells": [
+        6,
+        11
+      ],
+      "features": 7482,
+      "buildings": 3497,
+      "roads": 3495,
+      "map": "SgfOzark",
+      "title": "Ozark",
+      "side": "south",
+      "scale": 0.16745568879507938,
+      "real_bbox": [
+        36.950448535691315,
+        -93.2558958568743,
+        37.084560308999045,
+        -93.17740836446953
+      ],
+      "real_size_m": [
+        6976,
+        14929
+      ],
+      "place_cell": [
+        13,
+        83
+      ]
+    },
+    {
+      "selection_bbox": [
+        37.272910843210234,
+        -93.43180080891544,
+        37.293459549866526,
+        -93.41288683662282
+      ],
+      "cover_bbox": [
+        37.26915060375394,
+        -93.43991141138383,
+        37.29721800715693,
+        -93.40478526349207
+      ],
+      "cache": "tools/knoxmap/KnoxMap/output/SgfWillard/SgfWillard_turned_osm.json.gz",
+      "tiles": [
+        1800,
+        2400
+      ],
+      "cells": [
+        8,
+        10
+      ],
+      "features": 3149,
+      "buildings": 1983,
+      "roads": 1067,
+      "map": "SgfWillard",
+      "title": "Willard",
+      "side": "west",
+      "scale": 0.25,
+      "real_bbox": [
+        37.24332709963183,
+        -93.45858646438131,
+        37.323025648939996,
+        -93.38608557912124
+      ],
+      "real_size_m": [
+        6422,
+        8872
+      ],
+      "place_cell": [
+        -8,
+        0
+      ]
+    },
+    {
+      "selection_bbox": [
+        37.13060790253261,
+        -93.45440638505819,
+        37.1537022113288,
+        -93.43008157139091
+      ],
+      "cover_bbox": [
+        37.125343855409895,
+        -93.46324841812776,
+        37.1589638867875,
+        -93.42125243720162
+      ],
+      "cache": "tools/knoxmap/KnoxMap/output/SgfRepublic/SgfRepublic_turned_osm.json.gz",
+      "tiles": [
+        2400,
+        2700
+      ],
+      "cells": [
+        10,
+        11
+      ],
+      "features": 9459,
+      "buildings": 3657,
+      "roads": 4703,
+      "map": "SgfRepublic",
+      "title": "Republic",
+      "side": "west",
+      "scale": 0.1992772896058703,
+      "real_bbox": [
+        37.08582031442707,
+        -93.50106538578386,
+        37.1985164446243,
+        -93.38353232425446
+      ],
+      "real_size_m": [
+        10430,
+        12545
+      ],
+      "place_cell": [
+        -10,
+        10
+      ]
+    },
+    {
+      "selection_bbox": [
+        37.26634395699963,
+        -93.1292355942816,
+        37.27688658732617,
+        -93.10147777951337
+      ],
+      "cover_bbox": [
+        37.257830704308944,
+        -93.13260884636158,
+        37.28539894903742,
+        -93.09811273945625
+      ],
+      "cache": "tools/knoxmap/KnoxMap/output/SgfStrafford/SgfStrafford_turned_osm.json.gz",
+      "tiles": [
+        2700,
+        1200
+      ],
+      "cells": [
+        11,
+        5
+      ],
+      "features": 2081,
+      "buildings": 1081,
+      "roads": 821,
+      "map": "SgfStrafford",
+      "title": "Strafford",
+      "side": "east",
+      "scale": 0.25,
+      "real_bbox": [
+        37.25168581600667,
+        -93.16935499111122,
+        37.29152064893999,
+        -93.06129330176684
+      ],
+      "real_size_m": [
+        9573,
+        4434
+      ],
+      "place_cell": [
+        83,
+        0
+      ]
+    },
+    {
+      "selection_bbox": [
+        37.11856499516087,
+        -93.09701751575534,
+        37.133550433957176,
+        -93.06803426692366
+      ],
+      "cover_bbox": [
+        37.11096771196676,
+        -93.10137570115498,
+        37.14114648311932,
+        -93.06368640936833
+      ],
+      "cache": "tools/knoxmap/KnoxMap/output/SgfRogersville/SgfRogersville_turned_osm.json.gz",
+      "tiles": [
+        2700,
+        1800
+      ],
+      "cells": [
+        11,
+        8
+      ],
+      "features": 3799,
+      "buildings": 1975,
+      "roads": 1741,
+      "map": "SgfRogersville",
+      "title": "Rogersville",
+      "side": "east",
+      "scale": 0.19598942145743234,
+      "real_bbox": [
+        37.08977455079499,
+        -93.154409742599,
+        37.16235929474995,
+        -93.0106930255974
+      ],
+      "real_size_m": [
+        12756,
+        8080
+      ],
+      "place_cell": [
+        83,
+        5
+      ]
+    },
+    {
+      "selection_bbox": [
+        37.2827305066475,
+        -93.36633873502477,
+        37.2937694933525,
+        -93.35066126497523
+      ],
+      "cover_bbox": [
+        37.27820037052596,
+        -93.37107962718427,
+        37.298298836803674,
+        -93.34592483891818
+      ],
+      "cache": "tools/knoxmap/KnoxMap/output/SgfCaverns/SgfCaverns_turned_osm.json.gz",
+      "tiles": [
+        1500,
+        1500
+      ],
+      "cells": [
+        6,
+        6
+      ],
+      "features": 81,
+      "buildings": 51,
+      "roads": 28,
+      "map": "SgfCaverns",
+      "title": "Fantastic Caverns",
+      "side": "north",
+      "scale": 1.0,
+      "real_bbox": [
+        37.283,
+        -93.366,
+        37.2935,
+        -93.351
+      ],
+      "real_size_m": [
+        1328,
+        1169
+      ],
+      "place_cell": [
+        15,
+        -6
+      ]
+    }
+  ]
+}
