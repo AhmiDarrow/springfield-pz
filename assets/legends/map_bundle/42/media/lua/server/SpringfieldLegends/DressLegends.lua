@@ -362,6 +362,7 @@ local function legendTypeFor(name)
     if SpringfieldLegendAnimals == nil then return nil end
     if name == "Howler" then return SpringfieldLegendAnimals.HOWLER, SpringfieldLegendAnimals.HOWLER_BREED end
     if name == "Snawfus" then return SpringfieldLegendAnimals.SNAWFUS, SpringfieldLegendAnimals.SNAWFUS_BREED end
+    if name == "Gowrow" then return SpringfieldLegendAnimals.GOWROW, SpringfieldLegendAnimals.GOWROW_BREED end
     return nil
 end
 
@@ -373,12 +374,12 @@ function SpringfieldLegendsDress.spawnLegendAnimal(x, y, z, name)
     end
     local def = AnimalDefinitions.getDef(kind)
     local breed = def:getBreedByName(breedName)
+    if breed == nil then return nil end
     local animal = addAnimal(getCell(), x, y, z, kind, breed)
     if animal == nil then return nil end
-    animal:addToWorld()
     animal:setCustomName(name)
-    local md = animal:getModData()
-    md.sgfLegend = name
+    animal:getModData().sgfLegend = name
+    animal:addToWorld()
     return animal
 end
 
@@ -432,6 +433,7 @@ local function scanAnimals()
     if SpringfieldLegendAnimals then
         OUR_TYPES[SpringfieldLegendAnimals.HOWLER] = true
         OUR_TYPES[SpringfieldLegendAnimals.SNAWFUS] = true
+        OUR_TYPES[SpringfieldLegendAnimals.GOWROW] = true
     end
     local cell = getCell and getCell()
     if cell == nil then return end

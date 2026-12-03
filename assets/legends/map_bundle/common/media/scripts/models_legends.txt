@@ -45,6 +45,15 @@ module SpringfieldLegends
         animationsMesh = Human,
     }
 
+    model GowrowAnimal
+    {
+        mesh = Skinned/Legends/GowrowAnimal,
+        shader = animalEffect,
+        static = false,
+        animationsMesh = Pig_BoarAndSow,
+        scale = 1.35,
+    }
+
     model Howler
     {
         mesh = Skinned/Legends/Howler,

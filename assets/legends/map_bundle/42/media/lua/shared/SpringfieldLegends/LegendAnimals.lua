@@ -1,17 +1,19 @@
--- Springfield Legends: Howler and Snawfus as their own animal types.
+-- Springfield Legends: custom animal types for Howler, Snawfus and Gowrow.
 -- B42.22 picks an animal's mesh from its animal type (AnimalDefinitions
 -- bodyModel) and its skin from its breed (texture / textureMale ->
 -- media/textures/Body/<name>.png). A boar or buck instance cannot carry a
 -- different mesh, so we clone the vanilla boar and buck definitions into
--- "sgfhowler" and "sgfsnawfus" and point them at the bundled models.
+-- Springfield types and point them at the bundled models.
 -- Vanilla rigs and animation sets are reused (pig / buck).
 if SpringfieldLegendAnimals and SpringfieldLegendAnimals.defined then return end
 SpringfieldLegendAnimals = SpringfieldLegendAnimals or {}
 
 SpringfieldLegendAnimals.HOWLER = "sgfhowler"
 SpringfieldLegendAnimals.SNAWFUS = "sgfsnawfus"
+SpringfieldLegendAnimals.GOWROW = "sgfgowrow"
 SpringfieldLegendAnimals.HOWLER_BREED = "largeblack"
 SpringfieldLegendAnimals.SNAWFUS_BREED = "whitetailed"
+SpringfieldLegendAnimals.GOWROW_BREED = "largeblack"
 
 local function shallow(t)
     local out = {}
@@ -127,9 +129,25 @@ local function define()
             def.spottingDist = 20
             def.healthLossMultiplier = (src.healthLossMultiplier or 0.05) * 0.6
         end)
-    SpringfieldLegendAnimals.defined = okH and okS
+    local okG = cloneType("boar", SpringfieldLegendAnimals.GOWROW, SpringfieldLegendAnimals.GOWROW_BREED,
+        "SpringfieldLegends.GowrowAnimal", "Gowrow", function(def, src)
+            def.wild = true
+            def.alwaysFleeHumans = false
+            def.attackBack = true
+            def.canBePicked = false
+            def.canClimbStairs = false
+            def.canDoLaceration = true
+            def.dontAttackOtherMale = true
+            def.spottingDist = 18
+            def.attackDist = 1
+            def.baseDmg = 1.8
+            def.knockdownAttack = true
+            def.healthLossMultiplier = (src.healthLossMultiplier or 0.05) * 0.6
+        end)
+    SpringfieldLegendAnimals.defined = okH and okS and okG
     print("[SpringfieldLegends] animal types: " .. SpringfieldLegendAnimals.HOWLER .. "=" .. tostring(okH)
-        .. " " .. SpringfieldLegendAnimals.SNAWFUS .. "=" .. tostring(okS))
+        .. " " .. SpringfieldLegendAnimals.SNAWFUS .. "=" .. tostring(okS)
+        .. " " .. SpringfieldLegendAnimals.GOWROW .. "=" .. tostring(okG))
     return SpringfieldLegendAnimals.defined
 end
 SpringfieldLegendAnimals.define = define

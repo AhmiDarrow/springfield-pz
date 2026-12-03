@@ -25,11 +25,11 @@ The first FBX exports came out huge and crumpled in game, and the log filled wit
 
 `tools/rebind_legends.py` now writes the shipped models as `.x` files in `map_bundle/common/media/models_X/Skinned/Legends/`. Each one is a vanilla body file (`MaleBody.x`, `FarmPig_BoarBody.x`, `DeerStag.x`) with only the mesh replaced, and skin weights carried over from the vanilla body. Geometry and UVs come from `src_fbx/`. `--preview DIR` poses each one with the vanilla walk or crawl; `models/legends_posed_check.png` is that check.
 
-Changes to the meshes: The Kept, Blue Man and Ratman are scaled to the standard skeleton (a worn body cannot be bigger than its zombie). Ratman's arms and Snawfus's neck are moved to the bind pose. Gowrow is stood upright on the human skeleton so the crawler animation lays it flat. The notes below describe the first export and are kept as history.
+Changes to the meshes: The Kept, Blue Man and Ratman are scaled to the standard skeleton (a worn body cannot be bigger than its zombie). Ratman's arms and Snawfus's neck are moved to the bind pose. The first Gowrow export used a human crawler rig. The notes below describe the first export and are kept as history.
 
 ## Models (B42.22.2 draft, 2026-11-13)
 
-Humanoids use the vanilla MaleBody Bip01 T-pose bind via a hidden whole-body clothing hook. Howler uses the vanilla boar rig (`Pig_BoarAndSow`) with `scale = 2.0` so it reads bear-sized (~1.9 m long, ~0.89 m tall). Snawfus uses the whitetailed deer stag rig (`Deer_Stag`); dogwood is baked into the head. Gowrow stays on the crawler-zombie Bip01 chassis because the map already spawns it as a Generic01 crawler (`sgfLegend=Gowrow`); a rat-like animal swap would need a map edit.
+Humanoids use the vanilla MaleBody Bip01 T-pose bind via a hidden whole-body clothing hook. Howler uses the vanilla boar rig (`Pig_BoarAndSow`) with `scale = 2.0` so it reads bear-sized (~1.9 m long, ~0.89 m tall). Snawfus uses the whitetailed deer stag rig (`Deer_Stag`); dogwood is baked into the head. Gowrow uses a custom skinned reptile mesh on the pig quadruped rig, including the run and bite animations. The mod migrates legacy Gowrow crawlers in existing saves.
 
 Textures are 512 RGB PNG (Kept 768), no alpha, no PBR, external to the FBX. In-game weight is FBX + texture.
 

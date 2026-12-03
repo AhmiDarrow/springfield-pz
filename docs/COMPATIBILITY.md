@@ -77,7 +77,7 @@ Playtest checklist after each phase:
 5. Our own art: the shop posters and the 20 landmark signs should be real 3D meshes with the same lettering as the sprites. Shelves, crates, plants, coolers and house wall art are vanilla tiles now.
 6. Roofs: walk around a 30-degree KnoxMap roof (outside and attic). Proper Roofs has no pieces for this map; Viewpoint's own builder closes the west/north halves (`PatchProperRoofsOffMap`). Note any open walls_exterior_roofs_30_* sides.
 7. Underground: descend the Kearney warehouse (cell 76_23, z=-1/-2) and one cave mouth (e.g. 28_3, 53_19, 12_83). Watch for terrain relief clipping the stairs or cave.
-8. Legends (if the option is on): Subject / Graft should animate on the human rig; Howler on a boar, Snawfus on a deer. Gowrow has its own mesh on the crawler rig (see `assets/legends/MANIFEST.md`).
+8. Legends (if the option is on): Subject / Graft should animate on the human rig; Howler on a boar, Snawfus on a deer. Gowrow uses its own reptile mesh on the quadruped pig rig (see `assets/legends/MANIFEST.md`).
 
 ## Other mods
 

@@ -126,7 +126,7 @@ Events.OnZombieDead.Add(function(zed)
 end)
 
 -- Animal Legends: on the ground beside the carcass. Called from
--- LegendBehaviors when a tracked Howler or Snawfus dies.
+-- LegendBehaviors when a tracked animal Legend dies.
 function L.dropBeside(animal, title)
     local ok, err = pcall(function()
         local md = animal:getModData()

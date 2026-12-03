@@ -16,9 +16,9 @@ local ZOMBIES = {
     { title = "The Kept", outfit = "Generic01",       crawler = false },
     { title = "Blue Man", outfit = "Generic01",       crawler = false },
     { title = "Ratman",   outfit = "Generic01",       crawler = false },  -- crouches (own animations)
-    { title = "Gowrow",   outfit = "Generic01",       crawler = true  },
 }
 local ANIMALS = {
+    { title = "Gowrow" },
     { title = "Howler",  kind = "boar", breed = "largeblack" },  -- fallback only
     { title = "Snawfus", kind = "buck", breed = "whitetailed" }, -- fallback only
 }
@@ -121,6 +121,7 @@ local function spawnAnimal(x, y, z, def)
         animal = SpringfieldLegendsDress.spawnLegendAnimal(x, y, z, def.title)
     end
     if animal == nil then
+        if def.kind == nil then return false end
         warnOnce("fallback:" .. def.title, def.title .. " Legend animal type unavailable; spawning a vanilla " .. def.kind)
         local adef = AnimalDefinitions.getDef(def.kind)
         animal = addAnimal(getCell(), x, y, z, def.kind, adef:getBreedByName(def.breed))

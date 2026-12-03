@@ -1,6 +1,6 @@
 -- Springfield Legends: lore behaviour layer.
--- Drives the zombies marked modData.sgfLegend and the sgfhowler /
--- sgfsnawfus animals. Server side (also runs in single player). It only
+-- Drives the zombies marked modData.sgfLegend and the three Legend
+-- animal types. Server side (also runs in single player). It only
 -- touches Legends, only near players, and runs a few times a second.
 -- Lineup Legends that are frozen (Ctrl+Shift+U) are left alone.
 if isClient() then return end
@@ -14,9 +14,9 @@ local STEP_TICKS = 15      -- behaviour step (about 4 per second)
 local SCAN_TICKS = 120     -- re-scan zombie / animal lists
 local ACTIVE_DIST = 60     -- tiles; farther Legends are not processed
 
--- Health pools. For the six zombie Legends this is the game's zombie
+-- Health pools. For the zombie Legends this is the game's zombie
 -- health float (a street zombie is about 1.5 to 2), set once per zombie.
--- For the two animals it is how many times tougher than the boar or buck
+-- For the animal Legends it is how many times tougher than the boar or buck
 -- they are built on: damage they take is divided by it.
 B.HEALTH = {
     Ratman = 0.5, Subject = 0.9, Graft = 2.0, Gowrow = 2.5,
@@ -28,7 +28,7 @@ B.HEALTH = {
 -- points of the player's general health (out of 100) and the chance in 100
 -- of being knocked off your feet.
 B.DAMAGE = {
-    Ratman = { 3, 0 }, Subject = { 5, 0 }, Graft = { 8, 15 }, Gowrow = { 12, 30 },
+    Ratman = { 3, 0 }, Subject = { 5, 0 }, Graft = { 8, 15 },
     ["Blue Man"] = { 14, 45 }, ["The Kept"] = { 20, 70 },
     Howler = { 18, 60 }, Snawfus = { 0, 0 },
 }
@@ -77,7 +77,7 @@ end
 
 local function night()
     local h = getGameTime():getHour()
-    return h >= 20 or h < 6
+    return h >= 21 or h < 5
 end
 
 local function lineupFrozen(md)
@@ -96,6 +96,7 @@ local function toIdle(zed)
 end
 
 local function holdStill(zed)
+    if zed:isUseless() and zed:getTarget() == nil then return end
     zed:setUseless(true)
     zed:setTarget(nil)
     -- drop any walk in progress; logged once if the state class is not reachable
@@ -139,6 +140,7 @@ end
 
 -- Player looks toward obj (within ~60 degrees).
 local function watching(p, obj)
+    if not p:CanSee(obj) then return false end
     local f = p:getForwardDirection()
     local dx, dy = obj:getX() - p:getX(), obj:getY() - p:getY()
     local len = math.sqrt(dx * dx + dy * dy)
@@ -183,10 +185,8 @@ Z.Subject = function(zed, s, p, d, t)
     setSpeed(zed, "sprint")
     if p == nil or d > 30 then release(zed); return end
     if d > 1.6 and watching(p, zed) then
-        if not s.held then s.held = true end
         holdStill(zed)
     else
-        if s.held then s.held = false end
         huntEvery(zed, s, p, t)
     end
 end
@@ -215,6 +215,7 @@ Z["The Kept"] = function(zed, s, p, d, t)
     local md = zed:getModData()
     if s.rageUntil and t < s.rageUntil then
         setSpeed(zed, "sprint")
+        if p then huntEvery(zed, s, p, t) end
         if md.sgfAnim ~= "TheKeptRage" then
             md.sgfAnim = "TheKeptRage"
             zed:setVariable("sgfLegend", "TheKeptRage")
@@ -242,6 +243,10 @@ Z["Blue Man"] = function(zed, s, p, d, t)
     if md.sgfHomeX == nil then md.sgfHomeX, md.sgfHomeY = math.floor(zed:getX()), math.floor(zed:getY()) end
     local hx, hy = zed:getX() - md.sgfHomeX, zed:getY() - md.sgfHomeY
     local fromHome = math.sqrt(hx * hx + hy * hy)
+    if fromHome > 35 and not s.goingHome then
+        s.goingHome = true
+        s.homePathAt = t - 5001
+    end
     if s.goingHome then
         if fromHome < 6 then s.goingHome = false; release(zed)
         elseif t - (s.homePathAt or 0) > 5000 then
@@ -250,12 +255,6 @@ Z["Blue Man"] = function(zed, s, p, d, t)
             zed:setTarget(nil)
             zed:pathToLocation(md.sgfHomeX, md.sgfHomeY, math.floor(zed:getZ()))
         end
-        return
-    end
-    if fromHome > 35 then
-        s.goingHome = true
-        s.homePathAt = 0
-        return
     end
 end
 
@@ -267,7 +266,9 @@ Z.Ratman = function(zed, s, p, d, t)
     if hp < (s.lastHp or hp) and p then
         -- call the pack
         for other, ostate in pairs(zeds) do
-            if other ~= zed and ostate.title == "Ratman" and not ostate.fleeUntil and other:DistTo(zed) < 12 then
+            if other ~= zed and ostate.title == "Ratman" and not ostate.fleeUntil
+                and not other:isDead() and math.floor(other:getZ()) == math.floor(zed:getZ())
+                and not lineupFrozen(other:getModData()) and other:DistTo(zed) < 12 then
                 hunt(other, p)
             end
         end
@@ -279,17 +280,15 @@ Z.Ratman = function(zed, s, p, d, t)
         end
     end
     s.lastHp = hp
-    if s.fleeUntil then
-        if t > s.fleeUntil then s.fleeUntil = nil; release(zed) end
-        return
+    if s.fleeUntil and t >= s.fleeUntil then
+        s.fleeUntil = nil
+        release(zed)
     end
 end
 
--- Gowrow: cave and sinkhole lizard. Lies still and deaf until you are
--- close (closer than you think near water), then comes at you.
-local function nearWater(zed)
+local function nearWater(animal)
     local cell = getCell()
-    local x, y, z = math.floor(zed:getX()), math.floor(zed:getY()), math.floor(zed:getZ())
+    local x, y, z = math.floor(animal:getX()), math.floor(animal:getY()), math.floor(animal:getZ())
     for dx = -8, 8, 2 do
         for dy = -8, 8, 2 do
             local sq = cell:getGridSquare(x + dx, y + dy, z)
@@ -298,33 +297,6 @@ local function nearWater(zed)
     end
     return false
 end
-Z.Gowrow = function(zed, s, p, d, t)
-    if s.waterAt == nil or t - s.waterAt > 30000 then
-        s.waterAt = t
-        s.water = nearWater(zed) or zed:getZ() < 0
-    end
-    local reach = s.water and 6 or 4
-    local hp = zed:getHealth()
-    local hurt = hp < (s.lastHp or hp)
-    s.lastHp = hp
-    if s.awakeUntil and t < s.awakeUntil then
-        if p and d < 15 then
-            s.awakeUntil = t + 8000
-            huntEvery(zed, s, p, t)
-        end
-        return
-    end
-    if p and (d <= reach or hurt) then
-        s.awakeUntil = t + 8000
-        sound(zed, "ZombieSurprisedPlayer", 0)
-        s.huntAt = t
-        hunt(zed, p)
-        return
-    end
-    s.awakeUntil = nil
-    holdStill(zed)
-end
-
 -- ---------- per-Legend animal behaviour ----------
 local A = {}
 
@@ -337,7 +309,8 @@ local function animalPool(animal, s)
     if beh:isWildAndHurt() then beh:setWildAndHurt(false) end
     local hp = animal:getHealth()
     local mult = B.HEALTH[s.title]
-    if mult and s.lastHp and hp < s.lastHp and hp > 0 then
+    s.hurt = s.lastHp ~= nil and hp < s.lastHp
+    if mult and s.hurt and hp > 0 then
         hp = s.lastHp - (s.lastHp - hp) / mult
         animal:setHealth(hp)
     end
@@ -345,11 +318,13 @@ local function animalPool(animal, s)
 end
 
 -- A landed animal attack, once per attack: same extra blow as the zombies.
-local function animalHit(animal, s, p, d)
+local function animalHit(animal, s)
     local dmg = B.DAMAGE[s.title]
     if dmg == nil or dmg[1] <= 0 then return end
+    local p = s.chargeTarget
     if animal:isAnimalAttacking() then
-        if not s.hitDone and p and d < 2.6 then
+        if not s.hitDone and p and not p:isDead() and math.floor(p:getZ()) == math.floor(animal:getZ())
+            and animal:DistTo(p) < 2.6 and animal:CanSee(p) then
             s.hitDone = true
             if not isGod(p) then
                 p:getBodyDamage():ReduceGeneralHealth(dmg[1])
@@ -380,8 +355,12 @@ A.Howler = function(animal, s, p, d, t)
         end
         return
     end
-    if p == nil or d > 35 then s.stage = nil; return end
-    if s.stage == nil then
+    if p == nil or d > 35 or not animal:CanSee(p) then
+        s.stage = nil
+        return
+    end
+    if s.stage == nil or s.target ~= p then
+        s.target = p
         s.stage = "howl"
         s.at = t
         sound(animal, "MetaWolfHowl", 25, 25)
@@ -392,6 +371,46 @@ A.Howler = function(animal, s, p, d, t)
     if s.stage == "hunt" and t - s.at > 5000 then
         s.at = t
         beh:goAttack(p)
+        s.chargeTarget = p
+    end
+end
+
+-- Gowrow charges anyone it can see within its territory. Water and caves
+-- extend its range, and it keeps chasing for a while after losing sight.
+A.Gowrow = function(animal, s, p, d, t)
+    if s.waterAt == nil or t - s.waterAt > 30000 then
+        s.waterAt = t
+        s.water = animal:getZ() < 0 or nearWater(animal)
+    end
+    local reach = s.water and 24 or 18
+    local beh = animal:getBehavior()
+    local hunting = s.huntUntil and t < s.huntUntil
+    if p and not p:getVehicle() and animal:CanSee(p) and (d <= reach or s.hurt or (hunting and d <= 28)) then
+        s.huntUntil = t + 12000
+        s.heldAt = nil
+        local striking = animal:isAnimalAttacking()
+        if not striking and (s.chargeTarget ~= p or t - (s.huntAt or 0) >= 1800) then
+            beh:setBlockMovement(false)
+            if SpringfieldLegendCombat then
+                SpringfieldLegendCombat.setGowrowOpponent(animal, p)
+            end
+            beh:goAttack(p)
+            s.huntAt, s.chargeTarget = t, p
+        end
+        animal:setVariable("animalRunning", not striking)
+        return
+    end
+    if hunting then return end
+    if s.chargeTarget and SpringfieldLegendCombat then
+        SpringfieldLegendCombat.setGowrowOpponent(animal, nil)
+    end
+    s.huntUntil, s.chargeTarget = nil, nil
+    if not s.heldAt or t - s.heldAt >= 2000 then
+        s.heldAt = t
+        animal:setVariable("animalRunning", false)
+        animal:stopAllMovementNow()
+        beh:setBlockMovement(false)
+        beh:setBlockMovement(true)
     end
 end
 
@@ -415,6 +434,7 @@ local function animalTitle(a)
     if SpringfieldLegendAnimals then
         if typ == SpringfieldLegendAnimals.HOWLER then return "Howler" end
         if typ == SpringfieldLegendAnimals.SNAWFUS then return "Snawfus" end
+        if typ == SpringfieldLegendAnimals.GOWROW then return "Gowrow" end
     end
     return nil
 end
@@ -429,15 +449,35 @@ local function initZombie(zed, title)
     return { title = title, maxHp = max, lastHp = zed:getHealth() }
 end
 
+local function migrateGowrow(zed, md)
+    local dress = SpringfieldLegendsDress
+    if not dress or not dress.spawnLegendAnimal or zed:isDead() or not zed:getCurrentSquare() then return end
+    local animal = dress.spawnLegendAnimal(math.floor(zed:getX()), math.floor(zed:getY()), math.floor(zed:getZ()), "Gowrow")
+    if not animal then return end
+    animal:getModData().sgfLineup = md.sgfLineup
+    if md.sgfHpInit then
+        local fraction = math.min(1, zed:getHealth() / B.HEALTH.Gowrow)
+        animal:setHealth(animal:getHealth() * fraction)
+    end
+    zed:removeFromWorld()
+    zed:removeFromSquare()
+end
+
 local function scan()
     local cell = getCell()
     if cell == nil then return end
     local zl = cell:getZombieList()
-    for i = 0, zl:size() - 1 do
+    for i = zl:size() - 1, 0, -1 do
         local zed = zl:get(i)
         if zed and zeds[zed] == nil and zed:hasModData() then
-            local title = zed:getModData().sgfLegend
-            if title and Z[title] then zeds[zed] = initZombie(zed, title) end
+            local md = zed:getModData()
+            local title = md.sgfLegend
+            if title == "Gowrow" then
+                local ok, err = pcall(migrateGowrow, zed, md)
+                if not ok then warnOnce("gowrowMigration", "could not migrate a crawler Gowrow: " .. tostring(err)) end
+            elseif title and Z[title] then
+                zeds[zed] = initZombie(zed, title)
+            end
         end
     end
     local al = cell:getAnimals()
@@ -464,10 +504,8 @@ local function stepZombies(plist, t)
                 local ok, err = pcall(heavyHit, zed, s, dmg[1], dmg[2])
                 if not ok then warnOnce("hit:" .. s.title, s.title .. " hit error: " .. tostring(err)) end
             end
-            if p or s.title == "Graft" then
-                local ok, err = pcall(Z[s.title], zed, s, p, d, t)
-                if not ok then warnOnce("z:" .. s.title, s.title .. " behaviour error: " .. tostring(err)) end
-            end
+            local ok, err = pcall(Z[s.title], zed, s, p, d, t)
+            if not ok then warnOnce("z:" .. s.title, s.title .. " behaviour error: " .. tostring(err)) end
         end
     end
 end
@@ -485,7 +523,7 @@ local function stepAnimals(plist, t)
                 local p, d = nearestPlayer(a, ACTIVE_DIST, plist)
                 local okP, errP = pcall(animalPool, a, s)
                 if not okP then warnOnce("pool:" .. s.title, s.title .. " health pool error: " .. tostring(errP)) end
-                local okH, errH = pcall(animalHit, a, s, p, d or 999)
+                local okH, errH = pcall(animalHit, a, s)
                 if not okH then warnOnce("ahit:" .. s.title, s.title .. " hit error: " .. tostring(errH)) end
                 local ok, err = pcall(A[s.title], a, s, p, d or 999, t)
                 if not ok then warnOnce("a:" .. s.title, s.title .. " behaviour error: " .. tostring(err)) end
@@ -496,18 +534,26 @@ end
 
 local function onTick()
     tick = tick + 1
-    if tick % SCAN_TICKS == 1 then
+    if tick % STEP_TICKS ~= 0 then return end
+    local legends = SpringfieldLegends
+    if not legends or not legends.isSpringfield() then return end
+    local plist = players()
+    if #plist == 0 then return end
+    if tick % SCAN_TICKS == STEP_TICKS then
         local ok, err = pcall(scan)
         if not ok then warnOnce("scan", "scan error: " .. tostring(err)) end
     end
-    if tick % STEP_TICKS ~= 0 then return end
-    local plist = players()
-    if #plist == 0 then return end
     local t = now()
     stepZombies(plist, t)
     stepAnimals(plist, t)
 end
 Events.OnTick.Add(onTick)
+
+Events.OnInitGlobalModData.Add(function()
+    if SpringfieldLegendCombat then SpringfieldLegendCombat.bindGowrowBite() end
+    zeds, animals, warned = {}, {}, {}
+    tick = 0
+end)
 
 -- ---------- kill experience ----------
 -- A Legend is worth far more than a street zombie, and each is worth its
