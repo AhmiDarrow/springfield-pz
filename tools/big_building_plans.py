@@ -386,6 +386,92 @@ def wall_sides(plan: Plan, sqs: set, c):
     return out
 
 
+# ------------------------------------------------------------------ vanilla stamps
+_STAMPS = None
+STAMP_ALIAS = {"meeting": "meetingroom", "clinic": "medclinic", "armory": "policestorage",
+               "policeoutfitstorage": "policestorage", "schoolstorage": "storage",
+               "electronicsstorage": "storage", "generalstorestorage": "storage",
+               "factorystorage": "storage", "sportstorage": "storage", "medicaloffice": "office"}
+MAX_STAMP_CONTAINERS = 48      # a vanilla room tops out about here; the game rolls each one
+
+
+def stamps():
+    global _STAMPS
+    if _STAMPS is None:
+        import gzip
+        import json
+        from pathlib import Path
+        f = Path(__file__).with_name("vanilla_stamps.json.gz")
+        _STAMPS = json.loads(gzip.decompress(f.read_bytes())) if f.is_file() else {}
+    return _STAMPS
+
+
+def _groups(items):
+    """A stamp's pieces: squares joined when they hold the same sheet side by side (a bed,
+    a counter run), so a piece goes in whole or not at all."""
+    at = {(dx, dy): tiles for dx, dy, tiles in items}
+    sheet = {c: {t.rsplit("_", 1)[0] for t in tiles} for c, tiles in at.items()}
+    seen, out = set(), []
+    for c in sorted(at):
+        if c in seen:
+            continue
+        todo, g = [c], []
+        seen.add(c)
+        while todo:
+            q = todo.pop()
+            g.append(q)
+            for n in ((q[0] + 1, q[1]), (q[0] - 1, q[1]), (q[0], q[1] + 1), (q[0], q[1] - 1)):
+                if n in at and n not in seen and sheet[n] & sheet[q]:
+                    seen.add(n)
+                    todo.append(n)
+        out.append([(q, at[q]) for q in g])
+    return out
+
+
+def furnish_from_stamp(plan: Plan, name: str, sqs: set, dice: Dice, free, tag, blocked) -> bool:
+    """Lay the room out as vanilla lays out a room of that name: the stamp whose size fits
+    best, anchored in the room's north-west corner, repeated across a bigger room (stock
+    rooms, open offices) with an aisle between; pieces that would block a door are left out.
+    True when a stamp was used."""
+    lib = stamps()
+    pool = lib.get(name) or lib.get(STAMP_ALIAS.get(name, ""), [])
+    if not pool:
+        return False
+    x0, y0, x1, y1 = bbox(sqs)
+    W, H = x1 - x0 + 1, y1 - y0 + 1
+    fit = [s for s in pool if s["w"] <= W and s["h"] <= H and s["containers"] <= MAX_STAMP_CONTAINERS]
+    if not fit:
+        return False
+    best = max(s["w"] * s["h"] for s in fit)
+    near = [s for s in fit if s["w"] * s["h"] >= 0.7 * best]
+    st = near[dice.between(0, len(near) - 1, tag, "stamp")]
+    groups = _groups(st["items"])
+    reps_x = max(1, (W + 1) // (st["w"] + 1)) if W >= 2 * st["w"] + 1 else 1
+    reps_y = max(1, (H + 1) // (st["h"] + 1)) if H >= 2 * st["h"] + 1 else 1
+    containers = 0
+    placed = 0
+    for ry in range(reps_y):
+        for rx in range(reps_x):
+            ox, oy = x0 + rx * (st["w"] + 1), y0 + ry * (st["h"] + 1)
+            for g in groups:
+                cs = [(ox + dx, oy + dy) for (dx, dy), _t in g]
+                if any(c not in sqs or c in blocked or c in plan.taken or not free(*c) for c in cs):
+                    continue
+                n_cont = sum(1 for (_d, tiles) in g for t in tiles if t in CONTAINER_SPRITES)
+                if containers + n_cont > MAX_STAMP_CONTAINERS:
+                    continue
+                for ((dx, dy), tiles) in g:
+                    for t in tiles:
+                        plan.furniture.append(((ox + dx, oy + dy), t))
+                    plan.taken.add((ox + dx, oy + dy))
+                containers += n_cont
+                placed += 1
+    return placed > 0
+
+
+CONTAINER_SPRITES: set = set()     # filled by the rebuild from the tile properties
+
+
 def furnish_room(plan: Plan, name: str, sqs: set, dice: Dice, free, tag):
     """A few pieces against the room's walls, clear of its doors and the squares in front of them."""
     door_sqs = set()
@@ -394,6 +480,9 @@ def furnish_room(plan: Plan, name: str, sqs: set, dice: Dice, free, tag):
             for c in (a, b):
                 door_sqs |= {c, *neighbours(c)}
     near = getattr(plan, "near_opening", None)
+    if furnish_from_stamp(plan, name, sqs, dice, free, tag,
+                          door_sqs | {c for c in sqs if near and near(c[0], c[1], 1)}):
+        return
     spots = sorted(c for c in sqs if wall_sides(plan, sqs, c) and c not in door_sqs and free(*c)
                    and c not in plan.taken and not (near and near(c[0], c[1], 1)))
     if not spots:
@@ -971,7 +1060,7 @@ def office_floor(plan, dice, body, usable, box, reserved, free, door_near, seq=N
             continue                                 # too narrow for a corridor: rooms end to end
         width = 3 if short >= 3 * room_d + 6 else 2
         band = 2 * room_d + width
-        k = max(1, round(short / band))
+        k = max(1, -(-(short - 2) // band))           # rooms no deeper than vanilla's (6 - 8)
         for i in range(k):
             centre = lo + int((i + 0.5) * short / k)
             for d in range(-(width // 2), width - width // 2):
@@ -1042,7 +1131,20 @@ def office_floor(plan, dice, body, usable, box, reserved, free, door_near, seq=N
     seq = seq or ("office", "office", "office", "meeting", "office", "bathroom", "bathroom", "office",
                   "breakroom", "office", "storage", "office", "office", "janitor")
     j = dice.between(0, len(seq) - 1, "oseq")
+    strips = []
     for comp in components(left):
+        # a block deeper than a vanilla room (8) is rows of rooms back to back: the rows by
+        # the corridors open onto them, the rooms behind open into the room in front
+        cx0, cy0, cx1, cy1 = bbox(comp)
+        along_h = (cx1 - cx0) >= (cy1 - cy0)
+        d_lo, d_hi = (cy0, cy1) if along_h else (cx0, cx1)
+        depth = d_hi - d_lo + 1
+        n = max(1, -(-depth // 8))
+        for k in range(n):
+            lo_k, hi_k = d_lo + k * depth // n, d_lo + (k + 1) * depth // n
+            part = {c for c in comp if lo_k <= (c[1] if along_h else c[0]) < hi_k}
+            strips += components(part) if part else []
+    for comp in strips:
         cx0, cy0, cx1, cy1 = bbox(comp)
         along_h = (cx1 - cx0) >= (cy1 - cy0)
         a_lo, a_hi = (cx0, cx1) if along_h else (cy0, cy1)

@@ -561,6 +561,8 @@ def rebuild_level(level: Level, purpose: str, seed: int, hall_name: str | None, 
     spec = dict(spec or PURPOSES[purpose])
     if hall_name:
         spec["hall"] = hall_name
+    if not bp.CONTAINER_SPRITES:
+        bp.CONTAINER_SPRITES.update(t for t, q in tile_props().items() if "container" in q)
     stairs = level.clear()
     plan = bp.plan_level(level.F, stairs, purpose, spec, seed, level.z, level.free,
                          lambda sq, e: edge_kind(level, sq, e), level.door_near, landings=landings)
