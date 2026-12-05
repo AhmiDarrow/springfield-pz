@@ -393,8 +393,9 @@ def furnish_room(plan: Plan, name: str, sqs: set, dice: Dice, free, tag):
         if a in sqs or b in sqs:
             for c in (a, b):
                 door_sqs |= {c, *neighbours(c)}
+    near = getattr(plan, "near_opening", None)
     spots = sorted(c for c in sqs if wall_sides(plan, sqs, c) and c not in door_sqs and free(*c)
-                   and c not in plan.taken)
+                   and c not in plan.taken and not (near and near(c[0], c[1], 1)))
     if not spots:
         return
     x0, y0, x1, y1 = bbox(sqs)
@@ -706,6 +707,7 @@ def plan_level(F, stairs, purpose, spec, seed, z, free, edge_kind, door_near, st
     """The whole plan for one level. `free(x, y)` bare floor; `edge_kind(square, 'W'|'N')`
     'wall' / 'door' / None; `door_near(x, y, r)` a door or window within r."""
     plan = Plan(set(F))
+    plan.near_opening = door_near      # furniture keeps clear of outer doors and windows
     dice = Dice(seed)
     reserved = set()
     for x, y in stairs:
