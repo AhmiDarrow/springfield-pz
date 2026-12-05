@@ -159,7 +159,10 @@ def merge_strips(level: r.Level, owner: dict, names: dict) -> dict:
 
 
 def open_doors(level: r.Level, owner: dict, names: dict, below=None, limit=40) -> int:
-    """Doors for rooms no walk reaches. Returns the number of doors put in."""
+    """Doors for rooms no walk reaches, and for rooms with no door at all (also on a level
+    the walk cannot enter: an upper floor whose stair belongs to the building next door).
+    A door wants a free square on both sides; when furniture is all that stands in the way,
+    the furniture (and the rest of the same piece) makes room. Returns doors put in."""
     get = level.tiles
     rooms = collections.defaultdict(set)
     for c, i in owner.items():
@@ -167,44 +170,87 @@ def open_doors(level: r.Level, owner: dict, names: dict, below=None, limit=40) -
             rooms[i].add(c)
     made = 0
     for _ in range(limit):
-        entries, dist, _links = bs.walk(get, level.F, owner, level.props, below)
-        if not entries:
-            return made
-        reached = {owner[c] for c in dist if c in owner}
-        lost = [i for i, sqs in rooms.items() if len(sqs) >= 4 and i not in reached
-                and not names[i].startswith(bs.LOOSE)]
+        entries, dist, links = bs.walk(get, level.F, owner, level.props, below)
+        if entries:
+            reached = {owner[c] for c in dist if c in owner}
+            lost = [i for i, sqs in rooms.items() if len(sqs) >= 4 and i not in reached
+                    and not names[i].startswith(bs.LOOSE)]
+            target = dist
+        else:
+            lost = []
+            target = level.F
+        doorless = [i for i, sqs in rooms.items() if len(sqs) >= 4 and not links[i]
+                    and not (sqs & entries) and not names[i].startswith(bs.LOOSE)]
+        lost = lost + [i for i in doorless if i not in lost]
         if not lost:
             return made
         best = None
-        for i in sorted(lost, key=lambda i: -len(rooms[i])):
-            pairs = []
-            for c in rooms[i]:
-                for n in ((c[0] + 1, c[1]), (c[0] - 1, c[1]), (c[0], c[1] + 1), (c[0], c[1] - 1)):
-                    if n in dist and n in level.F and owner.get(n) != i:
-                        sq, e = r.edge_between(c, n)
-                        if not has_edge(level, sq, e):
-                            continue
-                        if not (_passable(level, c) and _passable(level, n)):
-                            continue
-                        if any(level.is_door(t) or "WindowW" in level.props.get(t, {}) or
-                               "WindowN" in level.props.get(t, {}) for t in level.tiles(*sq)
-                               if e in r.edges_of(t, level.props)):
-                            continue
-                        pairs.append((c, n, sq, e))
-            if pairs:
-                mx = sum(c[0] for c, *_ in pairs) / len(pairs)
-                my = sum(c[1] for c, *_ in pairs) / len(pairs)
-                best = min(pairs, key=lambda p: (abs(p[0][0] - mx) + abs(p[0][1] - my), p[0]))
+        for loose in (False, True):
+            for i in sorted(lost, key=lambda i: -len(rooms[i])):
+                pairs = _door_pairs(level, owner, rooms[i], i, target, loose)
+                if pairs:
+                    hall = [q for q in pairs if names.get(owner.get(q[1]), "").startswith(bs.HALLS)]
+                    pairs = hall or pairs
+                    mx = sum(c[0] for c, *_ in pairs) / len(pairs)
+                    my = sum(c[1] for c, *_ in pairs) / len(pairs)
+                    best = min(pairs, key=lambda p: (abs(p[0][0] - mx) + abs(p[0][1] - my), p[0]))
+                    break
+            if best:
                 break
         if best is None and level.z == 0:
             best = _outer_door(level, rooms[lost[0]] if lost else set())
         if best is None:
             return made
-        _c, _n, sq, e = best
+        c, n, sq, e = best
+        for q in (c, n):
+            _clear_furniture(level, q)
         remove_edge(level, sq, e)
         level.wall(sq[0], sq[1], e, door=True)
         made += 1
     return made
+
+
+def _door_pairs(level, owner, sqs, i, target, loose):
+    pairs = []
+    for c in sqs:
+        for n in ((c[0] + 1, c[1]), (c[0] - 1, c[1]), (c[0], c[1] + 1), (c[0], c[1] - 1)):
+            if n in target and n in level.F and owner.get(n) != i:
+                sq, e = r.edge_between(c, n)
+                if not has_edge(level, sq, e):
+                    continue
+                ok = _passable if not loose else _clearable
+                if not (ok(level, c) and ok(level, n)):
+                    continue
+                if any(level.is_door(t) or "WindowW" in level.props.get(t, {}) or
+                       "WindowN" in level.props.get(t, {}) for t in level.tiles(*sq)
+                       if e in r.edges_of(t, level.props)):
+                    continue
+                pairs.append((c, n, sq, e))
+    return pairs
+
+
+def _clearable(level: r.Level, c) -> bool:
+    """Free, or only furniture in the way (never stairs)."""
+    return not any(r.kind_of(t, level.props) == "stairs" for t in level.tiles(*c))
+
+
+def _sheet(t):
+    return t.rsplit("_", 1)[0]
+
+
+def _clear_furniture(level: r.Level, c, depth=3) -> None:
+    """Take the furniture off a square, with the squares of the same piece (same sheet,
+    next door) so no half bed or half counter is left."""
+    here = level.tiles(*c)
+    gone = {_sheet(t) for t in here if r.kind_of(t, level.props) == "furniture"}
+    if not gone:
+        return
+    level.setv(c[0], c[1], [t for t in here if r.kind_of(t, level.props) != "furniture"])
+    if depth:
+        for n in ((c[0] + 1, c[1]), (c[0] - 1, c[1]), (c[0], c[1] + 1), (c[0], c[1] - 1)):
+            if n in level.F and any(r.kind_of(t, level.props) == "furniture" and _sheet(t) in gone
+                                    for t in level.tiles(*n)):
+                _clear_furniture(level, n, depth - 1)
 
 
 def _passable(level: r.Level, c) -> bool:

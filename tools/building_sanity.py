@@ -116,7 +116,10 @@ def walk(get, F, owner, props, below=None):
                 room_links[owner[(x, y)]].add(owner[n])
     entries |= stairs
     if below is not None:
-        down = {(x, y) for x, y in F if any(r.kind_of(t, props) == "stairs" for t in below(x, y))}
+        # a stair from below comes up in the room or beside it: the stair well itself is
+        # often no room's square (a gap in the rects), the landing is
+        near = F | {(x + a, y + b) for x, y in F for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1))}
+        down = {(x, y) for x, y in near if any(r.kind_of(t, props) == "stairs" for t in below(x, y))}
         for x, y in down:
             for a in (-2, -1, 0, 1, 2):
                 for b in (-2, -1, 0, 1, 2):
