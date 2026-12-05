@@ -217,7 +217,7 @@ def patchwork(rooms, total):
         return None                  # hand-built, or rebuilt rows of storage units (halls in pieces by design)
     if sum(a for n, a in rooms.values() if n in RESIDENTIAL) > 0.5 * total:
         return None
-    halls = [a for n, a in rooms.values() if n.startswith(HALLS)]
+    halls = [a for n, a in rooms.values() if n.startswith(HALLS) and a >= 8]    # a corner offcut is no nook
     nooks = sum(1 for a in halls if a < 40)
     if halls and max(halls) >= 0.8 * sum(halls):
         return None                  # one corridor system with offcuts (cell edges, bare squares): a plan

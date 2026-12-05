@@ -605,8 +605,19 @@ def rebuild_level(level: Level, purpose: str, seed: int, hall_name: str | None, 
     # Squares without a real floor (a dug face of rock in a basement) get rooms of their
     # own, so a floored room never takes them in: tools/fix_room_floors.py would lay a
     # floor over the rock.
-    made = []
+    # every open corridor piece is one hall room (a room may have rects apart): the plan's
+    # corridors, its passages and its offcuts, not a scatter of hall rooms
+    merged = []
+    hall_sqs = set()
     for name, sqs, walled in plan.rooms:
+        if name == "hall" and not walled:
+            hall_sqs |= sqs
+        else:
+            merged.append((name, sqs, walled))
+    if hall_sqs:
+        merged.append(("hall", hall_sqs, False))
+    made = []
+    for name, sqs, walled in merged:
         if not sqs:
             continue
         bare = {c for c in sqs if not level.has_floor(*c)}
