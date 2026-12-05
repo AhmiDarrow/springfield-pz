@@ -213,8 +213,8 @@ def patchwork(rooms, total):
     if len(rooms) < 20 or total < 600:
         return None
     names = [n for n, _a in rooms.values()]
-    if any(n.startswith(HAND_BUILT) for n in names):
-        return None
+    if any(n.startswith(HAND_BUILT) for n in names) or "storageunit" in names:
+        return None                  # hand-built, or rebuilt rows of storage units (halls in pieces by design)
     if sum(a for n, a in rooms.values() if n in RESIDENTIAL) > 0.5 * total:
         return None
     halls = [a for n, a in rooms.values() if n.startswith(HALLS)]
