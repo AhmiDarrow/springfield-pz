@@ -298,7 +298,8 @@ def test_lake_resort_records_its_rects():
         Path("x/output/restamp/lake_resort_density.json")
 
 
-def test_game_folder_refused(tmp_path):
+def test_game_folder_refused(tmp_path, monkeypatch):
+    monkeypatch.setenv("SPRINGFIELD_REBUILD", "1")   # strict mode, with or without metro_region.json
     with pytest.raises(SystemExit, match="REFUSED"):
         zd.run(Path(r"C:\Program Files (x86)\Steam\steamapps\common\ProjectZomboid\media\maps\Muldraugh, KY"),
                tmp_path / "state", tmp_path / "backup", 1, True, False)

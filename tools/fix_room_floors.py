@@ -45,7 +45,7 @@ import lots_target  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_BACKUP = ROOT / "output" / "lot_backups" / "room_floors"
-DEFAULT_TILES = Path(
+DEFAULT_TILES = Path(os.environ.get("SPRINGFIELD_TILEDEFS") or
     r"C:\Program Files (x86)\Steam\steamapps\common\ProjectZomboid\media"
     r"\tile_definitions\newtiledefinitions.tiles.txt"
 )
