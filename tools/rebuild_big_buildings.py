@@ -87,6 +87,7 @@ MIN_ROOMS = 8           # a vanilla warehouse has a hall, an office and a rest r
 MIN_AREA = 400          # squares on the level
 BAY = 24                # the hall is split into rooms of at most BAY x BAY squares
 CAVE_FLOORS = ("cave_sgf_",)
+CAVE_FLOOR_TILES = {"cave_sgf_01_0", "cave_sgf_01_1", "cave_sgf_01_2", "cave_sgf_01_20", "cave_sgf_01_21"}
 MIN_STORE_SHARE = 0.55  # of the level's room squares
 NEVER = ("sgf_", "elevator", "foodcourt", "departmentstore", "church", "classroom", "hospital",
          "medical", "prisoncells", "policestorage", "gunstore")
@@ -128,22 +129,44 @@ BED_Y = ("furniture_bedding_01_9", "furniture_bedding_01_8")       # two squares
 # rooms on the floor (name, w, h); stock: a store's stockroom.
 PURPOSES = {
     "distribution": dict(hall="warehouse", dock="loggingwarehouse", style="racks", fill=0.3, cage=True, block=("office", "office", "meeting", "breakroom", "bathroom", "bathroom", "janitor"),
-                         rooms=(("storage", 10, 8),)),          # the caged store
-    "autoparts": dict(hall="carsupply", dock=None, style="racks", fill=0.32, block=("office", "office", "meeting", "breakroom", "bathroom", "bathroom", "janitor")),
-    "food": dict(hall="producestorage", dock="grocerystorage", style="racks", fill=0.28, block=("office", "office", "meeting", "breakroom", "bathroom", "bathroom", "janitor"),
-                 rooms=(("grocerystorage", 9, 7),)),
-    "electronics": dict(hall="radiofactory", dock="radioshipping", style="machines", fill=0.5,
-                        block=("office", "electronicsstorage", "bathroom", "bathroom", "breakroom")),
-    "factory": dict(hall="factory", dock="factorystorage", style="machines", fill=0.5, block=("office", "office", "meeting", "breakroom", "bathroom", "bathroom", "janitor"),
-                    rooms=(("garagestorage", 8, 6),)),
-    "cabinet": dict(hall="cabinetfactory", dock="cabinetshipping", style="machines", fill=0.45, block=("office", "office", "meeting", "breakroom", "bathroom", "bathroom", "janitor")),
+                         rooms=(("storage", 10, 8),),           # the caged store
+                         zones=(("coldstorage", 12), ("toolstorage", 7), ("storage", 10), ("coldstorage", 12))),
+    "autoparts": dict(grid=(("carsupply", 4), ("mechanic", 1), ("toolstorage", 1), ("storage", 1)), block_size=(26, 18), hall="carsupply", dock=None, style="racks", fill=0.32, block=("office", "office", "meeting", "breakroom", "bathroom", "bathroom", "janitor"),
+                      zones=(("mechanic", 12), ("toolstorage", 7), ("storage", 10))),
+    "food": dict(grid=(("producestorage", 3), ("coldstorage", 2), ("groceryfreezer", 2), ("grocerystorage", 2)), block_size=(28, 20), hall="producestorage", dock="grocerystorage", style="racks", fill=0.28, block=("office", "office", "meeting", "breakroom", "bathroom", "bathroom", "janitor"),
+                 rooms=(("grocerystorage", 9, 7),),
+                 zones=(("coldstorage", 12), ("groceryfreezer", 12), ("coldstorage", 12), ("grocerystorage", 10),
+                        ("groceryfreezer", 12))),
+    "electronics": dict(grid=(("radiofactory", 5), ("laboratory", 2), ("electronicsstorage", 2), ("workshop", 1), ("factorystorage", 1)), block_size=(22, 16), hall="radiofactory", dock="radioshipping", style="machines", fill=0.5,
+                        block=("office", "electronicsstorage", "bathroom", "bathroom", "breakroom"),
+                        zones=(("laboratory", 9), ("electronicsstorage", 12), ("workshop", 10), ("toolstorage", 7),
+                               ("lockerroom", 8), ("factorystorage", 14))),
+    "factory": dict(grid=(("factory", 6), ("metalshop", 2), ("weldingbooth", 1), ("paintershop", 1), ("laboratory", 1), ("factorystorage", 2), ("machinery", 1), ("toolstorage", 1)), block_size=(24, 18), hall="factory", dock="factorystorage", style="machines", fill=0.5, block=("office", "office", "meeting", "breakroom", "bathroom", "bathroom", "janitor"),
+                    rooms=(("garagestorage", 8, 6),),
+                    zones=(("metalshop", 14), ("weldingbooth", 6), ("weldingbooth", 6), ("paintershop", 10), ("laboratory", 9), ("toolstorage", 7), ("lockerroom", 8), ("factorystorage", 14), ("machinery", 10))),
+    "cabinet": dict(grid=(("cabinetfactory", 5), ("workshop", 2), ("paintershop", 1), ("furniturestorage", 2), ("toolstorage", 1)), block_size=(24, 18), hall="cabinetfactory", dock="cabinetshipping", style="machines", fill=0.45, block=("office", "office", "meeting", "breakroom", "bathroom", "bathroom", "janitor"),
+                    zones=(("paintershop", 10), ("workshop", 12), ("toolstorage", 7), ("lockerroom", 8),
+                           ("furniturestorage", 12))),
     "outdoor": dict(hall="outdoorsupply_storage", dock=None, style="racks", fill=0.3, block=("office", "office", "meeting", "breakroom", "bathroom", "bathroom", "janitor")),
     "clothing": dict(hall="clothingstorage", dock=None, style="racks", fill=0.28, block=("office", "office", "meeting", "breakroom", "bathroom", "bathroom", "janitor")),
     "department": dict(hall="departmentstorage", dock=None, style="racks", fill=0.28, block=("office", "office", "meeting", "breakroom", "bathroom", "bathroom", "janitor")),
     "selfstorage": dict(hall="hall", dock=None, style="units", fill=0.25, block=("office", "bathroom")),
     "vacant": dict(hall="vacated", dock=None, style="vacant", fill=0.0, block=("vacated", "bathroom", "bathroom")),
     "bigbox": dict(hall="generalstore", dock=None, style="aisles", fill=0.55, block=("office", "bathroom"),
-                   stock="generalstorestorage"),
+                   stock="generalstorestorage", front_band=False,
+                   sections=(("grocery", 3), ("clothesstore", 2), ("toolstore", 1), ("electronicsstore", 1),
+                             ("housewarestore", 1), ("toystore", 1), ("gardenstore", 1), ("pharmacy", 1),
+                             ("shoestore", 1)), zones_front=True, zone_depth=7,
+                   # customer service by the doors, rest rooms, the manager's office, a break room
+                   zones=(("cornerstorecounter", 5), ("bathroom", 6), ("bathroom", 6), ("office", 8),
+                          ("breakroom", 8), ("security", 5), ("office", 6))),
+    # the Springfield Underground and its like: a business park dug into the limestone
+    # (warehouses, offices, cold storage, truck lanes), as the real one off Kearney
+    "mine": dict(grid=(("warehouse", 5), ("coldstorage", 3), ("office", 1), ("garagestorage", 1), ("storage", 1)), block_size=(28, 20), aisle=5, hall="warehouse", dock="loggingwarehouse", style="racks", fill=0.3, rack_fill=0.4,
+                 lamps=16, block=None,
+                 zones=(("coldstorage", 12), ("coldstorage", 12), ("office", 8), ("storage", 10),
+                        ("coldstorage", 12), ("garagestorage", 10), ("toolstorage", 7), ("coldstorage", 12)),
+                 zone_depth=9),
     # not picked at random: by level
     "upper": dict(hall="hall", dock=None, style="office_floor", fill=0.2, block=None,
                   seq=("office", "office", "meeting", "office", "officestorage", "bathroom", "bathroom",
@@ -255,7 +278,7 @@ def kind_of(name: str, props: dict) -> str:
     if name.startswith("fixtures_stairs") or (q and any(k.startswith("stairs") for k in q)):
         return "stairs"
     if q is None:
-        if name.startswith(("floors_", "blends_", "carpentry_02_5")):
+        if name.startswith(("floors_", "blends_", "carpentry_02_5")) or name in CAVE_FLOOR_TILES:
             return "floor"
         return "keep"                  # Springfield's own sheets, roofs: never touched
     if "solidfloor" in q or "floor" in q or name.startswith(("floors_", "blends_")):
@@ -473,7 +496,7 @@ class Level:
     def has_floor(self, x, y) -> bool:
         """A floor as tools/fix_room_floors.py sees one (solidfloor), or stairs."""
         for t in self.tiles(x, y):
-            if t.startswith("fixtures_stairs"):
+            if t.startswith("fixtures_stairs") or t in CAVE_FLOOR_TILES:
                 return True
             base, _, index = t.rpartition("_")
             plain = f"{base}_{int(index)}" if base and index.isdigit() else t
@@ -775,7 +798,8 @@ def plan_cell(job):
             # Dug levels (Springfield's own cave floor: the Springfield Underground, the
             # cheese caves) belong to the underground tools.
             cave = sum(1 for c in foot if (packs.get(ox, oy, c[0], c[1], z) or [""])[0].startswith(CAVE_FLOORS))
-            if cave > 0.3 * len(foot) or any(n.startswith("sgf_") for n in names_all):
+            dug = cave > 0.3 * len(foot)
+            if any(n.startswith("sgf_") for n in names_all) or (dug and not ((b, z) in honey and len(foot) >= MIN_AREA)):
                 continue
             area = collections.Counter()
             for i in rids:
@@ -792,6 +816,10 @@ def plan_cell(job):
             if (b, z) in honey and len(foot) >= MIN_AREA:
                 purpose, hall_name, why, seed = choose(ox, oy, z, foot, area, osm)
                 spec = None
+                if dug:
+                    # a honeycomb dug into the rock (the Springfield Underground): the mine's
+                    # tenant bays; its cave floor, rubble and work lamps stay as they are
+                    purpose, hall_name, why = "mine", None, "dug honeycomb"
             elif len(rids) >= MAZE_MIN_ROOMS and len(foot) >= MIN_AREA:
                 found = bs.check_level(get, foot, owner, names, props, below)
                 kinds = {k for k, _d in found}

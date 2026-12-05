@@ -403,6 +403,10 @@ def stamps():
         from pathlib import Path
         f = Path(__file__).with_name("vanilla_stamps.json.gz")
         _STAMPS = json.loads(gzip.decompress(f.read_bytes())) if f.is_file() else {}
+        # a production hall: the shop floors of vanilla's own works (the guitar and wire
+        # factories, the workshops, the metal shops, the factory floor)
+        _STAMPS["_production"] = [st for k in ("guitarfactory", "workshop", "metalshop", "factory", "wirefactory")
+                                  for st in _STAMPS.get(k, []) if st["w"] * st["h"] >= 60]
     return _STAMPS
 
 
@@ -428,7 +432,7 @@ def _groups(items):
     return out
 
 
-def furnish_from_stamp(plan: Plan, name: str, sqs: set, dice: Dice, free, tag, blocked) -> bool:
+def furnish_from_stamp(plan: Plan, name: str, sqs: set, dice: Dice, free, tag, blocked, cap=None) -> bool:
     """Lay the room out as vanilla lays out a room of that name: the stamp whose size fits
     best, anchored in the room's north-west corner, repeated across a bigger room (stock
     rooms, open offices) with an aisle between; pieces that would block a door are left out.
@@ -439,7 +443,8 @@ def furnish_from_stamp(plan: Plan, name: str, sqs: set, dice: Dice, free, tag, b
         return False
     x0, y0, x1, y1 = bbox(sqs)
     W, H = x1 - x0 + 1, y1 - y0 + 1
-    fit = [s for s in pool if s["w"] <= W and s["h"] <= H and s["containers"] <= MAX_STAMP_CONTAINERS]
+    cap = cap or MAX_STAMP_CONTAINERS
+    fit = [s for s in pool if s["w"] <= W and s["h"] <= H and s["containers"] <= cap]
     if not fit:
         return False
     best = max(s["w"] * s["h"] for s in fit)
@@ -454,11 +459,14 @@ def furnish_from_stamp(plan: Plan, name: str, sqs: set, dice: Dice, free, tag, b
         for rx in range(reps_x):
             ox, oy = x0 + rx * (st["w"] + 1), y0 + ry * (st["h"] + 1)
             for g in groups:
+                if (rx or ry or getattr(plan, "own_lamps", False)) and \
+                        all(t.startswith("lighting_") for (_d, tiles) in g for t in tiles):
+                    continue                   # one stamp's lamps a room: lights cost the game dear
                 cs = [(ox + dx, oy + dy) for (dx, dy), _t in g]
                 if any(c not in sqs or c in blocked or c in plan.taken or not free(*c) for c in cs):
                     continue
                 n_cont = sum(1 for (_d, tiles) in g for t in tiles if t in CONTAINER_SPRITES)
-                if containers + n_cont > MAX_STAMP_CONTAINERS:
+                if containers + n_cont > cap:
                     continue
                 for ((dx, dy), tiles) in g:
                     for t in tiles:
@@ -472,7 +480,7 @@ def furnish_from_stamp(plan: Plan, name: str, sqs: set, dice: Dice, free, tag, b
 CONTAINER_SPRITES: set = set()     # filled by the rebuild from the tile properties
 
 
-def furnish_room(plan: Plan, name: str, sqs: set, dice: Dice, free, tag):
+def furnish_room(plan: Plan, name: str, sqs: set, dice: Dice, free, tag, cap=None):
     """A few pieces against the room's walls, clear of its doors and the squares in front of them."""
     door_sqs = set()
     for a, b in plan.doors:
@@ -481,7 +489,7 @@ def furnish_room(plan: Plan, name: str, sqs: set, dice: Dice, free, tag):
                 door_sqs |= {c, *neighbours(c)}
     near = getattr(plan, "near_opening", None)
     if furnish_from_stamp(plan, name, sqs, dice, free, tag,
-                          door_sqs | {c for c in sqs if near and near(c[0], c[1], 1)}):
+                          door_sqs | {c for c in sqs if near and near(c[0], c[1], 1)}, cap):
         return
     spots = sorted(c for c in sqs if wall_sides(plan, sqs, c) and c not in door_sqs and free(*c)
                    and c not in plan.taken and not (near and near(c[0], c[1], 1)))
@@ -730,8 +738,9 @@ def walled_room(plan, dice, area, name, w, h, corner_pref, reserved):
     return -1
 
 
-def split_bays(F_open: set, name: str):
+def split_bays(F_open: set, name: str, bay: int = 0):
     """Open floor as rooms of at most BAY x BAY, cut on even lines, no slivers."""
+    BAY = bay or globals()["BAY"]
     if not F_open:
         return []
     x0, y0, x1, y1 = bbox(F_open)
@@ -807,12 +816,106 @@ def front_office_band(plan, body, box, front, usable):
     band = {c for c in body if dist(c) < d and c in usable}
     return band if len(band) >= 300 else set()
 
+GIANT = 20000          # a level this big laid out as offices would hold thousands of rooms
+LAMP = "cave_sgf_01_23"      # the hung lamp of tools/polish_underground.py
+
+
+def departments(plan, dice, usable, box, sides, zones, depth, reserved, avoid=frozenset()):
+    """Vanilla's walled rooms along the walls of a big floor (the metal shop, welding
+    booths, paint shop, QC lab, cold rooms, tool crib, stock cage of a vanilla factory or
+    warehouse): `zones` [(room name, width)] laid side by side in strips `depth` deep
+    against the `sides` walls, in turn, until the zones run out. Returns the room ids."""
+    made = []
+    queue = list(zones)
+    for side in sides:
+        if not queue:
+            break
+        free_sqs = usable - set(plan.room_of) - reserved - set(avoid)
+        for start, n, at in sorted(straight_runs(free_sqs, side, box, depth), key=lambda r: -r[1]):
+            a = start + 3                                # an aisle at each end of the strip
+            while queue and a + queue[0][1] <= start + n - 3:
+                name, w = queue[0]
+                sqs = {to_xy(side, box, aa, at + k) for aa in range(a, a + w) for k in range(depth)}
+                if all(c in free_sqs and c not in plan.room_of for c in sqs):
+                    made.append(plan.add_room(name, sqs, True))
+                    queue.pop(0)
+                a += w
+            if not queue:
+                break
+    return [i for i in made if i >= 0]
+
+MACHINE_ROOMS = ("factory", "radiofactory", "cabinetfactory")        # production lines
+RACK_ROOMS = ("warehouse", "storage", "factorystorage", "grocerystorage", "producestorage", "carsupply",
+              "electronicsstorage", "furniturestorage", "loggingwarehouse", "clothingstorage",
+              "departmentstorage", "outdoorsupply_storage", "officestorage", "coldstorage", "groceryfreezer")
+
+
+def department_grid(plan, dice, area, mix, size, aisle, reserved, walled=True):
+    """The floor as vanilla's factories and business parks are: walled departments
+    (production halls, the metal shop, the paint shop, the QC lab, cold rooms, tenant
+    warehouses) in blocks of `size`, `aisle` squares of open floor between them (the
+    walkways and truck lanes). `mix` [(room name, weight)]. Returns the room ids."""
+    if not area:
+        return []
+    x0, y0, x1, y1 = bbox(area)
+    bw, bh = size
+    if (x1 - x0) < (y1 - y0):
+        bw, bh = bh, bw                        # blocks run with the floor's long side
+    names = [n for n, w in mix for _k in range(w)]
+    made = []
+    # a walkway round the rooms already planned (the front offices, the cold rooms on the
+    # walls), so their doors open onto floor, not onto a department's wall
+    a2 = max(3, aisle)
+    near_rooms = {(c[0] + dx, c[1] + dy) for c, i in plan.room_of.items() if plan.rooms[i][2]
+                  for dx in range(-a2, a2 + 1) for dy in range(-a2, a2 + 1)}
+    area = area - near_rooms
+    for gy in range(y0, y1 + 1, bh + aisle):
+        for gx in range(x0, x1 + 1, bw + aisle):
+            rect = {(x, y) for x in range(gx, min(gx + bw, x1 + 1)) for y in range(gy, min(gy + bh, y1 + 1))}
+            if len(rect) < 0.45 * bw * bh:
+                continue                       # an offcut by the far wall: floor, not a room
+            sqs = {c for c in rect if c in area and c not in plan.room_of and c not in reserved}
+            if len(sqs) < 0.75 * len(rect):
+                continue
+            sqs = max(components(sqs), key=len)
+            if len(sqs) < 60 or not core(sqs, 4):
+                continue
+            name = names[dice.between(0, len(names) - 1, "dept", gx, gy)]
+            made.append(plan.add_room(name, sqs, walled))
+    return [i for i in made if i >= 0]
+
+
+def fit_department(plan, dice, i, free, reserved, door_near, fill):
+    """Fit out one department: production lines, racking, or vanilla's own room."""
+    name, sqs, walled = plan.rooms[i]
+    if not walled:
+        # a store's department on the open sales floor: vanilla's own shop laid out across it
+        # (its stock about as thick as a vanilla shop's), shop shelving where vanilla has none
+        before = len(plan.furniture)
+        furnish_from_stamp(plan, name, sqs, dice, free, i,
+                           {c for c in sqs if any(n not in sqs for n in neighbours(c))}, cap=max(48, len(sqs) // 9))
+        if len(plan.furniture) == before:
+            rack_rows(plan, dice, sqs, free, reserved, door_near, 1.0, kind="shop", tag=f"s{i}")
+        return
+    inner = {c for c in sqs if all(n in sqs for n in neighbours(c))}
+    if name in MACHINE_ROOMS:
+        before = len(plan.furniture)
+        furnish_room(plan, "_production", sqs, dice, free, i)
+        if len(plan.furniture) == before:
+            machine_lines(plan, dice, inner, free, reserved, door_near, max(fill, 0.45), tag=f"d{i}")
+        return
+    before = len(plan.furniture)
+    furnish_room(plan, name, sqs, dice, free, i)
+    if len(plan.furniture) == before and name in RACK_ROOMS:
+        rack_rows(plan, dice, inner, free, reserved, door_near, fill, tag=f"d{i}")
+
 
 def plan_level(F, stairs, purpose, spec, seed, z, free, edge_kind, door_near, street=None, landings=()):
     """The whole plan for one level. `free(x, y)` bare floor; `edge_kind(square, 'W'|'N')`
     'wall' / 'door' / None; `door_near(x, y, r)` a door or window within r."""
     plan = Plan(set(F))
     plan.near_opening = door_near      # furniture keeps clear of outer doors and windows
+    plan.own_lamps = bool(spec.get("lamps"))     # a dug level hangs its own lamps: none from stamps
     dice = Dice(seed)
     reserved = set()
     for x, y in stairs:
@@ -838,6 +941,14 @@ def plan_level(F, stairs, purpose, spec, seed, z, free, edge_kind, door_near, st
     dock_side = max(others, key=lambda s: (len(doors_out[s]), s == OPP[front]))
     big = len(body) >= 2500
     style = spec["style"]
+    if style == "office_floor" and len(body) >= GIANT:
+        # a giant floor (a KnoxMap block 300 squares across): offices along the front, the
+        # rest records and mezzanine storage in racked bays, not thousands of little rooms
+        style = "racks"
+        spec = dict(spec, hall=spec.get("giant_hall", "officestorage"), rack_fill=0.35, dock=None,
+                    front_seq=spec.get("seq") or FRONT_SEQ,
+                    zones=(("meetingroom", 10), ("officestorage", 10), ("breakroom", 8), ("bathroom", 6),
+                           ("bathroom", 6), ("janitor", 4), ("office", 9), ("security", 6)), zone_depth=8)
 
     def hall_ok(r):
         return r is None or r < 0 or not plan.rooms[r][2]
@@ -854,7 +965,8 @@ def plan_level(F, stairs, purpose, spec, seed, z, free, edge_kind, door_near, st
         wing_info = wing(plan, dice, usable, box, front, entrance, list(spec["block"]), lobby=True,
                          corridor=False, depth=6)
         storage_units(plan, dice, body, usable, box, front, reserved)
-    elif big and style in ("racks", "machines", "aisles") and front_office_band(plan, body, box, front, usable):
+    elif big and style in ("racks", "machines", "aisles") and spec.get("front_band", True) \
+            and front_office_band(plan, body, box, front, usable):
         # front of house as vanilla builds it: a block of walled rooms along the front wall
         # (reception, offices, shipping office, break room, rest rooms, locker room) on
         # corridors that open onto the floor behind
@@ -878,6 +990,19 @@ def plan_level(F, stairs, purpose, spec, seed, z, free, edge_kind, door_near, st
         wing_info = wing_info or set()
     # rooms the purpose walls off on its floor
     extra = []
+    if spec.get("zones") and big:
+        # the walled rooms vanilla puts along a big floor's walls: back wall first, then the
+        # sides; never the dock wall; the front of a store only clear of its entrance
+        sides = [OPP[front]] + [s2 for s2 in SIDES if s2 not in (front, OPP[front])]
+        if spec.get("dock"):
+            sides = [s2 for s2 in sides if s2 != dock_side]
+        avoid = set()
+        if spec.get("zones_front"):
+            sides.append(front)
+            if entrance is not None:
+                avoid = {c for c in usable if abs((c[0] if front in "NS" else c[1]) - entrance) < 12}
+        extra += departments(plan, dice, usable, box, sides, spec["zones"], spec.get("zone_depth", 10),
+                             reserved, avoid)
     for k, (name, w, h) in enumerate(spec.get("rooms", ())):
         if len(body) < (w + 6) * (h + 6) * 3:
             continue
@@ -929,9 +1054,42 @@ def plan_level(F, stairs, purpose, spec, seed, z, free, edge_kind, door_near, st
             door_between(plan, i, hall_ok, reserved, prefer=far)
     # fit out the floor
     main = (open_floor & body) - reserved
+    depts = []
+    if spec.get("grid") and big:
+        depts = department_grid(plan, dice, main, spec["grid"], spec.get("block_size", (26, 20)),
+                                spec.get("aisle", 4), reserved)
+        for i in depts:
+            door_between(plan, i, hall_ok, reserved)
+            if len(plan.rooms[i][1]) >= 300:   # a big department: a second door at its far end
+                sqs = plan.rooms[i][1]
+                door_between(plan, i, hall_ok, reserved, prefer=max(sqs) if dice.roll("dd", i) < 0.5 else min(sqs))
+        open_floor = open_floor - set(plan.room_of)
+        main = (open_floor & body) - reserved
+        style = "grid"                         # the walkways between stay clear
+    sections = []
+    if spec.get("sections") and big and style == "aisles":
+        # a big-box store's sales floor in departments (grocery, clothing, hardware, ...), as
+        # vanilla's department stores and malls are: open to each other, walkways between
+        sections = department_grid(plan, dice, main, spec["sections"], spec.get("section_size", (30, 22)),
+                                   3, reserved, walled=False)
+        depts += sections
+        main = (open_floor & body) - reserved - set(plan.room_of)
     fill = spec["fill"] * (0.85 + 0.3 * dice.roll("fill"))
+    if spec.get("lanes") and main:
+        # truck lanes: a drive five squares wide down the long axis and across it, kept clear
+        x0, y0, x1, y1 = bbox(main)
+        mx, my = (x0 + x1) // 2, (y0 + y1) // 2
+        lane = {c for c in main if abs(c[1] - my) <= 2} if (x1 - x0) >= (y1 - y0) else \
+            {c for c in main if abs(c[0] - mx) <= 2}
+        step = 48
+        for c in main:
+            k = (c[0] - x0) if (x1 - x0) >= (y1 - y0) else (c[1] - y0)
+            if k % step in (step // 2 - 2, step // 2 - 1, step // 2, step // 2 + 1, step // 2 + 2):
+                lane.add(c)
+        plan.keep_clear |= lane
     if style == "racks":
-        rack_rows(plan, dice, main, free, reserved, door_near, 1.0)     # whole rows, as vanilla: no gaps
+        rack_fill = spec.get("rack_fill", 1.0 if len(body) < GIANT else 0.5)     # whole rows, as vanilla
+        rack_rows(plan, dice, main, free, reserved, door_near, rack_fill)
     elif style == "machines":
         machine_lines(plan, dice, main, free, reserved, door_near, fill)
     elif style == "aisles":
@@ -941,7 +1099,8 @@ def plan_level(F, stairs, purpose, spec, seed, z, free, edge_kind, door_near, st
         x0, y0, x1, y1 = bbox(main) if main else (0, 0, 0, 0)
         front_band = {c for c in shop_floor if (c[1] - y0 if front == "N" else y1 - c[1] if front == "S" else
                                                 c[0] - x0 if front == "W" else x1 - c[0]) < 10}
-        rack_rows(plan, dice, shop_floor - front_band, free, reserved, door_near, 1.0, kind="shop", tag="shop")
+        if not sections:
+            rack_rows(plan, dice, shop_floor - front_band, free, reserved, door_near, 1.0, kind="shop", tag="shop")
     elif style == "military":
         rack_rows(plan, dice, main, free, reserved, door_near, fill, kind="military", tag="mil")
     elif style in ("sparse", "vacant", "units"):
@@ -955,14 +1114,24 @@ def plan_level(F, stairs, purpose, spec, seed, z, free, edge_kind, door_near, st
     if dock:
         for c in sorted(dock):
             x, y = c
-            if (x % 4 == 1 and y % 3 == 1 and dice.roll("dock", c) < 0.3 and clear_ok(plan, c, free, reserved)
-                    and not door_near(x, y, 2)):
-                plan.put(c, PALLET if (x + y) % 2 else BOX)
+            # staging lanes: loaded pallets two by two, a lane between, as on a vanilla dock
+            if (x % 4 in (1, 2) and y % 3 == 1 and dice.roll("dock", (x // 4, y)) < 0.55
+                    and clear_ok(plan, c, free, reserved) and not door_near(x, y, 2)):
+                plan.put(c, BOX if dice.roll("dockb", c) < 0.25 else PALLET)
+    for i in depts:
+        fit_department(plan, dice, i, free, reserved, door_near, spec.get("rack_fill", fill))
     for i, (name, sqs, walled) in enumerate(plan.rooms):
-        if walled and name != "hall":
+        if walled and name != "hall" and i not in depts:
             furnish_room(plan, name, sqs, dice, free, i)
+    if spec.get("lamps"):
+        # a dug floor has no windows: a hung lamp every `lamps` squares over the open floor
+        g = spec["lamps"]
+        for c in sorted(open_floor):
+            if c[0] % g == g // 2 and c[1] % g == g // 2 and clear_ok(plan, c, free, reserved):
+                plan.put(c, LAMP)
     # open floor, the dock and the arms as rooms
-    for name, sqs in split_bays(open_floor, spec["hall"]):
+    open_floor -= set(plan.room_of)
+    for name, sqs in split_bays(open_floor, spec["hall"], spec.get("bay", 80 if style == "aisles" else 40)):
         plan.add_room(name, sqs, False)
     if dock:
         plan.add_room(spec["dock"], dock, False)
@@ -980,6 +1149,20 @@ def plan_level(F, stairs, purpose, spec, seed, z, free, edge_kind, door_near, st
                 plan.room_of[c] = j
         else:
             plan.add_room(spec["hall"], comp, False)
+    # a square or two of open floor walled in among rooms (rubble, a column of rock, a
+    # stair post in a dug level) joins the room round it, never a room of its own
+    for i, (name, sqs, walled) in enumerate(plan.rooms):
+        if walled or not sqs or len(sqs) >= 6:
+            continue
+        touch = collections.Counter(plan.room_of[n] for c in sqs for n in neighbours(c)
+                                    if n in plan.room_of and plan.room_of[n] != i and plan.rooms[plan.room_of[n]][1])
+        if not touch:
+            continue
+        j = touch.most_common(1)[0][0]
+        for c in sqs:
+            plan.rooms[j][1].add(c)
+            plan.room_of[c] = j
+        plan.rooms[i][1] = set()
     entries = {c for s in SIDES for c, _a in doors_out[s]} | (reserved & plan.F)
     connect(plan, entries, reserved)
     return plan
