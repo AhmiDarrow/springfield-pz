@@ -1,0 +1,7 @@
+{
+    "Sandbox_SpringfieldMO": "Springfield",
+    "Sandbox_SpringfieldMO_LocalLegends": "지역 전설",
+    "Sandbox_SpringfieldMO_LegendHours": "전설 출몰: 간격(시간)",
+    "Sandbox_SpringfieldMO_LegendHours_tooltip": "야외에 있는 플레이어가 전설과 마주치는 사이에 대략 몇 게임 시간이 지나는지. 각 전설은 자기 영역에 머물며(Gowrow는 동굴과 개울, Howler는 북쪽 숲, Snawfus와 Blue Man은 서쪽 언덕, Ratmen은 시내의 Jordan Creek) 그곳에서 자기 시간에 모습을 드러낸다. 대개는 흔적만 발견하게 된다. 이 시간의 절반 안에 두 번 나타나지는 않는다. 낮을수록 자주. 0이면 고정 장소만 남는다.",
+    "Sandbox_SpringfieldMO_LocalLegends_tooltip": "1993년 7월 News-Leader가 농담거리로 삼던 것들. 기본값은 켜짐. 끄면 여덟 중 아무것도 나타나지 않는다: Subject, Graft, Gowrow, Howler, the Kept, Snawfus, the Blue Man, Ratman. 방호복과 실험복은 어느 쪽이든 벙커의 평범한 시체다."
+}

@@ -1,0 +1,7882 @@
+{
+"source": "OpenStreetMap contributors (ODbL), Overpass API, 2026-12; building centres in world tiles",
+"features": [
+{
+"x": 54016,
+"y": 38267,
+"tags": {
+"building": "yes",
+"name": "Dollar General Market",
+"shop": "supermarket"
+},
+"osm": 1474178027
+},
+{
+"x": 65736,
+"y": 41332,
+"tags": {
+"building": "warehouse",
+"name": "John Deere Reman"
+},
+"osm": 608507880
+},
+{
+"x": 63485,
+"y": 41547,
+"tags": {
+"building": "commercial",
+"name": "Logistics Center"
+},
+"osm": 1119904946
+},
+{
+"x": 54094,
+"y": 41640,
+"tags": {
+"building": "retail",
+"shop": "convenience"
+},
+"osm": 1225193746
+},
+{
+"x": 53994,
+"y": 41641,
+"tags": {
+"building": "retail"
+},
+"osm": 1225193741
+},
+{
+"x": 54109,
+"y": 41719,
+"tags": {
+"building": "retail"
+},
+"osm": 1225193743
+},
+{
+"x": 54079,
+"y": 42433,
+"tags": {
+"building": "yes",
+"name": "Interstate Inspection",
+"shop": "car_repair"
+},
+"osm": 509275238
+},
+{
+"x": 49932,
+"y": 42627,
+"tags": {
+"building": "retail",
+"name": "Maverik",
+"shop": "convenience"
+},
+"osm": 161787450
+},
+{
+"x": 53992,
+"y": 42645,
+"tags": {
+"building": "retail"
+},
+"osm": 509275240
+},
+{
+"x": 49718,
+"y": 42691,
+"tags": {
+"building": "retail",
+"name": "Lowe's",
+"shop": "doityourself"
+},
+"osm": 161787380
+},
+{
+"x": 43523,
+"y": 42724,
+"tags": {
+"building": "warehouse",
+"name": "Airfield S.R.E Facility"
+},
+"osm": 879059119
+},
+{
+"x": 49956,
+"y": 42759,
+"tags": {
+"building": "retail",
+"name": "Maverik",
+"shop": "convenience"
+},
+"osm": 161787448
+},
+{
+"x": 55418,
+"y": 42770,
+"tags": {
+"building": "church",
+"name": "Water Mill Church of Christ"
+},
+"osm": 1445456901
+},
+{
+"x": 55187,
+"y": 43002,
+"tags": {
+"building": "retail",
+"name": "Honda of the Ozarks",
+"shop": "motorcycle"
+},
+"osm": 1410648421
+},
+{
+"x": 60403,
+"y": 43054,
+"tags": {
+"building": "warehouse",
+"name": "Amazon"
+},
+"osm": 1554634691
+},
+{
+"x": 54598,
+"y": 43058,
+"tags": {
+"building": "retail",
+"name": "Cracker Barrel"
+},
+"osm": 161787343
+},
+{
+"x": 60637,
+"y": 43066,
+"tags": {
+"building": "industrial"
+},
+"osm": 1554634678
+},
+{
+"x": 59437,
+"y": 43071,
+"tags": {
+"building": "industrial"
+},
+"osm": 1554634681
+},
+{
+"x": 43421,
+"y": 43088,
+"tags": {
+"building": "warehouse"
+},
+"osm": 879059109
+},
+{
+"x": 59144,
+"y": 43130,
+"tags": {
+"building": "industrial"
+},
+"osm": 1554634680
+},
+{
+"x": 49717,
+"y": 43171,
+"tags": {
+"building": "retail",
+"name": "Walmart Supercenter",
+"shop": "supermarket"
+},
+"osm": 161787463
+},
+{
+"x": 57881,
+"y": 43183,
+"tags": {
+"building": "retail"
+},
+"osm": 509006740
+},
+{
+"x": 54645,
+"y": 43188,
+"tags": {
+"building": "yes",
+"name": "Candlewood Suites Springfield"
+},
+"osm": 161787369
+},
+{
+"x": 58020,
+"y": 43201,
+"tags": {
+"building": "retail"
+},
+"osm": 509006738
+},
+{
+"x": 60411,
+"y": 43204,
+"tags": {
+"building": "industrial"
+},
+"osm": 1554634690
+},
+{
+"x": 54517,
+"y": 43238,
+"tags": {
+"building": "retail",
+"name": "Steak 'n Shake"
+},
+"osm": 158085404
+},
+{
+"x": 57875,
+"y": 43266,
+"tags": {
+"building": "retail"
+},
+"osm": 509006735
+},
+{
+"x": 57939,
+"y": 43271,
+"tags": {
+"building": "retail"
+},
+"osm": 509006736
+},
+{
+"x": 49950,
+"y": 43273,
+"tags": {
+"building": "retail",
+"name": "McDonald's"
+},
+"osm": 161787350
+},
+{
+"x": 58004,
+"y": 43280,
+"tags": {
+"building": "retail"
+},
+"osm": 509006737
+},
+{
+"x": 54375,
+"y": 43289,
+"tags": {
+"building": "retail",
+"name": "Whole Hog Cafe"
+},
+"osm": 161787324
+},
+{
+"x": 50120,
+"y": 43318,
+"tags": {
+"building": "retail"
+},
+"osm": 509300659
+},
+{
+"x": 54362,
+"y": 43341,
+"tags": {
+"building": "retail",
+"name": "Ruby Tuesday"
+},
+"osm": 161787413
+},
+{
+"x": 49841,
+"y": 43366,
+"tags": {
+"building": "retail"
+},
+"osm": 720803202
+},
+{
+"x": 49875,
+"y": 43388,
+"tags": {
+"building": "retail"
+},
+"osm": 720803201
+},
+{
+"x": 49883,
+"y": 43419,
+"tags": {
+"building": "retail"
+},
+"osm": 720803200
+},
+{
+"x": 49867,
+"y": 43438,
+"tags": {
+"building": "retail"
+},
+"osm": 720803199
+},
+{
+"x": 50089,
+"y": 43465,
+"tags": {
+"building": "retail"
+},
+"osm": 502460395
+},
+{
+"x": 49876,
+"y": 43466,
+"tags": {
+"building": "retail"
+},
+"osm": 720803198
+},
+{
+"x": 55089,
+"y": 43473,
+"tags": {
+"building": "warehouse"
+},
+"osm": 220547863
+},
+{
+"x": 49956,
+"y": 43476,
+"tags": {
+"building": "retail"
+},
+"osm": 502460396
+},
+{
+"x": 59773,
+"y": 43495,
+"tags": {
+"building": "industrial"
+},
+"osm": 279840323
+},
+{
+"x": 59541,
+"y": 43498,
+"tags": {
+"building": "industrial"
+},
+"osm": 1554634673
+},
+{
+"x": 49874,
+"y": 43500,
+"tags": {
+"building": "retail"
+},
+"osm": 720803197
+},
+{
+"x": 49873,
+"y": 43527,
+"tags": {
+"building": "retail"
+},
+"osm": 720803196
+},
+{
+"x": 50105,
+"y": 43530,
+"tags": {
+"building": "retail"
+},
+"osm": 502460394
+},
+{
+"x": 57886,
+"y": 43535,
+"tags": {
+"building": "retail",
+"name": "ArmorThane"
+},
+"osm": 509006733
+},
+{
+"x": 59061,
+"y": 43539,
+"tags": {
+"building": "industrial"
+},
+"osm": 1554634672
+},
+{
+"x": 59341,
+"y": 43555,
+"tags": {
+"building": "industrial"
+},
+"osm": 1554634671
+},
+{
+"x": 49872,
+"y": 43565,
+"tags": {
+"building": "retail"
+},
+"osm": 720803195
+},
+{
+"x": 57747,
+"y": 43571,
+"tags": {
+"building": "warehouse",
+"name": "Keebler"
+},
+"osm": 509006731
+},
+{
+"x": 49952,
+"y": 43601,
+"tags": {
+"building": "retail"
+},
+"osm": 502460393
+},
+{
+"x": 49865,
+"y": 43603,
+"tags": {
+"building": "retail"
+},
+"osm": 720803194
+},
+{
+"x": 60106,
+"y": 43616,
+"tags": {
+"building": "industrial"
+},
+"osm": 279840321
+},
+{
+"x": 49830,
+"y": 43654,
+"tags": {
+"building": "yes",
+"name": "Big Lots",
+"shop": "department_store"
+},
+"osm": 502460390
+},
+{
+"x": 60096,
+"y": 43659,
+"tags": {
+"building": "industrial"
+},
+"osm": 279840322
+},
+{
+"x": 57897,
+"y": 43685,
+"tags": {
+"building": "industrial",
+"name": "Falcon Steel, Inc."
+},
+"osm": 509006725
+},
+{
+"x": 49960,
+"y": 43703,
+"tags": {
+"building": "retail"
+},
+"osm": 509300665
+},
+{
+"x": 59975,
+"y": 43713,
+"tags": {
+"building": "industrial"
+},
+"osm": 279839616
+},
+{
+"x": 49895,
+"y": 43740,
+"tags": {
+"building": "retail"
+},
+"osm": 502460389
+},
+{
+"x": 58892,
+"y": 43805,
+"tags": {
+"building": "industrial"
+},
+"osm": 1554634669
+},
+{
+"x": 54630,
+"y": 43851,
+"tags": {
+"building": "retail",
+"name": "Walmart Supercenter",
+"shop": "supermarket"
+},
+"osm": 283028680
+},
+{
+"x": 57893,
+"y": 43851,
+"tags": {
+"building": "retail",
+"name": "Bobcat of Springfield"
+},
+"osm": 509006717
+},
+{
+"x": 49911,
+"y": 43857,
+"tags": {
+"building": "retail"
+},
+"osm": 720803193
+},
+{
+"x": 49927,
+"y": 43857,
+"tags": {
+"building": "retail"
+},
+"osm": 720803192
+},
+{
+"x": 49950,
+"y": 43857,
+"tags": {
+"building": "retail"
+},
+"osm": 720803191
+},
+{
+"x": 54845,
+"y": 43887,
+"tags": {
+"building": "retail"
+},
+"osm": 509028746
+},
+{
+"x": 53115,
+"y": 43898,
+"tags": {
+"building": "industrial",
+"name": "Hiland Dairy"
+},
+"osm": 509061699
+},
+{
+"x": 49836,
+"y": 43901,
+"tags": {
+"building": "retail"
+},
+"osm": 502460387
+},
+{
+"x": 49656,
+"y": 43917,
+"tags": {
+"building": "yes",
+"name": "Price Cutter Plus",
+"shop": "supermarket"
+},
+"osm": 502460388
+},
+{
+"x": 48005,
+"y": 43924,
+"tags": {
+"building": "retail"
+},
+"osm": 502975085
+},
+{
+"x": 47637,
+"y": 43933,
+"tags": {
+"building": "yes",
+"name": "Greene County Freight & Food Sales",
+"shop": "general"
+},
+"osm": 1393253426
+},
+{
+"x": 53246,
+"y": 43941,
+"tags": {
+"building": "commercial",
+"name": "Hiland Dairy"
+},
+"osm": 509061698
+},
+{
+"x": 57902,
+"y": 43941,
+"tags": {
+"building": "retail"
+},
+"osm": 509006715
+},
+{
+"x": 54180,
+"y": 43942,
+"tags": {
+"building": "yes",
+"name": "ALDI",
+"shop": "supermarket"
+},
+"osm": 502975073
+},
+{
+"x": 48623,
+"y": 43954,
+"tags": {
+"building": "retail"
+},
+"osm": 502975081
+},
+{
+"x": 54844,
+"y": 43955,
+"tags": {
+"building": "retail"
+},
+"osm": 505647469
+},
+{
+"x": 50658,
+"y": 43967,
+"tags": {
+"building": "retail"
+},
+"osm": 509085480
+},
+{
+"x": 50736,
+"y": 43967,
+"tags": {
+"building": "yes",
+"name": "O'Reilly Auto Parts",
+"shop": "car_parts"
+},
+"osm": 502460385
+},
+{
+"x": 54963,
+"y": 43967,
+"tags": {
+"building": "yes",
+"name": "Legendary Autoworks & Frame",
+"shop": "car_repair"
+},
+"osm": 509028740
+},
+{
+"x": 50709,
+"y": 43968,
+"tags": {
+"building": "yes",
+"name": "Aaron's",
+"shop": "furniture"
+},
+"osm": 509085478
+},
+{
+"x": 51750,
+"y": 43972,
+"tags": {
+"building": "retail"
+},
+"osm": 502975078
+},
+{
+"x": 53506,
+"y": 43972,
+"tags": {
+"building": "yes",
+"shop": "car_repair"
+},
+"osm": 509061691
+},
+{
+"x": 52717,
+"y": 43975,
+"tags": {
+"building": "yes",
+"shop": "car_repair"
+},
+"osm": 509061707
+},
+{
+"x": 48293,
+"y": 43977,
+"tags": {
+"building": "retail"
+},
+"osm": 502975083
+},
+{
+"x": 48999,
+"y": 43977,
+"tags": {
+"building": "commercial",
+"name": "Wheeler Metals"
+},
+"osm": 509318485
+},
+{
+"x": 52702,
+"y": 43978,
+"tags": {
+"building": "yes",
+"shop": "car_repair"
+},
+"osm": 509061708
+},
+{
+"x": 51884,
+"y": 43980,
+"tags": {
+"building": "yes",
+"name": "Mitchem Tire",
+"shop": "car_repair"
+},
+"osm": 502975077
+},
+{
+"x": 55263,
+"y": 43981,
+"tags": {
+"building": "yes",
+"name": "FFO Home",
+"shop": "furniture"
+},
+"osm": 505647467
+},
+{
+"x": 54381,
+"y": 43984,
+"tags": {
+"building": "retail"
+},
+"osm": 1133963658
+},
+{
+"x": 52771,
+"y": 43987,
+"tags": {
+"building": "yes",
+"name": "Roy Rogers",
+"shop": "car_parts"
+},
+"osm": 502975075
+},
+{
+"x": 55171,
+"y": 43987,
+"tags": {
+"building": "yes",
+"name": "Ozarko Tire Center",
+"shop": "tyres"
+},
+"osm": 509028737
+},
+{
+"x": 55339,
+"y": 43987,
+"tags": {
+"building": "retail"
+},
+"osm": 505647468
+},
+{
+"x": 50481,
+"y": 43991,
+"tags": {
+"building": "retail"
+},
+"osm": 1415672315
+},
+{
+"x": 56069,
+"y": 43991,
+"tags": {
+"building": "yes",
+"name": "Dancey Collision Repair",
+"shop": "car_repair"
+},
+"osm": 509028723
+},
+{
+"x": 51638,
+"y": 44000,
+"tags": {
+"building": "yes",
+"name": "Bumper to Bumper",
+"shop": "car_parts"
+},
+"osm": 509085447
+},
+{
+"x": 53790,
+"y": 44003,
+"tags": {
+"building": "retail",
+"name": "Red Brick Center"
+},
+"osm": 502975071
+},
+{
+"x": 54849,
+"y": 44003,
+"tags": {
+"building": "yes",
+"name": "O'Reilly Auto Parts",
+"shop": "car_parts"
+},
+"osm": 505647470
+},
+{
+"x": 55567,
+"y": 44003,
+"tags": {
+"building": "retail"
+},
+"osm": 505647466
+},
+{
+"x": 50495,
+"y": 44008,
+"tags": {
+"building": "retail"
+},
+"osm": 1415672314
+},
+{
+"x": 57902,
+"y": 44015,
+"tags": {
+"building": "retail"
+},
+"osm": 509006709
+},
+{
+"x": 53280,
+"y": 44020,
+"tags": {
+"building": "yes",
+"name": "Clint's Auto Service",
+"shop": "car_repair"
+},
+"osm": 509061696
+},
+{
+"x": 53393,
+"y": 44020,
+"tags": {
+"building": "yes",
+"name": "Boyz & Toyz Auto Service",
+"shop": "car_repair"
+},
+"osm": 509061693
+},
+{
+"x": 53496,
+"y": 44026,
+"tags": {
+"building": "yes",
+"name": "Bad Boyz Collision & Customs",
+"shop": "car_repair"
+},
+"osm": 509061688
+},
+{
+"x": 52748,
+"y": 44037,
+"tags": {
+"building": "yes",
+"shop": "car_repair"
+},
+"osm": 509061706
+},
+{
+"x": 52849,
+"y": 44038,
+"tags": {
+"building": "yes",
+"shop": "car_repair"
+},
+"osm": 509061703
+},
+{
+"x": 58080,
+"y": 44052,
+"tags": {
+"building": "commercial",
+"name": "Sheet Metal Workers' Local 36"
+},
+"osm": 509006775
+},
+{
+"x": 51546,
+"y": 44056,
+"tags": {
+"building": "yes",
+"shop": "car_repair"
+},
+"osm": 509085452
+},
+{
+"x": 51568,
+"y": 44058,
+"tags": {
+"building": "yes",
+"shop": "car_repair"
+},
+"osm": 509085451
+},
+{
+"x": 48542,
+"y": 44063,
+"tags": {
+"building": "yes",
+"shop": "car_repair"
+},
+"osm": 509325374
+},
+{
+"x": 51360,
+"y": 44065,
+"tags": {
+"building": "retail"
+},
+"osm": 502975079
+},
+{
+"x": 49615,
+"y": 44067,
+"tags": {
+"building": "yes",
+"shop": "car_repair"
+},
+"osm": 509318474
+},
+{
+"x": 51944,
+"y": 44069,
+"tags": {
+"building": "retail"
+},
+"osm": 502975076
+},
+{
+"x": 54085,
+"y": 44072,
+"tags": {
+"building": "yes",
+"name": "A-1 Custom Muffler & Brake",
+"shop": "car_repair"
+},
+"osm": 509061677
+},
+{
+"x": 49764,
+"y": 44073,
+"tags": {
+"building": "retail"
+},
+"osm": 505631715
+},
+{
+"x": 49819,
+"y": 44075,
+"tags": {
+"building": "retail"
+},
+"osm": 505631716
+},
+{
+"x": 49860,
+"y": 44077,
+"tags": {
+"building": "yes",
+"name": "JBC",
+"shop": "car_repair"
+},
+"osm": 509300680
+},
+{
+"x": 50257,
+"y": 44080,
+"tags": {
+"building": "retail"
+},
+"osm": 509300679
+},
+{
+"x": 48043,
+"y": 44086,
+"tags": {
+"building": "retail"
+},
+"osm": 502975084
+},
+{
+"x": 49054,
+"y": 44089,
+"tags": {
+"building": "retail",
+"name": "Race Brothers Farm & Home Supply"
+},
+"osm": 509318484
+},
+{
+"x": 54120,
+"y": 44093,
+"tags": {
+"building": "yes",
+"name": "AutoZone",
+"shop": "car_parts"
+},
+"osm": 509061676
+},
+{
+"x": 48657,
+"y": 44101,
+"tags": {
+"building": "retail"
+},
+"osm": 509325378
+},
+{
+"x": 53790,
+"y": 44108,
+"tags": {
+"building": "retail",
+"name": "Cedarwood Plaza"
+},
+"osm": 502975072
+},
+{
+"x": 48546,
+"y": 44111,
+"tags": {
+"building": "yes",
+"shop": "car_repair"
+},
+"osm": 509325375
+},
+{
+"x": 48441,
+"y": 44118,
+"tags": {
+"building": "retail"
+},
+"osm": 502975082
+},
+{
+"x": 54476,
+"y": 44131,
+"tags": {
+"building": "yes",
+"name": "Take 5 Oil Change",
+"shop": "car_repair"
+},
+"osm": 1393638779
+},
+{
+"x": 55770,
+"y": 44180,
+"tags": {
+"building": "warehouse"
+},
+"osm": 1013376306
+},
+{
+"x": 54580,
+"y": 44238,
+"tags": {
+"building": "retail"
+},
+"osm": 509028747
+},
+{
+"x": 55783,
+"y": 44256,
+"tags": {
+"building": "warehouse"
+},
+"osm": 1013376305
+},
+{
+"x": 55214,
+"y": 44385,
+"tags": {
+"building": "warehouse",
+"name": "Pepsi Beverages"
+},
+"osm": 509028743
+},
+{
+"x": 50206,
+"y": 44430,
+"tags": {
+"building": "yes",
+"name": "Hedden's Automotive",
+"shop": "car_parts"
+},
+"osm": 509300683
+},
+{
+"x": 51210,
+"y": 44467,
+"tags": {
+"building": "retail"
+},
+"osm": 509322466
+},
+{
+"x": 55874,
+"y": 44469,
+"tags": {
+"building": "warehouse",
+"name": "Bass Pro Shops (SDC)"
+},
+"osm": 509028729
+},
+{
+"x": 47409,
+"y": 44477,
+"tags": {
+"building": "industrial"
+},
+"osm": 838332070
+},
+{
+"x": 55780,
+"y": 44597,
+"tags": {
+"building": "warehouse"
+},
+"osm": 1013376304
+},
+{
+"x": 55671,
+"y": 44673,
+"tags": {
+"building": "warehouse"
+},
+"osm": 1013376307
+},
+{
+"x": 51123,
+"y": 44874,
+"tags": {
+"building": "yes",
+"name": "Woodlands Heights Presbyterian Church"
+},
+"osm": 837518775
+},
+{
+"x": 54772,
+"y": 44891,
+"tags": {
+"building": "warehouse",
+"name": "UPS"
+},
+"osm": 514901502
+},
+{
+"x": 54679,
+"y": 44895,
+"tags": {
+"building": "warehouse"
+},
+"osm": 514901503
+},
+{
+"x": 54604,
+"y": 44905,
+"tags": {
+"building": "warehouse"
+},
+"osm": 514901504
+},
+{
+"x": 54515,
+"y": 44953,
+"tags": {
+"building": "retail"
+},
+"osm": 502915933
+},
+{
+"x": 44755,
+"y": 44995,
+"tags": {
+"building": "commercial",
+"name": "Tank Components Industries"
+},
+"osm": 1570011318
+},
+{
+"x": 54475,
+"y": 45046,
+"tags": {
+"building": "retail"
+},
+"osm": 502915931
+},
+{
+"x": 54812,
+"y": 45097,
+"tags": {
+"building": "yes",
+"shop": "car_repair"
+},
+"osm": 514901509
+},
+{
+"x": 52197,
+"y": 45171,
+"tags": {
+"building": "yes",
+"name": "Stewart Auto Services",
+"shop": "car_repair"
+},
+"osm": 547963818
+},
+{
+"x": 51141,
+"y": 45259,
+"tags": {
+"building": "retail",
+"name": "Brown Derby"
+},
+"osm": 1238329790
+},
+{
+"x": 55401,
+"y": 45346,
+"tags": {
+"building": "yes",
+"shop": "car_repair"
+},
+"osm": 511150108
+},
+{
+"x": 52332,
+"y": 45397,
+"tags": {
+"building": "apartments",
+"name": "Heatherwood Apartments"
+},
+"osm": 1395257990
+},
+{
+"x": 57401,
+"y": 45476,
+"tags": {
+"building": "warehouse",
+"name": "Associated Wholesale Grocers"
+},
+"osm": 510551318
+},
+{
+"x": 57460,
+"y": 45559,
+"tags": {
+"building": "warehouse"
+},
+"osm": 1577629875
+},
+{
+"x": 50055,
+"y": 45580,
+"tags": {
+"building": "yes",
+"name": "Surplus Warehouse",
+"shop": "doityourself"
+},
+"osm": 543780848
+},
+{
+"x": 54648,
+"y": 45586,
+"tags": {
+"building": "yes",
+"name": "Price Cutter",
+"shop": "supermarket"
+},
+"osm": 502973981
+},
+{
+"x": 54999,
+"y": 45586,
+"tags": {
+"building": "retail",
+"name": "Firemaster"
+},
+"osm": 511133033
+},
+{
+"x": 55078,
+"y": 45589,
+"tags": {
+"building": "retail"
+},
+"osm": 511133035
+},
+{
+"x": 55053,
+"y": 45601,
+"tags": {
+"building": "retail"
+},
+"osm": 511133034
+},
+{
+"x": 57154,
+"y": 45601,
+"tags": {
+"building": "warehouse",
+"name": "SMC Packaging"
+},
+"osm": 511150059
+},
+{
+"x": 56528,
+"y": 45606,
+"tags": {
+"building": "retail"
+},
+"osm": 511150085
+},
+{
+"x": 55380,
+"y": 45618,
+"tags": {
+"building": "retail",
+"name": "Hogan Truck Leasing"
+},
+"osm": 511133042
+},
+{
+"x": 55150,
+"y": 45634,
+"tags": {
+"building": "retail"
+},
+"osm": 511133037
+},
+{
+"x": 55257,
+"y": 45634,
+"tags": {
+"building": "yes",
+"shop": "car_repair"
+},
+"osm": 511133039
+},
+{
+"x": 56812,
+"y": 45635,
+"tags": {
+"building": "retail",
+"name": "All Events Rental"
+},
+"osm": 511150077
+},
+{
+"x": 55121,
+"y": 45636,
+"tags": {
+"building": "retail"
+},
+"osm": 511133036
+},
+{
+"x": 55277,
+"y": 45636,
+"tags": {
+"building": "yes",
+"shop": "car_repair"
+},
+"osm": 511133040
+},
+{
+"x": 57005,
+"y": 45638,
+"tags": {
+"building": "warehouse",
+"name": "SRC"
+},
+"osm": 511150060
+},
+{
+"x": 55303,
+"y": 45639,
+"tags": {
+"building": "retail"
+},
+"osm": 511133041
+},
+{
+"x": 56668,
+"y": 45642,
+"tags": {
+"building": "retail"
+},
+"osm": 511150079
+},
+{
+"x": 56748,
+"y": 45650,
+"tags": {
+"building": "retail",
+"name": "Maverik",
+"shop": "convenience"
+},
+"osm": 609069101
+},
+{
+"x": 55962,
+"y": 45656,
+"tags": {
+"building": "retail"
+},
+"osm": 511150101
+},
+{
+"x": 54522,
+"y": 45688,
+"tags": {
+"building": "warehouse"
+},
+"osm": 511133023
+},
+{
+"x": 54480,
+"y": 45703,
+"tags": {
+"building": "retail",
+"name": "Family Video"
+},
+"osm": 502973980
+},
+{
+"x": 54517,
+"y": 45711,
+"tags": {
+"building": "retail"
+},
+"osm": 511133024
+},
+{
+"x": 56413,
+"y": 45731,
+"tags": {
+"building": "retail"
+},
+"osm": 511150093
+},
+{
+"x": 56369,
+"y": 45736,
+"tags": {
+"building": "retail"
+},
+"osm": 511150094
+},
+{
+"x": 56512,
+"y": 45757,
+"tags": {
+"building": "retail"
+},
+"osm": 511150091
+},
+{
+"x": 54711,
+"y": 45758,
+"tags": {
+"building": "retail"
+},
+"osm": 511133016
+},
+{
+"x": 56893,
+"y": 45763,
+"tags": {
+"building": "retail"
+},
+"osm": 511150069
+},
+{
+"x": 56766,
+"y": 45788,
+"tags": {
+"building": "retail"
+},
+"osm": 511150072
+},
+{
+"x": 57094,
+"y": 45796,
+"tags": {
+"building": "retail"
+},
+"osm": 511150058
+},
+{
+"x": 44308,
+"y": 45810,
+"tags": {
+"building": "commercial",
+"name": "FedEx Freight"
+},
+"osm": 512944006
+},
+{
+"x": 57010,
+"y": 45838,
+"tags": {
+"building": "yes",
+"name": "Freightliner",
+"shop": "truck_repair"
+},
+"osm": 511150061
+},
+{
+"x": 56881,
+"y": 45845,
+"tags": {
+"building": "retail"
+},
+"osm": 511150067
+},
+{
+"x": 56279,
+"y": 45879,
+"tags": {
+"building": "commercial",
+"name": "KO Manufacturing, INC"
+},
+"osm": 511150098
+},
+{
+"x": 54658,
+"y": 45885,
+"tags": {
+"building": "yes",
+"shop": "car_repair"
+},
+"osm": 511133005
+},
+{
+"x": 57126,
+"y": 45993,
+"tags": {
+"building": "retail"
+},
+"osm": 511150064
+},
+{
+"x": 54805,
+"y": 46013,
+"tags": {
+"building": "retail"
+},
+"osm": 511133025
+},
+{
+"x": 54620,
+"y": 46025,
+"tags": {
+"building": "yes",
+"shop": "car_repair"
+},
+"osm": 511133010
+},
+{
+"x": 56905,
+"y": 46204,
+"tags": {
+"building": "retail"
+},
+"osm": 511150065
+},
+{
+"x": 57799,
+"y": 46224,
+"tags": {
+"building": "yes",
+"name": "Haverty's Furniture",
+"shop": "furniture"
+},
+"osm": 503595595
+},
+{
+"x": 54630,
+"y": 46279,
+"tags": {
+"building": "warehouse"
+},
+"osm": 510847588
+},
+{
+"x": 56837,
+"y": 46334,
+"tags": {
+"building": "yes",
+"shop": "car_repair"
+},
+"osm": 510787641
+},
+{
+"x": 56885,
+"y": 46435,
+"tags": {
+"building": "retail"
+},
+"osm": 510787636
+},
+{
+"x": 52385,
+"y": 46482,
+"tags": {
+"building": "yes",
+"name": "O'Reilly Family Event Center"
+},
+"osm": 487519530
+},
+{
+"x": 55167,
+"y": 46529,
+"tags": {
+"building": "yes",
+"name": "Import Specialists",
+"shop": "car_repair"
+},
+"osm": 510847565
+},
+{
+"x": 55212,
+"y": 46556,
+"tags": {
+"building": "retail"
+},
+"osm": 510847564
+},
+{
+"x": 56558,
+"y": 46557,
+"tags": {
+"building": "retail"
+},
+"osm": 510787655
+},
+{
+"x": 56646,
+"y": 46561,
+"tags": {
+"building": "retail"
+},
+"osm": 510787652
+},
+{
+"x": 54482,
+"y": 46562,
+"tags": {
+"building": "retail"
+},
+"osm": 502973979
+},
+{
+"x": 55119,
+"y": 46562,
+"tags": {
+"building": "retail"
+},
+"osm": 510847566
+},
+{
+"x": 56727,
+"y": 46564,
+"tags": {
+"building": "retail",
+"name": "Lakeland Office Systems"
+},
+"osm": 510787647
+},
+{
+"x": 54747,
+"y": 46570,
+"tags": {
+"building": "warehouse",
+"name": "New Stream Enterprises"
+},
+"osm": 510847587
+},
+{
+"x": 54913,
+"y": 46617,
+"tags": {
+"building": "warehouse",
+"name": "SRC"
+},
+"osm": 510847586
+},
+{
+"x": 54528,
+"y": 46622,
+"tags": {
+"building": "retail",
+"name": "Transport Graphics"
+},
+"osm": 511123467
+},
+{
+"x": 52391,
+"y": 46639,
+"tags": {
+"building": "warehouse",
+"name": "Warehouse 3"
+},
+"osm": 838799673
+},
+{
+"x": 52318,
+"y": 46652,
+"tags": {
+"building": "university",
+"name": "O'Reilly Enterprise Center"
+},
+"osm": 1441542605
+},
+{
+"x": 56513,
+"y": 46655,
+"tags": {
+"building": "retail"
+},
+"osm": 510811583
+},
+{
+"x": 53098,
+"y": 46660,
+"tags": {
+"building": "yes",
+"name": "Industry and Transportation Technology Center (ITTC)"
+},
+"osm": 827259828
+},
+{
+"x": 55093,
+"y": 46669,
+"tags": {
+"building": "yes",
+"name": "It's About Time Automotive",
+"shop": "car_repair"
+},
+"osm": 510847569
+},
+{
+"x": 52463,
+"y": 46673,
+"tags": {
+"building": "warehouse",
+"name": "Warehouse 1"
+},
+"osm": 1448344455
+},
+{
+"x": 56655,
+"y": 46679,
+"tags": {
+"building": "retail"
+},
+"osm": 510811585
+},
+{
+"x": 52452,
+"y": 46705,
+"tags": {
+"building": "warehouse",
+"name": "Warehouse 2"
+},
+"osm": 1448344456
+},
+{
+"x": 56915,
+"y": 46723,
+"tags": {
+"building": "retail"
+},
+"osm": 510787620
+},
+{
+"x": 56644,
+"y": 46758,
+"tags": {
+"building": "retail",
+"name": "Hankins Surgical Supply"
+},
+"osm": 510787600
+},
+{
+"x": 53065,
+"y": 46771,
+"tags": {
+"building": "school",
+"name": "Plaster Manufacturing Center"
+},
+"osm": 1219910706
+},
+{
+"x": 56499,
+"y": 46782,
+"tags": {
+"building": "retail",
+"name": "Grainger",
+"shop": "trade"
+},
+"osm": 510811586
+},
+{
+"x": 56769,
+"y": 46785,
+"tags": {
+"building": "yes",
+"name": "City Utilities Electric Operations Center"
+},
+"osm": 510787595
+},
+{
+"x": 53686,
+"y": 46789,
+"tags": {
+"building": "yes",
+"name": "AutoZone",
+"shop": "car_parts"
+},
+"osm": 503575879
+},
+{
+"x": 54347,
+"y": 46796,
+"tags": {
+"building": "retail"
+},
+"osm": 503575877
+},
+{
+"x": 55080,
+"y": 46817,
+"tags": {
+"building": "yes",
+"name": "Tanner's Paint & Body",
+"shop": "car_repair"
+},
+"osm": 510847574
+},
+{
+"x": 45057,
+"y": 46838,
+"tags": {
+"building": "industrial",
+"name": "Ozark Mountain Steel"
+},
+"osm": 569110703
+},
+{
+"x": 55038,
+"y": 46863,
+"tags": {
+"building": "yes",
+"name": "Don's Auto Air & Auto Repair",
+"shop": "car_repair"
+},
+"osm": 510847577
+},
+{
+"x": 50301,
+"y": 46865,
+"tags": {
+"building": "industrial"
+},
+"osm": 1004186896
+},
+{
+"x": 55152,
+"y": 46878,
+"tags": {
+"building": "retail"
+},
+"osm": 510847575
+},
+{
+"x": 50272,
+"y": 46888,
+"tags": {
+"building": "industrial"
+},
+"osm": 1004186897
+},
+{
+"x": 53125,
+"y": 46907,
+"tags": {
+"building": "retail",
+"name": "Jordan Creek"
+},
+"osm": 503575881
+},
+{
+"x": 50154,
+"y": 46911,
+"tags": {
+"building": "industrial"
+},
+"osm": 794304989
+},
+{
+"x": 54660,
+"y": 46913,
+"tags": {
+"building": "retail"
+},
+"osm": 511123460
+},
+{
+"x": 54615,
+"y": 46915,
+"tags": {
+"building": "retail"
+},
+"osm": 503575875
+},
+{
+"x": 50205,
+"y": 46924,
+"tags": {
+"building": "industrial"
+},
+"osm": 794304988
+},
+{
+"x": 50318,
+"y": 46932,
+"tags": {
+"building": "industrial"
+},
+"osm": 794304987
+},
+{
+"x": 56634,
+"y": 46943,
+"tags": {
+"building": "retail"
+},
+"osm": 510787592
+},
+{
+"x": 56726,
+"y": 46947,
+"tags": {
+"building": "retail"
+},
+"osm": 510787591
+},
+{
+"x": 56820,
+"y": 46971,
+"tags": {
+"building": "retail",
+"name": "Johnstone Supply"
+},
+"osm": 510787612
+},
+{
+"x": 54771,
+"y": 47000,
+"tags": {
+"building": "retail"
+},
+"osm": 511123455
+},
+{
+"x": 55121,
+"y": 47012,
+"tags": {
+"building": "retail"
+},
+"osm": 510847585
+},
+{
+"x": 53141,
+"y": 47028,
+"tags": {
+"building": "retail"
+},
+"osm": 988791477
+},
+{
+"x": 56721,
+"y": 47028,
+"tags": {
+"building": "yes",
+"name": "Mother's Automotive Services",
+"shop": "car_repair"
+},
+"osm": 510787588
+},
+{
+"x": 56965,
+"y": 47046,
+"tags": {
+"building": "industrial"
+},
+"osm": 510787607
+},
+{
+"x": 53000,
+"y": 47051,
+"tags": {
+"building": "warehouse",
+"name": "D.O.C./RelaDyne Warehouse"
+},
+"osm": 1359718210
+},
+{
+"x": 56839,
+"y": 47052,
+"tags": {
+"building": "retail"
+},
+"osm": 510787610
+},
+{
+"x": 55025,
+"y": 47070,
+"tags": {
+"building": "retail"
+},
+"osm": 510847582
+},
+{
+"x": 56627,
+"y": 47070,
+"tags": {
+"building": "retail"
+},
+"osm": 510787587
+},
+{
+"x": 44751,
+"y": 47072,
+"tags": {
+"building": "industrial",
+"name": "FG Machinery Repair & Sales"
+},
+"osm": 569110707
+},
+{
+"x": 54675,
+"y": 47080,
+"tags": {
+"building": "retail"
+},
+"osm": 511123450
+},
+{
+"x": 50082,
+"y": 47084,
+"tags": {
+"building": "warehouse"
+},
+"osm": 700747988
+},
+{
+"x": 55135,
+"y": 47084,
+"tags": {
+"building": "retail"
+},
+"osm": 510847584
+},
+{
+"x": 56499,
+"y": 47088,
+"tags": {
+"building": "retail"
+},
+"osm": 510811591
+},
+{
+"x": 54764,
+"y": 47090,
+"tags": {
+"building": "retail"
+},
+"osm": 511123447
+},
+{
+"x": 54855,
+"y": 47094,
+"tags": {
+"building": "retail"
+},
+"osm": 511123445
+},
+{
+"x": 53018,
+"y": 47096,
+"tags": {
+"building": "industrial"
+},
+"osm": 1359718211
+},
+{
+"x": 54717,
+"y": 47097,
+"tags": {
+"building": "retail"
+},
+"osm": 511123448
+},
+{
+"x": 54809,
+"y": 47097,
+"tags": {
+"building": "retail"
+},
+"osm": 511123446
+},
+{
+"x": 56634,
+"y": 47110,
+"tags": {
+"building": "yes",
+"name": "Taliaferro Imports",
+"shop": "car_repair"
+},
+"osm": 510787585
+},
+{
+"x": 52648,
+"y": 47158,
+"tags": {
+"building": "industrial"
+},
+"osm": 1241210957
+},
+{
+"x": 57955,
+"y": 47162,
+"tags": {
+"building": "commercial",
+"name": "Menards",
+"shop": "doityourself"
+},
+"osm": 805420839
+},
+{
+"x": 44466,
+"y": 47189,
+"tags": {
+"building": "retail",
+"name": "Midwest Roofing Supply"
+},
+"osm": 512944000
+},
+{
+"x": 56729,
+"y": 47194,
+"tags": {
+"building": "retail"
+},
+"osm": 510787577
+},
+{
+"x": 56909,
+"y": 47196,
+"tags": {
+"building": "retail"
+},
+"osm": 510787602
+},
+{
+"x": 56828,
+"y": 47198,
+"tags": {
+"building": "retail",
+"name": "White Cap Construction Supply"
+},
+"osm": 448232612
+},
+{
+"x": 49763,
+"y": 47204,
+"tags": {
+"building": "industrial",
+"name": "Paul Mueller Company"
+},
+"osm": 572445024
+},
+{
+"x": 47970,
+"y": 47208,
+"tags": {
+"building": "retail"
+},
+"osm": 505933139
+},
+{
+"x": 46342,
+"y": 47211,
+"tags": {
+"building": "yes",
+"name": "Barkers Frame & Collision",
+"shop": "car_repair"
+},
+"osm": 512943994
+},
+{
+"x": 57017,
+"y": 47211,
+"tags": {
+"building": "retail"
+},
+"osm": 510787581
+},
+{
+"x": 48105,
+"y": 47213,
+"tags": {
+"building": "retail"
+},
+"osm": 505933141
+},
+{
+"x": 48039,
+"y": 47217,
+"tags": {
+"building": "retail"
+},
+"osm": 505933140
+},
+{
+"x": 47877,
+"y": 47218,
+"tags": {
+"building": "yes",
+"name": "Hammer's Autoworks",
+"shop": "car_repair"
+},
+"osm": 512943990
+},
+{
+"x": 47844,
+"y": 47221,
+"tags": {
+"building": "yes",
+"name": "Complete Electronics Recycling"
+},
+"osm": 1349333118
+},
+{
+"x": 57203,
+"y": 47226,
+"tags": {
+"building": "warehouse",
+"name": "Springfield Mechanical Services"
+},
+"osm": 510787584
+},
+{
+"x": 54458,
+"y": 47241,
+"tags": {
+"building": "retail",
+"name": "Collegiate Awards"
+},
+"osm": 503575889
+},
+{
+"x": 56735,
+"y": 47241,
+"tags": {
+"building": "retail"
+},
+"osm": 510787576
+},
+{
+"x": 56821,
+"y": 47243,
+"tags": {
+"building": "retail"
+},
+"osm": 510787575
+},
+{
+"x": 57093,
+"y": 47251,
+"tags": {
+"building": "retail"
+},
+"osm": 510787582
+},
+{
+"x": 57017,
+"y": 47287,
+"tags": {
+"building": "retail"
+},
+"osm": 510787580
+},
+{
+"x": 56780,
+"y": 47288,
+"tags": {
+"building": "retail"
+},
+"osm": 503575871
+},
+{
+"x": 57068,
+"y": 47290,
+"tags": {
+"building": "retail"
+},
+"osm": 510787583
+},
+{
+"x": 54502,
+"y": 47304,
+"tags": {
+"building": "retail",
+"name": "STD Flea Market East"
+},
+"osm": 503575891
+},
+{
+"x": 53365,
+"y": 47315,
+"tags": {
+"building": "commercial",
+"shop": "storage_rental"
+},
+"osm": 1241182475
+},
+{
+"x": 53336,
+"y": 47325,
+"tags": {
+"building": "yes",
+"shop": "storage_rental"
+},
+"osm": 1241182474
+},
+{
+"x": 53306,
+"y": 47328,
+"tags": {
+"building": "yes",
+"shop": "storage_rental"
+},
+"osm": 1241182473
+},
+{
+"x": 47441,
+"y": 47344,
+"tags": {
+"building": "yes",
+"name": "AutoZone",
+"shop": "car_parts"
+},
+"osm": 512943992
+},
+{
+"x": 53238,
+"y": 47345,
+"tags": {
+"building": "retail"
+},
+"osm": 1241182470
+},
+{
+"x": 45975,
+"y": 47346,
+"tags": {
+"building": "retail"
+},
+"osm": 505933143
+},
+{
+"x": 46268,
+"y": 47349,
+"tags": {
+"building": "yes",
+"name": "Sunbeam Discount Bakery Store",
+"shop": "bakery"
+},
+"osm": 569110650
+},
+{
+"x": 55374,
+"y": 47354,
+"tags": {
+"building": "yes",
+"name": "Complete Automotive",
+"shop": "car_repair"
+},
+"osm": 510847592
+},
+{
+"x": 55464,
+"y": 47369,
+"tags": {
+"building": "retail"
+},
+"osm": 510847590
+},
+{
+"x": 53209,
+"y": 47370,
+"tags": {
+"building": "retail"
+},
+"osm": 503575885
+},
+{
+"x": 55418,
+"y": 47370,
+"tags": {
+"building": "yes",
+"name": "G.L. Moore Tire Co.",
+"shop": "car_repair"
+},
+"osm": 510847591
+},
+{
+"x": 42375,
+"y": 47371,
+"tags": {
+"building": "retail",
+"name": "Deer Lake Golf Course & SWS Golf Academy"
+},
+"osm": 269098471
+},
+{
+"x": 55708,
+"y": 47377,
+"tags": {
+"building": "retail",
+"name": "Ryder Truck Rental"
+},
+"osm": 510811597
+},
+{
+"x": 56302,
+"y": 47379,
+"tags": {
+"building": "retail"
+},
+"osm": 503575873
+},
+{
+"x": 55519,
+"y": 47384,
+"tags": {
+"building": "yes",
+"name": "O'Reilly Auto Parts Machine Shop",
+"shop": "car_parts"
+},
+"osm": 510847589
+},
+{
+"x": 43814,
+"y": 47406,
+"tags": {
+"building": "yes",
+"name": "Arna's Food Mart",
+"shop": "convenience"
+},
+"osm": 1094643015
+},
+{
+"x": 54232,
+"y": 47413,
+"tags": {
+"building": "retail"
+},
+"osm": 503575895
+},
+{
+"x": 54407,
+"y": 47417,
+"tags": {
+"building": "retail"
+},
+"osm": 503575893
+},
+{
+"x": 53380,
+"y": 47421,
+"tags": {
+"building": "industrial"
+},
+"osm": 1241182483
+},
+{
+"x": 54458,
+"y": 47422,
+"tags": {
+"building": "retail"
+},
+"osm": 502973978
+},
+{
+"x": 42821,
+"y": 47440,
+"tags": {
+"building": "retail",
+"name": "Paintball Outpost"
+},
+"osm": 269098497
+},
+{
+"x": 46962,
+"y": 47453,
+"tags": {
+"building": "retail",
+"name": "Price Cutter",
+"shop": "supermarket"
+},
+"osm": 587783992
+},
+{
+"x": 54969,
+"y": 47463,
+"tags": {
+"building": "warehouse"
+},
+"osm": 511123440
+},
+{
+"x": 55333,
+"y": 47464,
+"tags": {
+"building": "retail"
+},
+"osm": 511123422
+},
+{
+"x": 55430,
+"y": 47472,
+"tags": {
+"building": "warehouse",
+"name": "Ozark Automotive Distributors"
+},
+"osm": 511123421
+},
+{
+"x": 52190,
+"y": 47489,
+"tags": {
+"building": "retail",
+"name": "Sherwin-Williams"
+},
+"osm": 428827619
+},
+{
+"x": 53338,
+"y": 47506,
+"tags": {
+"building": "retail",
+"name": "Price Cutter",
+"shop": "supermarket"
+},
+"osm": 503575897
+},
+{
+"x": 51918,
+"y": 47511,
+"tags": {
+"building": "commercial",
+"name": "Woodruff Building"
+},
+"osm": 839661084
+},
+{
+"x": 54993,
+"y": 47532,
+"tags": {
+"building": "retail"
+},
+"osm": 511123439
+},
+{
+"x": 53522,
+"y": 47539,
+"tags": {
+"building": "yes",
+"name": "Central Storage",
+"shop": "storage_rental"
+},
+"osm": 1241182486
+},
+{
+"x": 53434,
+"y": 47546,
+"tags": {
+"building": "warehouse"
+},
+"osm": 1247729963
+},
+{
+"x": 55343,
+"y": 47559,
+"tags": {
+"building": "yes",
+"name": "O'Reilly Auto Parts",
+"shop": "car_parts"
+},
+"osm": 511123426
+},
+{
+"x": 55676,
+"y": 47567,
+"tags": {
+"building": "yes",
+"name": "O'Reilly Automotive"
+},
+"osm": 510811600
+},
+{
+"x": 55218,
+"y": 47583,
+"tags": {
+"building": "warehouse"
+},
+"osm": 511123429
+},
+{
+"x": 57746,
+"y": 47629,
+"tags": {
+"building": "commercial",
+"name": "Costco",
+"shop": "wholesale"
+},
+"osm": 1121959376
+},
+{
+"x": 55793,
+"y": 47634,
+"tags": {
+"building": "warehouse",
+"name": "Convoy of Hope"
+},
+"osm": 510811595
+},
+{
+"x": 55570,
+"y": 47636,
+"tags": {
+"building": "commercial",
+"name": "O'Reilly Automotive/ Ozark Automotive Distribution"
+},
+"osm": 510811601
+},
+{
+"x": 55199,
+"y": 47641,
+"tags": {
+"building": "warehouse",
+"name": "Gold Crown Food"
+},
+"osm": 511123428
+},
+{
+"x": 52400,
+"y": 47666,
+"tags": {
+"building": "dormitory",
+"name": "Kentwood Hall"
+},
+"osm": 425653641
+},
+{
+"x": 49884,
+"y": 47670,
+"tags": {
+"building": "retail",
+"name": "Maverik",
+"shop": "convenience"
+},
+"osm": 390341757
+},
+{
+"x": 46999,
+"y": 47678,
+"tags": {
+"building": "yes",
+"name": "Cowan's Ace Hardware",
+"shop": "doityourself"
+},
+"osm": 1392238808
+},
+{
+"x": 51184,
+"y": 47724,
+"tags": {
+"building": "retail",
+"name": "Rogue Barber Co."
+},
+"osm": 587787764
+},
+{
+"x": 52201,
+"y": 47735,
+"tags": {
+"building": "retail",
+"name": "Ballew Saw & Tool, INC."
+},
+"osm": 429918694
+},
+{
+"x": 55412,
+"y": 47757,
+"tags": {
+"building": "warehouse"
+},
+"osm": 510811609
+},
+{
+"x": 51181,
+"y": 47768,
+"tags": {
+"building": "retail"
+},
+"osm": 542293767
+},
+{
+"x": 51534,
+"y": 47769,
+"tags": {
+"building": "retail"
+},
+"osm": 373776765
+},
+{
+"x": 51523,
+"y": 47774,
+"tags": {
+"building": "retail"
+},
+"osm": 373776766
+},
+{
+"x": 51608,
+"y": 47775,
+"tags": {
+"building": "retail"
+},
+"osm": 508500054
+},
+{
+"x": 51406,
+"y": 47794,
+"tags": {
+"building": "yes",
+"name": "Dodson-Williams Auto Body",
+"shop": "car_repair"
+},
+"osm": 434691619
+},
+{
+"x": 52212,
+"y": 47809,
+"tags": {
+"building": "retail"
+},
+"osm": 512394747
+},
+{
+"x": 52191,
+"y": 47811,
+"tags": {
+"building": "retail",
+"name": "Frank's Uniform"
+},
+"osm": 504828220
+},
+{
+"x": 51616,
+"y": 47814,
+"tags": {
+"building": "retail"
+},
+"osm": 372275480
+},
+{
+"x": 51690,
+"y": 47852,
+"tags": {
+"building": "retail"
+},
+"osm": 508500053
+},
+{
+"x": 57399,
+"y": 47860,
+"tags": {
+"building": "retail"
+},
+"osm": 503575864
+},
+{
+"x": 51625,
+"y": 47899,
+"tags": {
+"building": "retail"
+},
+"osm": 508500049
+},
+{
+"x": 55515,
+"y": 47929,
+"tags": {
+"building": "yes",
+"name": "O'Reilly Auto Parts Corporate Offices"
+},
+"osm": 510811605
+},
+{
+"x": 53204,
+"y": 47969,
+"tags": {
+"building": "retail"
+},
+"osm": 503575899
+},
+{
+"x": 57382,
+"y": 47975,
+"tags": {
+"building": "retail",
+"name": "Perfect Tint"
+},
+"osm": 503575856
+},
+{
+"x": 54381,
+"y": 48003,
+"tags": {
+"building": "retail"
+},
+"osm": 502973977
+},
+{
+"x": 51125,
+"y": 48015,
+"tags": {
+"building": "retail"
+},
+"osm": 542293762
+},
+{
+"x": 50029,
+"y": 48018,
+"tags": {
+"building": "warehouse"
+},
+"osm": 839808366
+},
+{
+"x": 55687,
+"y": 48027,
+"tags": {
+"building": "retail"
+},
+"osm": 510811606
+},
+{
+"x": 52336,
+"y": 48111,
+"tags": {
+"building": "university",
+"name": "O'Reilly Clinical Health Sciences Center"
+},
+"osm": 839839143
+},
+{
+"x": 55972,
+"y": 48112,
+"tags": {
+"building": "retail"
+},
+"osm": 510811613
+},
+{
+"x": 48284,
+"y": 48123,
+"tags": {
+"building": "retail"
+},
+"osm": 512887687
+},
+{
+"x": 54374,
+"y": 48147,
+"tags": {
+"building": "retail"
+},
+"osm": 502973976
+},
+{
+"x": 48365,
+"y": 48215,
+"tags": {
+"building": "retail"
+},
+"osm": 512887685
+},
+{
+"x": 48293,
+"y": 48247,
+"tags": {
+"building": "retail"
+},
+"osm": 512887683
+},
+{
+"x": 46520,
+"y": 48261,
+"tags": {
+"building": "retail",
+"name": "Walmart Neighborhood Market",
+"shop": "supermarket"
+},
+"osm": 502730219
+},
+{
+"x": 52876,
+"y": 48286,
+"tags": {
+"building": "school",
+"name": "Greenwood Laboratory School"
+},
+"osm": 333370650
+},
+{
+"x": 53008,
+"y": 48321,
+"tags": {
+"building": "dormitory",
+"name": "Woods House"
+},
+"osm": 333370651
+},
+{
+"x": 48372,
+"y": 48327,
+"tags": {
+"building": "yes",
+"name": "MD Hickman Auto & Tire",
+"shop": "car_repair"
+},
+"osm": 512887680
+},
+{
+"x": 54500,
+"y": 48715,
+"tags": {
+"building": "retail"
+},
+"osm": 502973975
+},
+{
+"x": 52966,
+"y": 48744,
+"tags": {
+"building": "school",
+"name": "Pummill Hall"
+},
+"osm": 333370528
+},
+{
+"x": 51626,
+"y": 48857,
+"tags": {
+"building": "retail"
+},
+"osm": 508500042
+},
+{
+"x": 49659,
+"y": 48860,
+"tags": {
+"building": "retail"
+},
+"osm": 513692047
+},
+{
+"x": 49789,
+"y": 48941,
+"tags": {
+"building": "retail",
+"name": "Vinton Supply"
+},
+"osm": 513692051
+},
+{
+"x": 51399,
+"y": 48943,
+"tags": {
+"building": "retail",
+"name": "Walmart Neighborhood Market",
+"shop": "supermarket"
+},
+"osm": 679144198
+},
+{
+"x": 54402,
+"y": 48943,
+"tags": {
+"building": "retail"
+},
+"osm": 229947881
+},
+{
+"x": 50279,
+"y": 48950,
+"tags": {
+"building": "retail"
+},
+"osm": 513692054
+},
+{
+"x": 49443,
+"y": 48973,
+"tags": {
+"building": "retail",
+"name": "Walgreens",
+"shop": "chemist"
+},
+"osm": 390342647
+},
+{
+"x": 54404,
+"y": 49005,
+"tags": {
+"building": "retail"
+},
+"osm": 229946437
+},
+{
+"x": 51535,
+"y": 49047,
+"tags": {
+"building": "retail"
+},
+"osm": 508500038
+},
+{
+"x": 54411,
+"y": 49066,
+"tags": {
+"building": "retail"
+},
+"osm": 229946364
+},
+{
+"x": 46428,
+"y": 49205,
+"tags": {
+"building": "industrial"
+},
+"osm": 248650437
+},
+{
+"x": 46539,
+"y": 49214,
+"tags": {
+"building": "industrial"
+},
+"osm": 3347835
+},
+{
+"x": 54555,
+"y": 49522,
+"tags": {
+"building": "retail"
+},
+"osm": 502973966
+},
+{
+"x": 54390,
+"y": 49559,
+"tags": {
+"building": "retail"
+},
+"osm": 502973965
+},
+{
+"x": 55265,
+"y": 49588,
+"tags": {
+"building": "yes",
+"name": "Auto Paint Specialist",
+"shop": "car_repair"
+},
+"osm": 510252639
+},
+{
+"x": 54568,
+"y": 49596,
+"tags": {
+"building": "yes",
+"name": "Walmart Neighborhood Market",
+"shop": "supermarket"
+},
+"osm": 502973967
+},
+{
+"x": 54764,
+"y": 49623,
+"tags": {
+"building": "retail"
+},
+"osm": 502973970
+},
+{
+"x": 54722,
+"y": 49651,
+"tags": {
+"building": "retail"
+},
+"osm": 502973969
+},
+{
+"x": 48360,
+"y": 49657,
+"tags": {
+"building": "yes",
+"shop": "car_repair"
+},
+"osm": 512887668
+},
+{
+"x": 54800,
+"y": 49660,
+"tags": {
+"building": "retail",
+"name": "The Lamp Stand"
+},
+"osm": 502973968
+},
+{
+"x": 54767,
+"y": 49666,
+"tags": {
+"building": "retail"
+},
+"osm": 647867195
+},
+{
+"x": 54482,
+"y": 49754,
+"tags": {
+"building": "retail"
+},
+"osm": 502973964
+},
+{
+"x": 54948,
+"y": 49780,
+"tags": {
+"building": "yes",
+"name": "Briarwood VIllage Office"
+},
+"osm": 1234052083
+},
+{
+"x": 46520,
+"y": 49798,
+"tags": {
+"building": "warehouse"
+},
+"osm": 248650635
+},
+{
+"x": 46507,
+"y": 49799,
+"tags": {
+"building": "warehouse"
+},
+"osm": 248650626
+},
+{
+"x": 56053,
+"y": 49802,
+"tags": {
+"building": "retail",
+"name": "Junior League of Springfield"
+},
+"osm": 512394728
+},
+{
+"x": 46491,
+"y": 49813,
+"tags": {
+"building": "warehouse"
+},
+"osm": 248650630
+},
+{
+"x": 46533,
+"y": 49813,
+"tags": {
+"building": "warehouse"
+},
+"osm": 248650638
+},
+{
+"x": 46520,
+"y": 49844,
+"tags": {
+"building": "warehouse"
+},
+"osm": 248650633
+},
+{
+"x": 54387,
+"y": 49850,
+"tags": {
+"building": "retail"
+},
+"osm": 502973961
+},
+{
+"x": 46520,
+"y": 49858,
+"tags": {
+"building": "warehouse"
+},
+"osm": 248650634
+},
+{
+"x": 55713,
+"y": 49874,
+"tags": {
+"building": "warehouse"
+},
+"osm": 510252668
+},
+{
+"x": 46518,
+"y": 49896,
+"tags": {
+"building": "warehouse"
+},
+"osm": 248650636
+},
+{
+"x": 46533,
+"y": 49896,
+"tags": {
+"building": "warehouse"
+},
+"osm": 248650622
+},
+{
+"x": 46500,
+"y": 49898,
+"tags": {
+"building": "warehouse"
+},
+"osm": 248650625
+},
+{
+"x": 55652,
+"y": 49945,
+"tags": {
+"building": "yes",
+"shop": "car_repair"
+},
+"osm": 510252670
+},
+{
+"x": 39829,
+"y": 49963,
+"tags": {
+"building": "commercial",
+"name": "Watson Metal Masters"
+},
+"osm": 512678689
+},
+{
+"x": 46585,
+"y": 49974,
+"tags": {
+"building": "warehouse"
+},
+"osm": 248650628
+},
+{
+"x": 46602,
+"y": 49974,
+"tags": {
+"building": "warehouse"
+},
+"osm": 248650631
+},
+{
+"x": 54569,
+"y": 49974,
+"tags": {
+"building": "retail"
+},
+"osm": 502973960
+},
+{
+"x": 46568,
+"y": 49975,
+"tags": {
+"building": "warehouse"
+},
+"osm": 248650624
+},
+{
+"x": 39976,
+"y": 49996,
+"tags": {
+"building": "commercial",
+"name": "Red Monkey Foods"
+},
+"osm": 512678685
+},
+{
+"x": 54624,
+"y": 50102,
+"tags": {
+"building": "retail"
+},
+"osm": 510282266
+},
+{
+"x": 40047,
+"y": 50171,
+"tags": {
+"building": "commercial",
+"name": "Ashely Furniture Homestore"
+},
+"osm": 512678686
+},
+{
+"x": 54589,
+"y": 50190,
+"tags": {
+"building": "retail"
+},
+"osm": 502973957
+},
+{
+"x": 51487,
+"y": 50224,
+"tags": {
+"building": "retail"
+},
+"osm": 508500025
+},
+{
+"x": 51626,
+"y": 50263,
+"tags": {
+"building": "retail"
+},
+"osm": 508465646
+},
+{
+"x": 46108,
+"y": 50281,
+"tags": {
+"building": "yes",
+"name": "Menards",
+"shop": "doityourself"
+},
+"osm": 1314555503
+},
+{
+"x": 51493,
+"y": 50295,
+"tags": {
+"building": "retail",
+"name": "Wedgewood Center"
+},
+"osm": 503620389
+},
+{
+"x": 54539,
+"y": 50306,
+"tags": {
+"building": "retail"
+},
+"osm": 510282267
+},
+{
+"x": 57943,
+"y": 50356,
+"tags": {
+"building": "yes",
+"name": "Harter House",
+"shop": "supermarket"
+},
+"osm": 510503072
+},
+{
+"x": 55690,
+"y": 50372,
+"tags": {
+"building": "industrial",
+"name": "SRC"
+},
+"osm": 510289519
+},
+{
+"x": 51485,
+"y": 50379,
+"tags": {
+"building": "retail",
+"name": "DAV Thrift Store"
+},
+"osm": 508465642
+},
+{
+"x": 54576,
+"y": 50386,
+"tags": {
+"building": "retail"
+},
+"osm": 502973956
+},
+{
+"x": 49645,
+"y": 50402,
+"tags": {
+"building": "retail"
+},
+"osm": 513666561
+},
+{
+"x": 47618,
+"y": 50414,
+"tags": {
+"building": "yes",
+"name": "Jordan Valley Autobody",
+"shop": "car_repair"
+},
+"osm": 501786834
+},
+{
+"x": 51352,
+"y": 50433,
+"tags": {
+"building": "retail",
+"name": "Springfield Asphalt Contractors"
+},
+"osm": 513684659
+},
+{
+"x": 58028,
+"y": 50434,
+"tags": {
+"building": "yes",
+"shop": "car_repair"
+},
+"osm": 510503079
+},
+{
+"x": 51136,
+"y": 50445,
+"tags": {
+"building": "retail"
+},
+"osm": 513684655
+},
+{
+"x": 50923,
+"y": 50449,
+"tags": {
+"building": "retail"
+},
+"osm": 513684650
+},
+{
+"x": 47530,
+"y": 50451,
+"tags": {
+"building": "yes",
+"name": "O'Reilly Auto Parts",
+"shop": "car_parts"
+},
+"osm": 514258958
+},
+{
+"x": 55469,
+"y": 50452,
+"tags": {
+"building": "yes",
+"name": "Mister Hotshine Express Lube",
+"shop": "car_repair"
+},
+"osm": 510282259
+},
+{
+"x": 51510,
+"y": 50455,
+"tags": {
+"building": "retail"
+},
+"osm": 503590508
+},
+{
+"x": 50271,
+"y": 50458,
+"tags": {
+"building": "retail"
+},
+"osm": 505933145
+},
+{
+"x": 46433,
+"y": 50463,
+"tags": {
+"building": "retail"
+},
+"osm": 514258962
+},
+{
+"x": 49027,
+"y": 50463,
+"tags": {
+"building": "yes",
+"name": "FFO",
+"shop": "furniture"
+},
+"osm": 513666554
+},
+{
+"x": 54297,
+"y": 50466,
+"tags": {
+"building": "retail"
+},
+"osm": 502973959
+},
+{
+"x": 54377,
+"y": 50466,
+"tags": {
+"building": "retail"
+},
+"osm": 510282272
+},
+{
+"x": 51029,
+"y": 50467,
+"tags": {
+"building": "yes",
+"name": "Creative Car Audio",
+"shop": "car_repair"
+},
+"osm": 513684652
+},
+{
+"x": 51752,
+"y": 50469,
+"tags": {
+"building": "yes",
+"shop": "car_repair"
+},
+"osm": 513684660
+},
+{
+"x": 56604,
+"y": 50471,
+"tags": {
+"building": "yes",
+"name": "Aldi",
+"shop": "supermarket"
+},
+"osm": 905480253
+},
+{
+"x": 51061,
+"y": 50475,
+"tags": {
+"building": "retail"
+},
+"osm": 513684653
+},
+{
+"x": 51130,
+"y": 50479,
+"tags": {
+"building": "retail",
+"name": "Flowerama"
+},
+"osm": 513684656
+},
+{
+"x": 49809,
+"y": 50481,
+"tags": {
+"building": "yes",
+"shop": "car_repair"
+},
+"osm": 513666558
+},
+{
+"x": 57568,
+"y": 50496,
+"tags": {
+"building": "retail"
+},
+"osm": 502425961
+},
+{
+"x": 57721,
+"y": 50506,
+"tags": {
+"building": "retail"
+},
+"osm": 502425960
+},
+{
+"x": 56684,
+"y": 50533,
+"tags": {
+"building": "yes",
+"name": "Plaza Tire Service",
+"shop": "car_repair"
+},
+"osm": 510304300
+},
+{
+"x": 57166,
+"y": 50533,
+"tags": {
+"building": "retail",
+"name": "Rusty Moose Lodge Decor"
+},
+"osm": 503575852
+},
+{
+"x": 57104,
+"y": 50537,
+"tags": {
+"building": "retail"
+},
+"osm": 510304308
+},
+{
+"x": 57370,
+"y": 50541,
+"tags": {
+"building": "retail"
+},
+"osm": 502425962
+},
+{
+"x": 51859,
+"y": 50547,
+"tags": {
+"building": "retail"
+},
+"osm": 513684666
+},
+{
+"x": 57068,
+"y": 50549,
+"tags": {
+"building": "retail"
+},
+"osm": 510304304
+},
+{
+"x": 57603,
+"y": 50551,
+"tags": {
+"building": "yes",
+"shop": "car_repair"
+},
+"osm": 510308586
+},
+{
+"x": 58195,
+"y": 50560,
+"tags": {
+"building": "retail",
+"name": "Maverik",
+"shop": "convenience"
+},
+"osm": 1316622396
+},
+{
+"x": 53584,
+"y": 50564,
+"tags": {
+"building": "retail"
+},
+"osm": 502193831
+},
+{
+"x": 53715,
+"y": 50565,
+"tags": {
+"building": "retail"
+},
+"osm": 502193832
+},
+{
+"x": 54297,
+"y": 50567,
+"tags": {
+"building": "retail"
+},
+"osm": 571066407
+},
+{
+"x": 47973,
+"y": 50574,
+"tags": {
+"building": "retail",
+"name": "166 Detail Shop",
+"shop": "car_repair"
+},
+"osm": 267565589
+},
+{
+"x": 50198,
+"y": 50582,
+"tags": {
+"building": "retail"
+},
+"osm": 505933144
+},
+{
+"x": 46372,
+"y": 50583,
+"tags": {
+"building": "retail",
+"name": "Dollar Tree",
+"shop": "variety_store"
+},
+"osm": 317407038
+},
+{
+"x": 39359,
+"y": 50585,
+"tags": {
+"building": "retail",
+"name": "Volvo Rents"
+},
+"osm": 269740738
+},
+{
+"x": 46445,
+"y": 50585,
+"tags": {
+"building": "retail"
+},
+"osm": 317407037
+},
+{
+"x": 48149,
+"y": 50585,
+"tags": {
+"building": "yes",
+"name": "Scott's Sunshine Automotive",
+"shop": "car_repair"
+},
+"osm": 513684684
+},
+{
+"x": 51716,
+"y": 50589,
+"tags": {
+"building": "retail"
+},
+"osm": 503590507
+},
+{
+"x": 46303,
+"y": 50594,
+"tags": {
+"building": "yes",
+"name": "Discount Tire",
+"shop": "tyres"
+},
+"osm": 1314555512
+},
+{
+"x": 46564,
+"y": 50594,
+"tags": {
+"building": "yes",
+"name": "Jiffy Lube",
+"shop": "car_repair"
+},
+"osm": 1314555510
+},
+{
+"x": 48363,
+"y": 50594,
+"tags": {
+"building": "retail",
+"name": "Maverik",
+"shop": "convenience"
+},
+"osm": 873289437
+},
+{
+"x": 50306,
+"y": 50598,
+"tags": {
+"building": "yes",
+"name": "A-1 Custom Car Care",
+"shop": "car_repair"
+},
+"osm": 513684682
+},
+{
+"x": 48080,
+"y": 50603,
+"tags": {
+"building": "yes",
+"name": "B&I Tire Company",
+"shop": "car_repair"
+},
+"osm": 513684690
+},
+{
+"x": 55707,
+"y": 50610,
+"tags": {
+"building": "yes",
+"name": "AutoZone",
+"shop": "car_parts"
+},
+"osm": 1366522691
+},
+{
+"x": 57191,
+"y": 50633,
+"tags": {
+"building": "yes",
+"shop": "car_repair"
+},
+"osm": 510308576
+},
+{
+"x": 56970,
+"y": 50636,
+"tags": {
+"building": "yes",
+"name": "O'Reilly Auto Parts",
+"shop": "car_parts"
+},
+"osm": 503575850
+},
+{
+"x": 55313,
+"y": 50641,
+"tags": {
+"building": "yes",
+"name": "Hy-Vee",
+"shop": "supermarket"
+},
+"osm": 1556440573
+},
+{
+"x": 46080,
+"y": 50642,
+"tags": {
+"building": "retail",
+"name": "Plaza Tire Services"
+},
+"osm": 1314555508
+},
+{
+"x": 58184,
+"y": 50658,
+"tags": {
+"building": "retail"
+},
+"osm": 510539100
+},
+{
+"x": 57408,
+"y": 50659,
+"tags": {
+"building": "yes",
+"name": "Meeks",
+"shop": "doityourself"
+},
+"osm": 502425963
+},
+{
+"x": 57213,
+"y": 50665,
+"tags": {
+"building": "retail"
+},
+"osm": 510308580
+},
+{
+"x": 58021,
+"y": 50668,
+"tags": {
+"building": "yes",
+"name": "MaMa Jean's Natural Market",
+"shop": "supermarket"
+},
+"osm": 510503082
+},
+{
+"x": 51109,
+"y": 50675,
+"tags": {
+"building": "warehouse"
+},
+"osm": 513684669
+},
+{
+"x": 57733,
+"y": 50688,
+"tags": {
+"building": "retail"
+},
+"osm": 502425965
+},
+{
+"x": 58431,
+"y": 50689,
+"tags": {
+"building": "retail",
+"name": "Walmart Neighborhood Market",
+"shop": "supermarket"
+},
+"osm": 510539096
+},
+{
+"x": 54664,
+"y": 50702,
+"tags": {
+"building": "retail"
+},
+"osm": 510282313
+},
+{
+"x": 40054,
+"y": 50705,
+"tags": {
+"building": "retail",
+"name": "Fence by Carnahan-White"
+},
+"osm": 269738780
+},
+{
+"x": 54564,
+"y": 50716,
+"tags": {
+"building": "retail"
+},
+"osm": 502973952
+},
+{
+"x": 54678,
+"y": 50723,
+"tags": {
+"building": "retail"
+},
+"osm": 510282312
+},
+{
+"x": 39484,
+"y": 50729,
+"tags": {
+"building": "industrial",
+"name": "Schwan's"
+},
+"osm": 269740736
+},
+{
+"x": 54587,
+"y": 50733,
+"tags": {
+"building": "yes",
+"shop": "car_repair"
+},
+"osm": 510282310
+},
+{
+"x": 54669,
+"y": 50743,
+"tags": {
+"building": "retail"
+},
+"osm": 510282307
+},
+{
+"x": 54678,
+"y": 50757,
+"tags": {
+"building": "yes",
+"name": "Dings 'N' Things",
+"shop": "car_repair"
+},
+"osm": 510282305
+},
+{
+"x": 51397,
+"y": 50786,
+"tags": {
+"building": "retail",
+"name": "Bass Pro Shops"
+},
+"osm": 508465635
+},
+{
+"x": 58102,
+"y": 50789,
+"tags": {
+"building": "retail",
+"name": "State Beauty Supply"
+},
+"osm": 510503084
+},
+{
+"x": 54394,
+"y": 50800,
+"tags": {
+"building": "retail"
+},
+"osm": 571466089
+},
+{
+"x": 46464,
+"y": 50819,
+"tags": {
+"building": "retail",
+"name": "Walmart Supercenter",
+"shop": "supermarket"
+},
+"osm": 503590498
+},
+{
+"x": 54692,
+"y": 50841,
+"tags": {
+"building": "retail"
+},
+"osm": 510282299
+},
+{
+"x": 58271,
+"y": 50845,
+"tags": {
+"building": "yes",
+"name": "Sam's Club",
+"shop": "wholesale"
+},
+"osm": 503595592
+},
+{
+"x": 54339,
+"y": 50857,
+"tags": {
+"building": "retail"
+},
+"osm": 510282275
+},
+{
+"x": 54404,
+"y": 50857,
+"tags": {
+"building": "retail"
+},
+"osm": 510282274
+},
+{
+"x": 54603,
+"y": 50858,
+"tags": {
+"building": "retail"
+},
+"osm": 510282277
+},
+{
+"x": 54486,
+"y": 50859,
+"tags": {
+"building": "retail",
+"name": "CD Warehouse"
+},
+"osm": 502973954
+},
+{
+"x": 54672,
+"y": 50909,
+"tags": {
+"building": "retail"
+},
+"osm": 510282298
+},
+{
+"x": 54551,
+"y": 50910,
+"tags": {
+"building": "retail"
+},
+"osm": 510282276
+},
+{
+"x": 39939,
+"y": 50930,
+"tags": {
+"building": "warehouse"
+},
+"osm": 269739703
+},
+{
+"x": 51444,
+"y": 50961,
+"tags": {
+"building": "retail",
+"name": "Bass Pro Shops Catalog Outlet"
+},
+"osm": 508465634
+},
+{
+"x": 54686,
+"y": 50965,
+"tags": {
+"building": "retail",
+"name": "Silver Center"
+},
+"osm": 510282297
+},
+{
+"x": 51576,
+"y": 50983,
+"tags": {
+"building": "yes",
+"shop": "car_repair"
+},
+"osm": 508465638
+},
+{
+"x": 54693,
+"y": 51022,
+"tags": {
+"building": "retail"
+},
+"osm": 510282296
+},
+{
+"x": 51580,
+"y": 51047,
+"tags": {
+"building": "retail"
+},
+"osm": 508465631
+},
+{
+"x": 51568,
+"y": 51087,
+"tags": {
+"building": "retail"
+},
+"osm": 508465630
+},
+{
+"x": 53539,
+"y": 51111,
+"tags": {
+"building": "yes",
+"name": "Mercy C.H. \"Chub\" O'Reilly Cancer Center"
+},
+"osm": 905595271
+},
+{
+"x": 51499,
+"y": 51168,
+"tags": {
+"building": "yes",
+"name": "O'Reilly Auto Parts",
+"shop": "car_parts"
+},
+"osm": 508465626
+},
+{
+"x": 51459,
+"y": 51196,
+"tags": {
+"building": "yes",
+"name": "Rick's Automotive",
+"shop": "car_repair"
+},
+"osm": 508465625
+},
+{
+"x": 51587,
+"y": 51229,
+"tags": {
+"building": "retail"
+},
+"osm": 508465622
+},
+{
+"x": 51581,
+"y": 51284,
+"tags": {
+"building": "retail"
+},
+"osm": 508465621
+},
+{
+"x": 51597,
+"y": 51290,
+"tags": {
+"building": "retail"
+},
+"osm": 508465620
+},
+{
+"x": 51512,
+"y": 51351,
+"tags": {
+"building": "retail"
+},
+"osm": 502973948
+},
+{
+"x": 51590,
+"y": 51370,
+"tags": {
+"building": "retail"
+},
+"osm": 502973947
+},
+{
+"x": 54499,
+"y": 51380,
+"tags": {
+"building": "yes",
+"name": "Brentwood Service Station"
+},
+"osm": 1366522750
+},
+{
+"x": 51607,
+"y": 51473,
+"tags": {
+"building": "retail"
+},
+"osm": 502973945
+},
+{
+"x": 51505,
+"y": 51497,
+"tags": {
+"building": "retail"
+},
+"osm": 508465619
+},
+{
+"x": 51470,
+"y": 51556,
+"tags": {
+"building": "retail"
+},
+"osm": 502973944
+},
+{
+"x": 51645,
+"y": 51655,
+"tags": {
+"building": "retail"
+},
+"osm": 508452050
+},
+{
+"x": 51661,
+"y": 51710,
+"tags": {
+"building": "retail"
+},
+"osm": 502181521
+},
+{
+"x": 51507,
+"y": 51761,
+"tags": {
+"building": "roof",
+"name": "Signal Food Store"
+},
+"osm": 1315643818
+},
+{
+"x": 51639,
+"y": 51779,
+"tags": {
+"building": "retail",
+"name": "AutoZone",
+"shop": "car_parts"
+},
+"osm": 503620387
+},
+{
+"x": 51497,
+"y": 51796,
+"tags": {
+"building": "retail",
+"shop": "convenience"
+},
+"osm": 508452049
+},
+{
+"x": 51597,
+"y": 51819,
+"tags": {
+"building": "retail"
+},
+"osm": 508452048
+},
+{
+"x": 51608,
+"y": 51893,
+"tags": {
+"building": "retail"
+},
+"osm": 508452044
+},
+{
+"x": 51650,
+"y": 51901,
+"tags": {
+"building": "yes",
+"name": "All Pro Automotive",
+"shop": "car_repair"
+},
+"osm": 508452045
+},
+{
+"x": 51498,
+"y": 51929,
+"tags": {
+"building": "retail"
+},
+"osm": 508452042
+},
+{
+"x": 51471,
+"y": 51968,
+"tags": {
+"building": "retail",
+"name": "Amazin Buffet"
+},
+"osm": 1315482085
+},
+{
+"x": 51660,
+"y": 52032,
+"tags": {
+"building": "retail"
+},
+"osm": 501786837
+},
+{
+"x": 51495,
+"y": 52099,
+"tags": {
+"building": "retail",
+"name": "Ozark Coin Company"
+},
+"osm": 508452041
+},
+{
+"x": 50016,
+"y": 52198,
+"tags": {
+"building": "retail"
+},
+"osm": 1314441002
+},
+{
+"x": 49553,
+"y": 52227,
+"tags": {
+"building": "retail"
+},
+"osm": 513666529
+},
+{
+"x": 49490,
+"y": 52232,
+"tags": {
+"building": "retail"
+},
+"osm": 513666528
+},
+{
+"x": 49455,
+"y": 52233,
+"tags": {
+"building": "yes",
+"name": "A-1 Custom Car Care",
+"shop": "car_repair"
+},
+"osm": 513666525
+},
+{
+"x": 54348,
+"y": 52263,
+"tags": {
+"building": "yes",
+"name": "Goodyear",
+"shop": "car_repair"
+},
+"osm": 1106340527
+},
+{
+"x": 49556,
+"y": 52332,
+"tags": {
+"building": "retail"
+},
+"osm": 513666531
+},
+{
+"x": 49270,
+"y": 52338,
+"tags": {
+"building": "retail"
+},
+"osm": 513666511
+},
+{
+"x": 49005,
+"y": 52349,
+"tags": {
+"building": "retail"
+},
+"osm": 513666516
+},
+{
+"x": 49884,
+"y": 52382,
+"tags": {
+"building": "apartments",
+"name": "Sunset Woodland Apartments"
+},
+"osm": 1163461221
+},
+{
+"x": 54558,
+"y": 52393,
+"tags": {
+"building": "retail",
+"name": "Brentwood Shopping Center"
+},
+"osm": 415573094
+},
+{
+"x": 49644,
+"y": 52396,
+"tags": {
+"building": "retail",
+"name": "Jump Mania"
+},
+"osm": 513666532
+},
+{
+"x": 49400,
+"y": 52413,
+"tags": {
+"building": "retail"
+},
+"osm": 513666509
+},
+{
+"x": 49551,
+"y": 52418,
+"tags": {
+"building": "retail"
+},
+"osm": 513666533
+},
+{
+"x": 49901,
+"y": 52419,
+"tags": {
+"building": "apartments",
+"name": "Sunset Woodland Apartments"
+},
+"osm": 1163461224
+},
+{
+"x": 49870,
+"y": 52420,
+"tags": {
+"building": "apartments",
+"name": "Sunset Woodland Apartments"
+},
+"osm": 1163461223
+},
+{
+"x": 49941,
+"y": 52425,
+"tags": {
+"building": "apartments",
+"name": "Woodland Park"
+},
+"osm": 1163461228
+},
+{
+"x": 49885,
+"y": 52434,
+"tags": {
+"building": "yes",
+"name": "Sunset Woodland Apartments"
+},
+"osm": 1163461222
+},
+{
+"x": 49943,
+"y": 52467,
+"tags": {
+"building": "apartments",
+"name": "Woodland Park"
+},
+"osm": 1163461229
+},
+{
+"x": 49986,
+"y": 52467,
+"tags": {
+"building": "apartments",
+"name": "Woodland Park"
+},
+"osm": 1163461230
+},
+{
+"x": 49901,
+"y": 52472,
+"tags": {
+"building": "apartments",
+"name": "Sunset Woodland Apartments"
+},
+"osm": 1163461225
+},
+{
+"x": 49870,
+"y": 52473,
+"tags": {
+"building": "apartments",
+"name": "Sunset Woodland Apartments"
+},
+"osm": 1163461226
+},
+{
+"x": 49386,
+"y": 52502,
+"tags": {
+"building": "retail"
+},
+"osm": 512643796
+},
+{
+"x": 49642,
+"y": 52504,
+"tags": {
+"building": "retail",
+"name": "Sky Zone"
+},
+"osm": 513666535
+},
+{
+"x": 49503,
+"y": 52508,
+"tags": {
+"building": "retail"
+},
+"osm": 512643795
+},
+{
+"x": 49884,
+"y": 52510,
+"tags": {
+"building": "apartments",
+"name": "Sunset Woodland Apartments"
+},
+"osm": 1163461227
+},
+{
+"x": 48222,
+"y": 52511,
+"tags": {
+"building": "retail"
+},
+"osm": 512887652
+},
+{
+"x": 49225,
+"y": 52514,
+"tags": {
+"building": "yes",
+"name": "Hazelrigg Automotive Repair",
+"shop": "car_repair"
+},
+"osm": 513666505
+},
+{
+"x": 49943,
+"y": 52527,
+"tags": {
+"building": "apartments",
+"name": "Woodland Park"
+},
+"osm": 1163461232
+},
+{
+"x": 49986,
+"y": 52527,
+"tags": {
+"building": "apartments",
+"name": "Woodland Park"
+},
+"osm": 1163461231
+},
+{
+"x": 49201,
+"y": 52533,
+"tags": {
+"building": "retail"
+},
+"osm": 513666504
+},
+{
+"x": 51641,
+"y": 52540,
+"tags": {
+"building": "retail"
+},
+"osm": 501786838
+},
+{
+"x": 54407,
+"y": 52542,
+"tags": {
+"building": "retail"
+},
+"osm": 268205439
+},
+{
+"x": 49851,
+"y": 52543,
+"tags": {
+"building": "apartments",
+"name": "Woodland Sol"
+},
+"osm": 1163461233
+},
+{
+"x": 49906,
+"y": 52543,
+"tags": {
+"building": "apartments",
+"name": "Woodland Sol"
+},
+"osm": 1163461234
+},
+{
+"x": 53722,
+"y": 52585,
+"tags": {
+"building": "retail"
+},
+"osm": 268218669
+},
+{
+"x": 39261,
+"y": 52610,
+"tags": {
+"building": "industrial"
+},
+"osm": 269741423
+},
+{
+"x": 39273,
+"y": 52610,
+"tags": {
+"building": "industrial"
+},
+"osm": 269741413
+},
+{
+"x": 49478,
+"y": 52612,
+"tags": {
+"building": "retail"
+},
+"osm": 512643794
+},
+{
+"x": 39093,
+"y": 52635,
+"tags": {
+"building": "industrial",
+"name": "McLane Ozark"
+},
+"osm": 269741427
+},
+{
+"x": 54716,
+"y": 52653,
+"tags": {
+"building": "yes",
+"name": "Brentwood Christian Church"
+},
+"osm": 837503274
+},
+{
+"x": 54060,
+"y": 52663,
+"tags": {
+"building": "retail",
+"name": "Battlefield Mall"
+},
+"osm": 268205433
+},
+{
+"x": 39914,
+"y": 52665,
+"tags": {
+"building": "warehouse",
+"name": "Amazon STL3"
+},
+"osm": 1135638572
+},
+{
+"x": 49485,
+"y": 52673,
+"tags": {
+"building": "retail"
+},
+"osm": 512643786
+},
+{
+"x": 47825,
+"y": 52683,
+"tags": {
+"building": "industrial"
+},
+"osm": 267589221
+},
+{
+"x": 54536,
+"y": 52690,
+"tags": {
+"building": "retail"
+},
+"osm": 502899585
+},
+{
+"x": 49226,
+"y": 52694,
+"tags": {
+"building": "retail"
+},
+"osm": 512643789
+},
+{
+"x": 47731,
+"y": 52707,
+"tags": {
+"building": "industrial"
+},
+"osm": 267589223
+},
+{
+"x": 39139,
+"y": 52708,
+"tags": {
+"building": "industrial"
+},
+"osm": 269743217
+},
+{
+"x": 39046,
+"y": 52710,
+"tags": {
+"building": "industrial"
+},
+"osm": 269743204
+},
+{
+"x": 49507,
+"y": 52720,
+"tags": {
+"building": "retail"
+},
+"osm": 512643785
+},
+{
+"x": 51831,
+"y": 52721,
+"tags": {
+"building": "retail"
+},
+"osm": 508452027
+},
+{
+"x": 48791,
+"y": 52726,
+"tags": {
+"building": "retail"
+},
+"osm": 513666499
+},
+{
+"x": 49626,
+"y": 52734,
+"tags": {
+"building": "retail"
+},
+"osm": 512643784
+},
+{
+"x": 47637,
+"y": 52743,
+"tags": {
+"building": "industrial"
+},
+"osm": 267589187
+},
+{
+"x": 51501,
+"y": 52755,
+"tags": {
+"building": "retail"
+},
+"osm": 508452034
+},
+{
+"x": 53711,
+"y": 52785,
+"tags": {
+"building": "retail"
+},
+"osm": 268218677
+},
+{
+"x": 57729,
+"y": 52804,
+"tags": {
+"building": "retail",
+"name": "PFI Western Store"
+},
+"osm": 507665229
+},
+{
+"x": 51490,
+"y": 52808,
+"tags": {
+"building": "yes",
+"name": "Fuji Japanese Seafood & Steakhouse"
+},
+"osm": 508452036
+},
+{
+"x": 54551,
+"y": 52815,
+"tags": {
+"building": "retail"
+},
+"osm": 502899584
+},
+{
+"x": 49788,
+"y": 52825,
+"tags": {
+"building": "retail"
+},
+"osm": 512643783
+},
+{
+"x": 51744,
+"y": 52831,
+"tags": {
+"building": "retail"
+},
+"osm": 502944160
+},
+{
+"x": 51894,
+"y": 52833,
+"tags": {
+"building": "retail"
+},
+"osm": 502944161
+},
+{
+"x": 51653,
+"y": 52845,
+"tags": {
+"building": "retail"
+},
+"osm": 508452029
+},
+{
+"x": 53945,
+"y": 52858,
+"tags": {
+"building": "retail",
+"name": "Gabe's",
+"shop": "pottery"
+},
+"osm": 268210436
+},
+{
+"x": 49894,
+"y": 52861,
+"tags": {
+"building": "retail"
+},
+"osm": 503620403
+},
+{
+"x": 52012,
+"y": 52866,
+"tags": {
+"building": "yes",
+"name": "ALDI",
+"shop": "supermarket"
+},
+"osm": 502944163
+},
+{
+"x": 49989,
+"y": 52868,
+"tags": {
+"building": "retail"
+},
+"osm": 503620404
+},
+{
+"x": 47830,
+"y": 52876,
+"tags": {
+"building": "industrial"
+},
+"osm": 267589190
+},
+{
+"x": 57746,
+"y": 52883,
+"tags": {
+"building": "retail",
+"name": "PFI"
+},
+"osm": 507665230
+},
+{
+"x": 48822,
+"y": 52884,
+"tags": {
+"building": "warehouse",
+"name": "SGC"
+},
+"osm": 513666498
+},
+{
+"x": 47692,
+"y": 52887,
+"tags": {
+"building": "industrial"
+},
+"osm": 267589213
+},
+{
+"x": 49595,
+"y": 52887,
+"tags": {
+"building": "yes",
+"name": "Grizzly Industrial",
+"shop": "power_tools"
+},
+"osm": 503620402
+},
+{
+"x": 57654,
+"y": 52897,
+"tags": {
+"building": "yes",
+"name": "Larson & Miller Injury Law"
+},
+"osm": 507665232
+},
+{
+"x": 47744,
+"y": 52910,
+"tags": {
+"building": "industrial"
+},
+"osm": 267589211
+},
+{
+"x": 53372,
+"y": 52910,
+"tags": {
+"building": "yes",
+"name": "Pep Boys",
+"shop": "car_repair"
+},
+"osm": 514895580
+},
+{
+"x": 49346,
+"y": 52912,
+"tags": {
+"building": "retail",
+"name": "Relics Antique Mall"
+},
+"osm": 503620401
+},
+{
+"x": 47718,
+"y": 52915,
+"tags": {
+"building": "industrial"
+},
+"osm": 267589189
+},
+{
+"x": 49221,
+"y": 52915,
+"tags": {
+"building": "retail",
+"name": "Dyke Lumber & Millwork"
+},
+"osm": 513666493
+},
+{
+"x": 51896,
+"y": 52923,
+"tags": {
+"building": "retail"
+},
+"osm": 502944162
+},
+{
+"x": 51754,
+"y": 52927,
+"tags": {
+"building": "retail"
+},
+"osm": 502944164
+},
+{
+"x": 49157,
+"y": 52930,
+"tags": {
+"building": "retail"
+},
+"osm": 513666494
+},
+{
+"x": 53700,
+"y": 52932,
+"tags": {
+"building": "retail",
+"name": "Stanton Optical",
+"shop": "optician"
+},
+"osm": 268210446
+},
+{
+"x": 50360,
+"y": 52933,
+"tags": {
+"building": "retail"
+},
+"osm": 515643651
+},
+{
+"x": 56404,
+"y": 52933,
+"tags": {
+"building": "retail"
+},
+"osm": 506492927
+},
+{
+"x": 47682,
+"y": 52935,
+"tags": {
+"building": "industrial"
+},
+"osm": 267589188
+},
+{
+"x": 47984,
+"y": 52935,
+"tags": {
+"building": "industrial"
+},
+"osm": 267589182
+},
+{
+"x": 50420,
+"y": 52935,
+"tags": {
+"building": "retail"
+},
+"osm": 515643653
+},
+{
+"x": 49091,
+"y": 52936,
+"tags": {
+"building": "retail"
+},
+"osm": 513666495
+},
+{
+"x": 53111,
+"y": 52939,
+"tags": {
+"building": "retail"
+},
+"osm": 514895578
+},
+{
+"x": 47598,
+"y": 52942,
+"tags": {
+"building": "industrial"
+},
+"osm": 267589245
+},
+{
+"x": 53480,
+"y": 52943,
+"tags": {
+"building": "retail"
+},
+"osm": 506492922
+},
+{
+"x": 53020,
+"y": 52946,
+"tags": {
+"building": "retail"
+},
+"osm": 514895576
+},
+{
+"x": 50000,
+"y": 52947,
+"tags": {
+"building": "retail"
+},
+"osm": 1163499255
+},
+{
+"x": 50135,
+"y": 52949,
+"tags": {
+"building": "retail"
+},
+"osm": 515595084
+},
+{
+"x": 53444,
+"y": 52950,
+"tags": {
+"building": "retail"
+},
+"osm": 506492923
+},
+{
+"x": 47604,
+"y": 52951,
+"tags": {
+"building": "industrial"
+},
+"osm": 267589178
+},
+{
+"x": 49773,
+"y": 52951,
+"tags": {
+"building": "retail"
+},
+"osm": 1163499251
+},
+{
+"x": 51065,
+"y": 52952,
+"tags": {
+"building": "commercial",
+"name": "Courtney & Mills LLC"
+},
+"osm": 1164270383
+},
+{
+"x": 52978,
+"y": 52952,
+"tags": {
+"building": "retail"
+},
+"osm": 1349280678
+},
+{
+"x": 48907,
+"y": 52955,
+"tags": {
+"building": "retail"
+},
+"osm": 513666497
+},
+{
+"x": 50073,
+"y": 52967,
+"tags": {
+"building": "retail"
+},
+"osm": 1314440997
+},
+{
+"x": 47668,
+"y": 52971,
+"tags": {
+"building": "industrial"
+},
+"osm": 267589203
+},
+{
+"x": 56825,
+"y": 52972,
+"tags": {
+"building": "retail"
+},
+"osm": 507665255
+},
+{
+"x": 56457,
+"y": 52984,
+"tags": {
+"building": "retail"
+},
+"osm": 506492926
+},
+{
+"x": 57725,
+"y": 53011,
+"tags": {
+"building": "retail"
+},
+"osm": 507665226
+},
+{
+"x": 52121,
+"y": 53021,
+"tags": {
+"building": "retail"
+},
+"osm": 514895571
+},
+{
+"x": 52211,
+"y": 53021,
+"tags": {
+"building": "retail"
+},
+"osm": 514895570
+},
+{
+"x": 53524,
+"y": 53027,
+"tags": {
+"building": "retail",
+"name": "Architect Coffee Company",
+"shop": "coffee"
+},
+"osm": 1560564522
+},
+{
+"x": 52312,
+"y": 53032,
+"tags": {
+"building": "retail"
+},
+"osm": 514895568
+},
+{
+"x": 52977,
+"y": 53035,
+"tags": {
+"building": "retail",
+"name": "Ariake"
+},
+"osm": 514895565
+},
+{
+"x": 53288,
+"y": 53035,
+"tags": {
+"building": "yes",
+"name": "Express Lube",
+"shop": "car_repair"
+},
+"osm": 1560564520
+},
+{
+"x": 51892,
+"y": 53037,
+"tags": {
+"building": "retail"
+},
+"osm": 514895574
+},
+{
+"x": 50219,
+"y": 53039,
+"tags": {
+"building": "yes",
+"name": "Beechwood Office Building"
+},
+"osm": 515595088
+},
+{
+"x": 52768,
+"y": 53040,
+"tags": {
+"building": "retail"
+},
+"osm": 514895567
+},
+{
+"x": 53727,
+"y": 53040,
+"tags": {
+"building": "retail"
+},
+"osm": 502170294
+},
+{
+"x": 53827,
+"y": 53043,
+"tags": {
+"building": "retail",
+"name": "EyeGlass World"
+},
+"osm": 514028540
+},
+{
+"x": 52401,
+"y": 53044,
+"tags": {
+"building": "retail"
+},
+"osm": 502944165
+},
+{
+"x": 54030,
+"y": 53044,
+"tags": {
+"building": "retail"
+},
+"osm": 514028526
+},
+{
+"x": 51630,
+"y": 53046,
+"tags": {
+"building": "retail",
+"name": "Dollar Tree",
+"shop": "variety_store"
+},
+"osm": 503620385
+},
+{
+"x": 50168,
+"y": 53047,
+"tags": {
+"building": "retail"
+},
+"osm": 515595087
+},
+{
+"x": 53326,
+"y": 53048,
+"tags": {
+"building": "retail"
+},
+"osm": 506492921
+},
+{
+"x": 51422,
+"y": 53049,
+"tags": {
+"building": "retail"
+},
+"osm": 508452024
+},
+{
+"x": 53952,
+"y": 53055,
+"tags": {
+"building": "retail"
+},
+"osm": 514028528
+},
+{
+"x": 47355,
+"y": 53056,
+"tags": {
+"building": "retail"
+},
+"osm": 267580596
+},
+{
+"x": 54123,
+"y": 53060,
+"tags": {
+"building": "retail"
+},
+"osm": 502170282
+},
+{
+"x": 51379,
+"y": 53075,
+"tags": {
+"building": "retail",
+"name": "Ozark Flag Distributors"
+},
+"osm": 508452025
+},
+{
+"x": 54030,
+"y": 53076,
+"tags": {
+"building": "retail"
+},
+"osm": 514028527
+},
+{
+"x": 47451,
+"y": 53077,
+"tags": {
+"building": "retail"
+},
+"osm": 267580598
+},
+{
+"x": 52779,
+"y": 53084,
+"tags": {
+"building": "retail"
+},
+"osm": 1314117159
+},
+{
+"x": 52635,
+"y": 53085,
+"tags": {
+"building": "retail",
+"name": "Battlefield Marketplace"
+},
+"osm": 501786839
+},
+{
+"x": 53240,
+"y": 53097,
+"tags": {
+"building": "retail"
+},
+"osm": 502170291
+},
+{
+"x": 53508,
+"y": 53101,
+"tags": {
+"building": "retail",
+"name": "Fremont Center"
+},
+"osm": 502170293
+},
+{
+"x": 48251,
+"y": 53102,
+"tags": {
+"building": "retail"
+},
+"osm": 512887644
+},
+{
+"x": 53758,
+"y": 53105,
+"tags": {
+"building": "warehouse"
+},
+"osm": 514028542
+},
+{
+"x": 56515,
+"y": 53114,
+"tags": {
+"building": "retail"
+},
+"osm": 567185638
+},
+{
+"x": 51598,
+"y": 53117,
+"tags": {
+"building": "yes",
+"name": "Mitchem Tire",
+"shop": "tyres"
+},
+"osm": 508452023
+},
+{
+"x": 51490,
+"y": 53128,
+"tags": {
+"building": "retail"
+},
+"osm": 503620384
+},
+{
+"x": 53327,
+"y": 53132,
+"tags": {
+"building": "retail"
+},
+"osm": 514886990
+},
+{
+"x": 53415,
+"y": 53139,
+"tags": {
+"building": "retail",
+"name": "Monclair Building"
+},
+"osm": 514886989
+},
+{
+"x": 52504,
+"y": 53149,
+"tags": {
+"building": "retail"
+},
+"osm": 502944166
+},
+{
+"x": 53544,
+"y": 53151,
+"tags": {
+"building": "retail"
+},
+"osm": 514886985
+},
+{
+"x": 54258,
+"y": 53151,
+"tags": {
+"building": "retail"
+},
+"osm": 502170285
+},
+{
+"x": 49252,
+"y": 53162,
+"tags": {
+"building": "warehouse"
+},
+"osm": 512643776
+},
+{
+"x": 53741,
+"y": 53162,
+"tags": {
+"building": "retail"
+},
+"osm": 514028543
+},
+{
+"x": 49807,
+"y": 53167,
+"tags": {
+"building": "yes",
+"name": "Hy-Vee",
+"shop": "supermarket"
+},
+"osm": 512643781
+},
+{
+"x": 51495,
+"y": 53178,
+"tags": {
+"building": "yes",
+"name": "Cox Collision & Paint",
+"shop": "car_repair"
+},
+"osm": 508452022
+},
+{
+"x": 54550,
+"y": 53181,
+"tags": {
+"building": "retail"
+},
+"osm": 501786840
+},
+{
+"x": 48237,
+"y": 53191,
+"tags": {
+"building": "retail"
+},
+"osm": 512887642
+},
+{
+"x": 51403,
+"y": 53229,
+"tags": {
+"building": "yes",
+"name": "U-Haul",
+"shop": "storage_rental"
+},
+"osm": 503620383
+},
+{
+"x": 57351,
+"y": 53251,
+"tags": {
+"building": "retail"
+},
+"osm": 507665224
+},
+{
+"x": 53748,
+"y": 53266,
+"tags": {
+"building": "yes",
+"name": "Driftwood Dental"
+},
+"osm": 514028550
+},
+{
+"x": 53805,
+"y": 53276,
+"tags": {
+"building": "yes",
+"name": "Schultz, Wood & Rapp, P.C."
+},
+"osm": 514028551
+},
+{
+"x": 54275,
+"y": 53283,
+"tags": {
+"building": "retail"
+},
+"osm": 1300272609
+},
+{
+"x": 51506,
+"y": 53336,
+"tags": {
+"building": "yes",
+"name": "Seoul Asian Food & More"
+},
+"osm": 508452015
+},
+{
+"x": 49557,
+"y": 53342,
+"tags": {
+"building": "retail"
+},
+"osm": 515595080
+},
+{
+"x": 51416,
+"y": 53346,
+"tags": {
+"building": "retail"
+},
+"osm": 508452012
+},
+{
+"x": 51604,
+"y": 53347,
+"tags": {
+"building": "retail"
+},
+"osm": 508452008
+},
+{
+"x": 51510,
+"y": 53368,
+"tags": {
+"building": "retail",
+"name": "Popeyes"
+},
+"osm": 1316534055
+},
+{
+"x": 51456,
+"y": 53378,
+"tags": {
+"building": "retail"
+},
+"osm": 508452014
+},
+{
+"x": 51596,
+"y": 53405,
+"tags": {
+"building": "retail"
+},
+"osm": 508452006
+},
+{
+"x": 51670,
+"y": 53421,
+"tags": {
+"building": "retail"
+},
+"osm": 508451998
+},
+{
+"x": 51702,
+"y": 53421,
+"tags": {
+"building": "retail"
+},
+"osm": 508451997
+},
+{
+"x": 51484,
+"y": 53437,
+"tags": {
+"building": "retail"
+},
+"osm": 508451988
+},
+{
+"x": 53222,
+"y": 53467,
+"tags": {
+"building": "retail"
+},
+"osm": 514880223
+},
+{
+"x": 51703,
+"y": 53485,
+"tags": {
+"building": "retail"
+},
+"osm": 508451995
+},
+{
+"x": 53300,
+"y": 53507,
+"tags": {
+"building": "retail"
+},
+"osm": 514880222
+},
+{
+"x": 48264,
+"y": 53523,
+"tags": {
+"building": "yes",
+"shop": "car_repair"
+},
+"osm": 512887630
+},
+{
+"x": 51370,
+"y": 53527,
+"tags": {
+"building": "retail"
+},
+"osm": 502181511
+},
+{
+"x": 53208,
+"y": 53534,
+"tags": {
+"building": "retail"
+},
+"osm": 514880221
+},
+{
+"x": 53302,
+"y": 53609,
+"tags": {
+"building": "retail"
+},
+"osm": 514880209
+},
+{
+"x": 51503,
+"y": 53627,
+"tags": {
+"building": "retail"
+},
+"osm": 502181512
+},
+{
+"x": 51688,
+"y": 53645,
+"tags": {
+"building": "retail"
+},
+"osm": 502181515
+},
+{
+"x": 53214,
+"y": 53650,
+"tags": {
+"building": "retail"
+},
+"osm": 514880207
+},
+{
+"x": 53301,
+"y": 53661,
+"tags": {
+"building": "retail"
+},
+"osm": 514880208
+},
+{
+"x": 48257,
+"y": 53671,
+"tags": {
+"building": "retail"
+},
+"osm": 512887628
+},
+{
+"x": 54758,
+"y": 53685,
+"tags": {
+"building": "retail"
+},
+"osm": 512964617
+},
+{
+"x": 51254,
+"y": 53690,
+"tags": {
+"building": "retail",
+"name": "Walmart Supercenter",
+"shop": "supermarket"
+},
+"osm": 502181514
+},
+{
+"x": 54343,
+"y": 53700,
+"tags": {
+"building": "retail"
+},
+"osm": 512964618
+},
+{
+"x": 48264,
+"y": 53717,
+"tags": {
+"building": "retail"
+},
+"osm": 512887626
+},
+{
+"x": 51663,
+"y": 53743,
+"tags": {
+"building": "retail"
+},
+"osm": 508284923
+},
+{
+"x": 48354,
+"y": 53781,
+"tags": {
+"building": "retail"
+},
+"osm": 1304489698
+},
+{
+"x": 51469,
+"y": 53827,
+"tags": {
+"building": "retail"
+},
+"osm": 508451977
+},
+{
+"x": 54449,
+"y": 53831,
+"tags": {
+"building": "yes",
+"name": "Target",
+"shop": "department_store"
+},
+"osm": 501786842
+},
+{
+"x": 51453,
+"y": 53865,
+"tags": {
+"building": "retail"
+},
+"osm": 508451979
+},
+{
+"x": 51468,
+"y": 53901,
+"tags": {
+"building": "retail"
+},
+"osm": 508284918
+},
+{
+"x": 51625,
+"y": 53927,
+"tags": {
+"building": "retail"
+},
+"osm": 508284920
+},
+{
+"x": 51392,
+"y": 53948,
+"tags": {
+"building": "retail"
+},
+"osm": 508284917
+},
+{
+"x": 54997,
+"y": 53958,
+"tags": {
+"building": "retail"
+},
+"osm": 501786843
+},
+{
+"x": 51600,
+"y": 53967,
+"tags": {
+"building": "retail"
+},
+"osm": 508284919
+},
+{
+"x": 51741,
+"y": 54000,
+"tags": {
+"building": "yes",
+"shop": "car_repair"
+},
+"osm": 508284915
+},
+{
+"x": 53219,
+"y": 54070,
+"tags": {
+"building": "retail"
+},
+"osm": 514880179
+},
+{
+"x": 51705,
+"y": 54150,
+"tags": {
+"building": "retail"
+},
+"osm": 508284897
+},
+{
+"x": 54633,
+"y": 54158,
+"tags": {
+"building": "yes",
+"name": "Lowe's",
+"shop": "doityourself"
+},
+"osm": 501786841
+},
+{
+"x": 51665,
+"y": 54204,
+"tags": {
+"building": "retail"
+},
+"osm": 502181501
+},
+{
+"x": 43569,
+"y": 54211,
+"tags": {
+"building": "industrial",
+"industrial": "cooling"
+},
+"osm": 869885304
+},
+{
+"x": 56510,
+"y": 54234,
+"tags": {
+"building": "retail"
+},
+"osm": 1096821887
+},
+{
+"x": 51707,
+"y": 54240,
+"tags": {
+"building": "retail"
+},
+"osm": 508284896
+},
+{
+"x": 43441,
+"y": 54242,
+"tags": {
+"building": "industrial",
+"industrial": "cooling"
+},
+"osm": 869885303
+},
+{
+"x": 51679,
+"y": 54426,
+"tags": {
+"building": "retail"
+},
+"osm": 502181500
+},
+{
+"x": 52583,
+"y": 54514,
+"tags": {
+"building": "yes",
+"name": "Hiland Dairy Foods General Offices"
+},
+"osm": 508284876
+},
+{
+"x": 49328,
+"y": 54522,
+"tags": {
+"building": "retail"
+},
+"osm": 515595065
+},
+{
+"x": 49289,
+"y": 54547,
+"tags": {
+"building": "retail"
+},
+"osm": 515595066
+},
+{
+"x": 53809,
+"y": 54611,
+"tags": {
+"building": "yes",
+"name": "Smillie & Jackson CPA"
+},
+"osm": 508264670
+},
+{
+"x": 51434,
+"y": 54630,
+"tags": {
+"building": "retail",
+"name": "Tropical Smoothie Cafe"
+},
+"osm": 508284904
+},
+{
+"x": 55090,
+"y": 54655,
+"tags": {
+"building": "yes",
+"name": "David's Bridal",
+"shop": "clothes"
+},
+"osm": 1096818733
+},
+{
+"x": 54893,
+"y": 54665,
+"tags": {
+"building": "retail",
+"name": "Walmart Supercenter",
+"shop": "supermarket"
+},
+"osm": 508264598
+},
+{
+"x": 51754,
+"y": 54668,
+"tags": {
+"building": "yes",
+"name": "Wood & Huston Bank"
+},
+"osm": 508284891
+},
+{
+"x": 54717,
+"y": 54674,
+"tags": {
+"building": "retail"
+},
+"osm": 508264596
+},
+{
+"x": 51756,
+"y": 54754,
+"tags": {
+"building": "yes",
+"name": "Wheeler's Furniture",
+"shop": "furniture"
+},
+"osm": 508284893
+},
+{
+"x": 53776,
+"y": 54757,
+"tags": {
+"building": "retail"
+},
+"osm": 1317050351
+},
+{
+"x": 51442,
+"y": 54776,
+"tags": {
+"building": "retail"
+},
+"osm": 508284899
+},
+{
+"x": 54068,
+"y": 54777,
+"tags": {
+"building": "retail"
+},
+"osm": 1317050352
+},
+{
+"x": 54444,
+"y": 54783,
+"tags": {
+"building": "warehouse"
+},
+"osm": 508264609
+},
+{
+"x": 54317,
+"y": 54808,
+"tags": {
+"building": "yes",
+"name": "Sofa City",
+"shop": "furniture"
+},
+"osm": 508264606
+},
+{
+"x": 54610,
+"y": 54816,
+"tags": {
+"building": "retail"
+},
+"osm": 508264595
+},
+{
+"x": 54379,
+"y": 54817,
+"tags": {
+"building": "yes",
+"name": "Ashley HomeStore",
+"shop": "furniture"
+},
+"osm": 508264604
+},
+{
+"x": 54538,
+"y": 54822,
+"tags": {
+"building": "yes",
+"name": "Slumberland Furniture",
+"shop": "furniture"
+},
+"osm": 502170242
+},
+{
+"x": 53932,
+"y": 54826,
+"tags": {
+"building": "yes",
+"shop": "car_repair"
+},
+"osm": 508264618
+},
+{
+"x": 55225,
+"y": 54828,
+"tags": {
+"building": "retail"
+},
+"osm": 508264593
+},
+{
+"x": 51647,
+"y": 54839,
+"tags": {
+"building": "retail"
+},
+"osm": 503620380
+},
+{
+"x": 53756,
+"y": 54847,
+"tags": {
+"building": "yes",
+"name": "Furniture Factory Outlet",
+"shop": "furniture"
+},
+"osm": 508264623
+},
+{
+"x": 54441,
+"y": 54857,
+"tags": {
+"building": "yes",
+"name": "La-Z-Boy",
+"shop": "furniture"
+},
+"osm": 508264601
+},
+{
+"x": 51594,
+"y": 54886,
+"tags": {
+"building": "yes",
+"name": "O'Reilly Auto Parts",
+"shop": "car_parts"
+},
+"osm": 503620377
+},
+{
+"x": 54833,
+"y": 54901,
+"tags": {
+"building": "retail"
+},
+"osm": 502170248
+},
+{
+"x": 54957,
+"y": 54909,
+"tags": {
+"building": "retail"
+},
+"osm": 508264594
+},
+{
+"x": 54537,
+"y": 54962,
+"tags": {
+"building": "retail"
+},
+"osm": 508264611
+},
+{
+"x": 54778,
+"y": 54999,
+"tags": {
+"building": "retail"
+},
+"osm": 502170246
+},
+{
+"x": 55145,
+"y": 55006,
+"tags": {
+"building": "yes",
+"name": "The Home Depot",
+"shop": "doityourself"
+},
+"osm": 502170249
+},
+{
+"x": 48896,
+"y": 55020,
+"tags": {
+"building": "warehouse"
+},
+"osm": 267915742
+},
+{
+"x": 49156,
+"y": 55047,
+"tags": {
+"building": "retail",
+"name": "Color Art Integrated Interiors"
+},
+"osm": 507613324
+},
+{
+"x": 48823,
+"y": 55077,
+"tags": {
+"building": "warehouse"
+},
+"osm": 267915740
+},
+{
+"x": 48848,
+"y": 55077,
+"tags": {
+"building": "warehouse"
+},
+"osm": 267915750
+},
+{
+"x": 48866,
+"y": 55077,
+"tags": {
+"building": "warehouse"
+},
+"osm": 267915748
+},
+{
+"x": 48883,
+"y": 55078,
+"tags": {
+"building": "warehouse"
+},
+"osm": 267915734
+},
+{
+"x": 48900,
+"y": 55078,
+"tags": {
+"building": "warehouse"
+},
+"osm": 267915751
+},
+{
+"x": 48945,
+"y": 55078,
+"tags": {
+"building": "warehouse"
+},
+"osm": 267915737
+},
+{
+"x": 48919,
+"y": 55079,
+"tags": {
+"building": "warehouse"
+},
+"osm": 267915747
+},
+{
+"x": 48847,
+"y": 55167,
+"tags": {
+"building": "warehouse"
+},
+"osm": 267915736
+},
+{
+"x": 48864,
+"y": 55167,
+"tags": {
+"building": "warehouse"
+},
+"osm": 267915739
+},
+{
+"x": 48881,
+"y": 55167,
+"tags": {
+"building": "warehouse"
+},
+"osm": 267915735
+},
+{
+"x": 48899,
+"y": 55168,
+"tags": {
+"building": "warehouse"
+},
+"osm": 267915733
+},
+{
+"x": 48917,
+"y": 55168,
+"tags": {
+"building": "warehouse"
+},
+"osm": 267915738
+},
+{
+"x": 48821,
+"y": 55170,
+"tags": {
+"building": "warehouse"
+},
+"osm": 267915744
+},
+{
+"x": 48942,
+"y": 55171,
+"tags": {
+"building": "warehouse"
+},
+"osm": 267915746
+},
+{
+"x": 51614,
+"y": 55198,
+"tags": {
+"building": "retail"
+},
+"osm": 1001176340
+},
+{
+"x": 48852,
+"y": 55217,
+"tags": {
+"building": "retail"
+},
+"osm": 267915069
+},
+{
+"x": 49527,
+"y": 55231,
+"tags": {
+"building": "yes",
+"name": "R&B Tire Pros & Custom Wheels",
+"shop": "tyres"
+},
+"osm": 507613320
+},
+{
+"x": 52766,
+"y": 55243,
+"tags": {
+"building": "yes",
+"name": "JBC Tire and Complete Auto Care",
+"shop": "car_repair"
+},
+"osm": 507645423
+},
+{
+"x": 49212,
+"y": 55260,
+"tags": {
+"building": "retail",
+"name": "Republic Plaza"
+},
+"osm": 507613325
+},
+{
+"x": 49303,
+"y": 55267,
+"tags": {
+"building": "yes",
+"name": "Price Cutter",
+"shop": "supermarket"
+},
+"osm": 507613317
+},
+{
+"x": 51609,
+"y": 55272,
+"tags": {
+"building": "retail"
+},
+"osm": 502181505
+},
+{
+"x": 49143,
+"y": 55278,
+"tags": {
+"building": "retail",
+"name": "Republic Plaza"
+},
+"osm": 507613326
+},
+{
+"x": 49541,
+"y": 55283,
+"tags": {
+"building": "retail",
+"name": "Kansas Corner"
+},
+"osm": 569119807
+},
+{
+"x": 53543,
+"y": 55284,
+"tags": {
+"building": "retail"
+},
+"osm": 507645442
+},
+{
+"x": 49388,
+"y": 55288,
+"tags": {
+"building": "retail",
+"name": "Republic Plaza"
+},
+"osm": 507613318
+},
+{
+"x": 52952,
+"y": 55296,
+"tags": {
+"building": "retail"
+},
+"osm": 505612528
+},
+{
+"x": 53613,
+"y": 55298,
+"tags": {
+"building": "retail"
+},
+"osm": 503596969
+},
+{
+"x": 52820,
+"y": 55299,
+"tags": {
+"building": "yes",
+"name": "Candlewood Suites"
+},
+"osm": 507645421
+},
+{
+"x": 53072,
+"y": 55308,
+"tags": {
+"building": "retail"
+},
+"osm": 507645424
+},
+{
+"x": 48099,
+"y": 55338,
+"tags": {
+"building": "retail"
+},
+"osm": 507102602
+},
+{
+"x": 49144,
+"y": 55339,
+"tags": {
+"building": "retail"
+},
+"osm": 507613327
+},
+{
+"x": 53263,
+"y": 55358,
+"tags": {
+"building": "retail"
+},
+"osm": 505612520
+},
+{
+"x": 53577,
+"y": 55364,
+"tags": {
+"building": "retail"
+},
+"osm": 507645443
+},
+{
+"x": 53509,
+"y": 55368,
+"tags": {
+"building": "retail"
+},
+"osm": 507645441
+},
+{
+"x": 47665,
+"y": 55371,
+"tags": {
+"building": "retail",
+"name": "Golden Pond Marketplace"
+},
+"osm": 503620395
+},
+{
+"x": 47860,
+"y": 55378,
+"tags": {
+"building": "retail"
+},
+"osm": 507613345
+},
+{
+"x": 48258,
+"y": 55381,
+"tags": {
+"building": "retail",
+"name": "The Corner"
+},
+"osm": 507613340
+},
+{
+"x": 49764,
+"y": 55381,
+"tags": {
+"building": "retail",
+"name": "Remington's Corner"
+},
+"osm": 507613336
+},
+{
+"x": 48928,
+"y": 55386,
+"tags": {
+"building": "yes",
+"name": "Christian Brothers Automotive",
+"shop": "car_repair"
+},
+"osm": 515575051
+},
+{
+"x": 48207,
+"y": 55395,
+"tags": {
+"building": "yes",
+"name": "Dodson Williams South Body Shop",
+"shop": "car_repair"
+},
+"osm": 1315473541
+},
+{
+"x": 47277,
+"y": 55419,
+"tags": {
+"building": "retail"
+},
+"osm": 507613354
+},
+{
+"x": 52953,
+"y": 55420,
+"tags": {
+"building": "retail"
+},
+"osm": 505612529
+},
+{
+"x": 51808,
+"y": 55430,
+"tags": {
+"building": "retail"
+},
+"osm": 507645414
+},
+{
+"x": 51753,
+"y": 55434,
+"tags": {
+"building": "retail"
+},
+"osm": 1096817185
+},
+{
+"x": 51691,
+"y": 55442,
+"tags": {
+"building": "retail"
+},
+"osm": 1096817186
+},
+{
+"x": 51230,
+"y": 55475,
+"tags": {
+"building": "retail",
+"name": "Corporate Village"
+},
+"osm": 578669369
+},
+{
+"x": 51154,
+"y": 55476,
+"tags": {
+"building": "retail",
+"name": "Corporate Village"
+},
+"osm": 503620373
+},
+{
+"x": 54344,
+"y": 55489,
+"tags": {
+"building": "retail"
+},
+"osm": 507645450
+},
+{
+"x": 54154,
+"y": 55492,
+"tags": {
+"building": "retail"
+},
+"osm": 507645449
+},
+{
+"x": 53290,
+"y": 55495,
+"tags": {
+"building": "retail"
+},
+"osm": 505612521
+},
+{
+"x": 50054,
+"y": 55499,
+"tags": {
+"building": "retail",
+"name": "Quail Creek Plaza"
+},
+"osm": 507613339
+},
+{
+"x": 53481,
+"y": 55503,
+"tags": {
+"building": "retail",
+"name": "River Plaza"
+},
+"osm": 505612523
+},
+{
+"x": 53397,
+"y": 55505,
+"tags": {
+"building": "retail"
+},
+"osm": 505612522
+},
+{
+"x": 53613,
+"y": 55506,
+"tags": {
+"building": "retail"
+},
+"osm": 505612525
+},
+{
+"x": 47875,
+"y": 55507,
+"tags": {
+"building": "yes",
+"name": "Dodson-Williams",
+"shop": "car_repair"
+},
+"osm": 874845748
+},
+{
+"x": 53878,
+"y": 55512,
+"tags": {
+"building": "retail"
+},
+"osm": 503596971
+},
+{
+"x": 47667,
+"y": 55517,
+"tags": {
+"building": "retail"
+},
+"osm": 507613348
+},
+{
+"x": 55203,
+"y": 55517,
+"tags": {
+"building": "retail"
+},
+"osm": 502170266
+},
+{
+"x": 47539,
+"y": 55550,
+"tags": {
+"building": "retail"
+},
+"osm": 507613350
+},
+{
+"x": 53280,
+"y": 55597,
+"tags": {
+"building": "yes",
+"shop": "supermarket"
+},
+"osm": 505612527
+},
+{
+"x": 45609,
+"y": 55607,
+"tags": {
+"building": "retail"
+},
+"osm": 507613356
+},
+{
+"x": 47362,
+"y": 55607,
+"tags": {
+"building": "retail",
+"name": "Walmart Neighborhood Market",
+"shop": "supermarket"
+},
+"osm": 507613351
+},
+{
+"x": 53048,
+"y": 55634,
+"tags": {
+"building": "retail"
+},
+"osm": 507645426
+},
+{
+"x": 53791,
+"y": 55683,
+"tags": {
+"building": "retail"
+},
+"osm": 507645446
+},
+{
+"x": 51608,
+"y": 55839,
+"tags": {
+"building": "retail"
+},
+"osm": 503620371
+},
+{
+"x": 51263,
+"y": 55860,
+"tags": {
+"building": "retail",
+"name": "Walmart Neighborhood Market",
+"shop": "supermarket"
+},
+"osm": 503620366
+},
+{
+"x": 51201,
+"y": 55866,
+"tags": {
+"building": "retail",
+"name": "Northern Tool + Equipment",
+"shop": "hardware"
+},
+"osm": 1003936360
+},
+{
+"x": 50982,
+"y": 55955,
+"tags": {
+"building": "retail",
+"name": "Sam's Club",
+"shop": "wholesale"
+},
+"osm": 503620365
+},
+{
+"x": 51610,
+"y": 56067,
+"tags": {
+"building": "retail"
+},
+"osm": 503620370
+},
+{
+"x": 51214,
+"y": 56153,
+"tags": {
+"building": "yes",
+"name": "Academy Sports + Outdoors",
+"shop": "sports"
+},
+"osm": 503620367
+},
+{
+"x": 50974,
+"y": 56329,
+"tags": {
+"building": "retail"
+},
+"osm": 1473748723
+},
+{
+"x": 51620,
+"y": 56459,
+"tags": {
+"building": "retail"
+},
+"osm": 503620369
+},
+{
+"x": 36525,
+"y": 56691,
+"tags": {
+"building": "retail",
+"name": "Lowe's",
+"shop": "doityourself"
+},
+"osm": 850329000
+},
+{
+"x": 36730,
+"y": 56796,
+"tags": {
+"building": "retail",
+"name": "AT&T"
+},
+"osm": 1484177025
+},
+{
+"x": 45200,
+"y": 56815,
+"tags": {
+"building": "retail"
+},
+"osm": 512625557
+},
+{
+"x": 45107,
+"y": 56820,
+"tags": {
+"building": "retail"
+},
+"osm": 512625556
+},
+{
+"x": 36732,
+"y": 56880,
+"tags": {
+"building": "retail"
+},
+"osm": 1474178025
+},
+{
+"x": 36664,
+"y": 56890,
+"tags": {
+"building": "retail",
+"name": "Neverending Game Store",
+"shop": "games"
+},
+"osm": 1474178026
+},
+{
+"x": 36718,
+"y": 57008,
+"tags": {
+"building": "retail",
+"name": "Walmart Supercenter",
+"shop": "supermarket"
+},
+"osm": 680714195
+},
+{
+"x": 36306,
+"y": 57122,
+"tags": {
+"building": "retail"
+},
+"osm": 1009668888
+},
+{
+"x": 68115,
+"y": 57125,
+"tags": {
+"building": "retail",
+"name": "Kum & Go",
+"shop": "convenience"
+},
+"osm": 1349133748
+},
+{
+"x": 36568,
+"y": 57132,
+"tags": {
+"building": "retail"
+},
+"osm": 1009668932
+},
+{
+"x": 68259,
+"y": 57144,
+"tags": {
+"building": "retail"
+},
+"osm": 1349133738
+},
+{
+"x": 36471,
+"y": 57217,
+"tags": {
+"building": "retail"
+},
+"osm": 1009668927
+},
+{
+"x": 36120,
+"y": 57242,
+"tags": {
+"building": "yes",
+"name": "Price Cutter",
+"shop": "supermarket"
+},
+"osm": 1009668890
+},
+{
+"x": 36203,
+"y": 57360,
+"tags": {
+"building": "retail"
+},
+"osm": 1009668907
+},
+{
+"x": 36082,
+"y": 57366,
+"tags": {
+"building": "retail"
+},
+"osm": 1009668898
+},
+{
+"x": 36177,
+"y": 57392,
+"tags": {
+"building": "yes",
+"name": "O'Reilly Auto Parts",
+"shop": "car_parts"
+},
+"osm": 1009668906
+},
+{
+"x": 35227,
+"y": 57394,
+"tags": {
+"building": "retail"
+},
+"osm": 266953758
+},
+{
+"x": 36131,
+"y": 57420,
+"tags": {
+"building": "yes",
+"name": "Yocum Automotive",
+"shop": "car_repair"
+},
+"osm": 1009668908
+},
+{
+"x": 36024,
+"y": 57434,
+"tags": {
+"building": "retail"
+},
+"osm": 1009668899
+},
+{
+"x": 73289,
+"y": 57471,
+"tags": {
+"building": "yes",
+"shop": "storage_rental"
+},
+"osm": 1584182141
+},
+{
+"x": 73297,
+"y": 57472,
+"tags": {
+"building": "yes",
+"shop": "storage_rental"
+},
+"osm": 1584182142
+},
+{
+"x": 73304,
+"y": 57472,
+"tags": {
+"building": "yes",
+"shop": "storage_rental"
+},
+"osm": 1584182143
+},
+{
+"x": 36102,
+"y": 57489,
+"tags": {
+"building": "retail",
+"name": "Republic Shopping Center"
+},
+"osm": 1009668909
+},
+{
+"x": 72803,
+"y": 57492,
+"tags": {
+"building": "yes",
+"name": "Apple Market",
+"shop": "supermarket"
+},
+"osm": 1421979968
+},
+{
+"x": 73292,
+"y": 57508,
+"tags": {
+"building": "yes",
+"shop": "storage_rental"
+},
+"osm": 1584182137
+},
+{
+"x": 73304,
+"y": 57512,
+"tags": {
+"building": "yes",
+"shop": "storage_rental"
+},
+"osm": 1584182138
+},
+{
+"x": 73317,
+"y": 57514,
+"tags": {
+"building": "yes",
+"shop": "storage_rental"
+},
+"osm": 1584182139
+},
+{
+"x": 73326,
+"y": 57515,
+"tags": {
+"building": "yes",
+"shop": "storage_rental"
+},
+"osm": 1584182140
+},
+{
+"x": 72855,
+"y": 57634,
+"tags": {
+"building": "retail"
+},
+"osm": 1421979027
+},
+{
+"x": 72822,
+"y": 57635,
+"tags": {
+"building": "retail"
+},
+"osm": 1421979026
+},
+{
+"x": 73064,
+"y": 57646,
+"tags": {
+"building": "yes",
+"shop": "storage_rental"
+},
+"osm": 1584182132
+},
+{
+"x": 51284,
+"y": 57654,
+"tags": {
+"building": "yes",
+"name": "Marco Automotive",
+"shop": "car_repair"
+},
+"osm": 512616573
+},
+{
+"x": 73010,
+"y": 57663,
+"tags": {
+"building": "yes",
+"shop": "storage_rental"
+},
+"osm": 1421980280
+},
+{
+"x": 73002,
+"y": 57666,
+"tags": {
+"building": "yes",
+"shop": "storage_rental"
+},
+"osm": 1421980281
+},
+{
+"x": 73019,
+"y": 57666,
+"tags": {
+"building": "yes",
+"shop": "storage_rental"
+},
+"osm": 1421980279
+},
+{
+"x": 73035,
+"y": 57666,
+"tags": {
+"building": "yes",
+"shop": "storage_rental"
+},
+"osm": 1421980278
+},
+{
+"x": 73043,
+"y": 57667,
+"tags": {
+"building": "yes",
+"shop": "storage_rental"
+},
+"osm": 1584182131
+},
+{
+"x": 72989,
+"y": 57671,
+"tags": {
+"building": "yes",
+"name": "Heinlein's Diesel Performance",
+"shop": "car_repair"
+},
+"osm": 1421980282
+},
+{
+"x": 73066,
+"y": 57688,
+"tags": {
+"building": "yes",
+"shop": "storage_rental"
+},
+"osm": 1584182133
+},
+{
+"x": 51616,
+"y": 57751,
+"tags": {
+"building": "retail"
+},
+"osm": 512616568
+},
+{
+"x": 51442,
+"y": 57875,
+"tags": {
+"building": "retail"
+},
+"osm": 512616563
+},
+{
+"x": 51625,
+"y": 57901,
+"tags": {
+"building": "retail"
+},
+"osm": 512616566
+},
+{
+"x": 45027,
+"y": 57945,
+"tags": {
+"building": "retail"
+},
+"osm": 512625541
+},
+{
+"x": 44957,
+"y": 57993,
+"tags": {
+"building": "retail",
+"name": "Godfather's Pizza"
+},
+"osm": 512625538
+},
+{
+"x": 51443,
+"y": 58191,
+"tags": {
+"building": "yes",
+"name": "The Ski Shack",
+"shop": "sports"
+},
+"osm": 512616556
+},
+{
+"x": 51420,
+"y": 58228,
+"tags": {
+"building": "retail"
+},
+"osm": 512616555
+},
+{
+"x": 51464,
+"y": 58287,
+"tags": {
+"building": "retail"
+},
+"osm": 512616554
+},
+{
+"x": 45069,
+"y": 58326,
+"tags": {
+"building": "retail"
+},
+"osm": 512625536
+},
+{
+"x": 51446,
+"y": 58347,
+"tags": {
+"building": "retail"
+},
+"osm": 512616553
+},
+{
+"x": 51441,
+"y": 58411,
+"tags": {
+"building": "retail"
+},
+"osm": 512616552
+},
+{
+"x": 51412,
+"y": 58474,
+"tags": {
+"building": "retail"
+},
+"osm": 512616551
+},
+{
+"x": 54694,
+"y": 58544,
+"tags": {
+"building": "industrial"
+},
+"osm": 941599004
+},
+{
+"x": 51639,
+"y": 61534,
+"tags": {
+"building": "retail"
+},
+"osm": 425893836
+},
+{
+"x": 51489,
+"y": 61547,
+"tags": {
+"building": "retail"
+},
+"osm": 512616516
+},
+{
+"x": 51562,
+"y": 61573,
+"tags": {
+"building": "retail"
+},
+"osm": 425893835
+},
+{
+"x": 51707,
+"y": 61579,
+"tags": {
+"building": "retail"
+},
+"osm": 425893838
+},
+{
+"x": 51738,
+"y": 61627,
+"tags": {
+"building": "retail"
+},
+"osm": 425893827
+},
+{
+"x": 51462,
+"y": 61656,
+"tags": {
+"building": "retail"
+},
+"osm": 425893830
+},
+{
+"x": 51753,
+"y": 61659,
+"tags": {
+"building": "retail"
+},
+"osm": 425893825
+},
+{
+"x": 51889,
+"y": 61765,
+"tags": {
+"building": "retail"
+},
+"osm": 425893833
+},
+{
+"x": 51495,
+"y": 61771,
+"tags": {
+"building": "retail"
+},
+"osm": 425893837
+},
+{
+"x": 52267,
+"y": 61910,
+"tags": {
+"building": "retail"
+},
+"osm": 512616513
+},
+{
+"x": 52111,
+"y": 61917,
+"tags": {
+"building": "retail"
+},
+"osm": 512616510
+},
+{
+"x": 52277,
+"y": 61975,
+"tags": {
+"building": "retail"
+},
+"osm": 512616511
+},
+{
+"x": 52183,
+"y": 61977,
+"tags": {
+"building": "retail"
+},
+"osm": 512616512
+},
+{
+"x": 58231,
+"y": 62599,
+"tags": {
+"building": "retail",
+"name": "Price Cutter",
+"shop": "supermarket"
+},
+"osm": 577422499
+},
+{
+"x": 51848,
+"y": 62630,
+"tags": {
+"building": "retail"
+},
+"osm": 512602234
+},
+{
+"x": 57998,
+"y": 62634,
+"tags": {
+"building": "yes",
+"name": "Lucy's Chinese Food"
+},
+"osm": 1443080217
+},
+{
+"x": 52054,
+"y": 62650,
+"tags": {
+"building": "retail"
+},
+"osm": 512602226
+},
+{
+"x": 52828,
+"y": 62736,
+"tags": {
+"building": "retail"
+},
+"osm": 512602209
+},
+{
+"x": 52516,
+"y": 62785,
+"tags": {
+"building": "retail"
+},
+"osm": 512602219
+},
+{
+"x": 57290,
+"y": 62880,
+"tags": {
+"building": "retail"
+},
+"osm": 1442867067
+},
+{
+"x": 58181,
+"y": 62882,
+"tags": {
+"building": "retail",
+"name": "Signal",
+"shop": "convenience"
+},
+"osm": 1479489875
+},
+{
+"x": 57393,
+"y": 63037,
+"tags": {
+"building": "retail"
+},
+"osm": 1442867084
+},
+{
+"x": 57445,
+"y": 63206,
+"tags": {
+"building": "yes",
+"name": "Christian County Discount Freight and Grocery",
+"shop": "supermarket"
+},
+"osm": 1442867089
+},
+{
+"x": 51520,
+"y": 64258,
+"tags": {
+"building": "retail",
+"name": "Walmart Supercenter",
+"shop": "supermarket"
+},
+"osm": 679051324
+},
+{
+"x": 51505,
+"y": 65727,
+"tags": {
+"building": "yes",
+"name": "Price Cutter",
+"shop": "supermarket"
+},
+"osm": 1412799348
+},
+{
+"x": 51288,
+"y": 65736,
+"tags": {
+"building": "yes",
+"name": "Aldi",
+"shop": "supermarket"
+},
+"osm": 1412799347
+},
+{
+"x": 51651,
+"y": 65894,
+"tags": {
+"building": "yes",
+"name": "AutoZone",
+"shop": "car_parts"
+},
+"osm": 1412799329
+},
+{
+"x": 36528,
+"y": 66927,
+"tags": {
+"building": "yes",
+"name": "O'Reilly Auto Parts",
+"shop": "car_parts"
+},
+"osm": 764491969
+},
+{
+"x": 57134,
+"y": 67855,
+"tags": {
+"building": "retail"
+},
+"osm": 737709792
+},
+{
+"x": 57667,
+"y": 68025,
+"tags": {
+"building": "retail",
+"name": "McDonald's"
+},
+"osm": 326910084
+},
+{
+"x": 36226,
+"y": 68130,
+"tags": {
+"building": "retail"
+},
+"osm": 1307470340
+},
+{
+"x": 57924,
+"y": 68151,
+"tags": {
+"building": "retail"
+},
+"osm": 1533917168
+},
+{
+"x": 59909,
+"y": 68256,
+"tags": {
+"building": "retail"
+},
+"osm": 1121132479
+},
+{
+"x": 59908,
+"y": 68259,
+"tags": {
+"building": "retail"
+},
+"osm": 1121132480
+},
+{
+"x": 59826,
+"y": 68260,
+"tags": {
+"building": "retail"
+},
+"osm": 1121132508
+},
+{
+"x": 59834,
+"y": 68261,
+"tags": {
+"building": "retail"
+},
+"osm": 1121132509
+},
+{
+"x": 59908,
+"y": 68264,
+"tags": {
+"building": "retail"
+},
+"osm": 1121132481
+},
+{
+"x": 59833,
+"y": 68265,
+"tags": {
+"building": "retail"
+},
+"osm": 1121132510
+},
+{
+"x": 59908,
+"y": 68268,
+"tags": {
+"building": "retail"
+},
+"osm": 1121132482
+},
+{
+"x": 59834,
+"y": 68270,
+"tags": {
+"building": "retail"
+},
+"osm": 1121132511
+},
+{
+"x": 59908,
+"y": 68271,
+"tags": {
+"building": "retail"
+},
+"osm": 1121132483
+},
+{
+"x": 59833,
+"y": 68275,
+"tags": {
+"building": "retail"
+},
+"osm": 1121132512
+},
+{
+"x": 59908,
+"y": 68280,
+"tags": {
+"building": "retail"
+},
+"osm": 1121132484
+},
+{
+"x": 59834,
+"y": 68281,
+"tags": {
+"building": "retail"
+},
+"osm": 1121132513
+},
+{
+"x": 59834,
+"y": 68288,
+"tags": {
+"building": "retail"
+},
+"osm": 1121132514
+},
+{
+"x": 59907,
+"y": 68291,
+"tags": {
+"building": "retail"
+},
+"osm": 1121132485
+},
+{
+"x": 59834,
+"y": 68292,
+"tags": {
+"building": "retail"
+},
+"osm": 1121132515
+},
+{
+"x": 59836,
+"y": 68297,
+"tags": {
+"building": "retail"
+},
+"osm": 1121132516
+},
+{
+"x": 59908,
+"y": 68297,
+"tags": {
+"building": "retail"
+},
+"osm": 1121132486
+},
+{
+"x": 58538,
+"y": 69943,
+"tags": {
+"building": "yes",
+"name": "AutoZone",
+"shop": "car_parts"
+},
+"osm": 1479445281
+},
+{
+"x": 58421,
+"y": 70179,
+"tags": {
+"building": "retail",
+"name": "Lowe's",
+"shop": "doityourself"
+},
+"osm": 679049192
+},
+{
+"x": 57975,
+"y": 70401,
+"tags": {
+"building": "retail",
+"name": "Walmart Supercenter",
+"shop": "supermarket"
+},
+"osm": 679049209
+}
+]
+}

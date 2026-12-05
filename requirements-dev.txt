@@ -1,0 +1,12 @@
+# What the test suite needs (python -m pytest tests). Python 3.11+.
+#   python -m venv venv && venv/bin/pip install -r requirements-dev.txt     (Linux)
+#   py -3 -m venv venv && venv\Scripts\pip install -r requirements-dev.txt  (Windows)
+pytest
+numpy
+scipy
+shapely
+pillow
+lupa
+requests
+# Map building only (OSM and terrain import), not the tests:
+# matplotlib pyproj rasterio osmium

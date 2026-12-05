@@ -41,11 +41,28 @@ local function patchGlobals()
 	end
 end
 
+-- The single-player entry hook runs before the player leaves the truck.
+-- An enabled RV mod can still be missing from this save's actual map list.
+local function guardRVEntry(ctx)
+	if ctx.side ~= "SP" or not ctx.room then return end
+	local room, offset = ctx.room, ctx.offset or {}
+	local x, y = room.x + (offset.x or 1), room.y + (offset.y or 1)
+	if x < RV_X0 or x > RV_X1 or y < RV_Y0 or y > RV_Y1 then return end
+	if getWorld():getMetaGrid():getRoomAt(math.floor(x), math.floor(y), room.z or 0) then return end
+	print("[Springfield] RV entry cancelled: no room at " .. x .. "," .. y .. "; check map_distanciado")
+	local text = getTextOrNull and getTextOrNull("IGUI_SGF_RVMissing")
+	ctx.player:Say(text and text ~= "IGUI_SGF_RVMissing" and text or "RV Interior's room map is missing from this save.")
+	return false
+end
+
 -- RV Interior hooks its menu in OnGameStart. Hook ours one tick later so it
 -- runs after theirs and sees the entry they add.
 local function onFirstTick()
 	Events.OnTick.Remove(onFirstTick)
 	patchGlobals()
+	if RVHooks and type(RVHooks.register) == "function" then
+		RVHooks.register("preEnter", guardRVEntry, 0)
+	end
 	Events.OnFillWorldObjectContextMenu.Add(dropStrayExit)
 end
 

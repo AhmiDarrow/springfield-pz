@@ -1,0 +1,7 @@
+{
+    "Sandbox_SpringfieldMO": "Springfield",
+    "Sandbox_SpringfieldMO_LocalLegends": "Yerel efsaneler",
+    "Sandbox_SpringfieldMO_LegendHours": "Efsane görülmeleri: aradaki saat",
+    "Sandbox_SpringfieldMO_LegendHours_tooltip": "Dışarıdaki bir oyuncu için efsane karşılaşmaları arasında yaklaşık kaç oyun saati geçtiği. Her efsane kendi bölgesinde kalır (Gowrow için mağaralar ve dereler, Howler için kuzey ormanları, Snawfus ve Blue Man için batı tepeleri, Ratmen için şehir merkezindeki Jordan Creek) ve orada kendi saatinde görünür; çoğu zaman yalnızca bir izini bulursun. Bu sürenin yarısı içinde asla iki kez olmaz. Düşük değer daha sık demek. 0 yalnızca sabit yerleri bırakır.",
+    "Sandbox_SpringfieldMO_LocalLegends_tooltip": "News-Leader'ın Temmuz 1993'te dalga geçtiği şeyler. Varsayılan olarak açık. Kapalıyken sekizinden hiçbiri görünmez: Subject, Graft, Gowrow, Howler, the Kept, Snawfus, the Blue Man, Ratman. Koruyucu tulumlar ve laboratuvar önlükleri sığınakta her durumda sıradan ölülerdir."
+}

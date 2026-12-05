@@ -1,0 +1,14 @@
+{
+    "SGF_TanKeptHide": "鞣製 Kept 皮",
+    "SGF_TanGowrowHide": "鞣製 Gowrow 鱗皮",
+    "SGF_TanHowlerPelt": "鞣製 Howler 毛皮",
+    "SGF_TanSnawfusHide": "鞣製 Snawfus 皮",
+    "SGF_MountGowrowJaw": "裝裱 Gowrow 頜骨",
+    "SGF_MountHowlerHorns": "裝裱 Howler 角",
+    "SGF_MountSnawfusAntlers": "裝裱 Snawfus 鹿角",
+    "SGF_MakePoultice": "製作山茱萸藥膏",
+    "SGF_MakeClawKnife": "製作 Gowrow 爪刀",
+    "SGF_SewHowlerCloak": "縫製 Howler 毛皮斗篷",
+    "SGF_SewGowrowVest": "縫製 Gowrow 鱗甲背心",
+    "SGF_SewKeptPack": "縫製 Kept 皮揹包"
+}

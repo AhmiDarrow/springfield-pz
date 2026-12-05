@@ -1,0 +1,7 @@
+{
+    "Sandbox_SpringfieldMO": "Springfield",
+    "Sandbox_SpringfieldMO_LocalLegends": "ตำนานท้องถิ่น",
+    "Sandbox_SpringfieldMO_LegendHours": "การพบตำนาน: ห่างกันกี่ชั่วโมง",
+    "Sandbox_SpringfieldMO_LegendHours_tooltip": "ประมาณกี่ชั่วโมงในเกมที่ผ่านไประหว่างการพบตำนานแต่ละครั้งสำหรับผู้เล่นที่อยู่กลางแจ้ง ตำนานแต่ละตัวอยู่ในถิ่นของมัน (ถ้ำและลำธารสำหรับ Gowrow ป่าทางเหนือสำหรับ Howler เนินเขาทางตะวันตกสำหรับ Snawfus และ Blue Man และ Jordan Creek ในตัวเมืองสำหรับ Ratmen) และปรากฏตัวที่นั่นในเวลาของมันเอง บ่อยกว่านั้นคุณจะพบเพียงร่องรอย ไม่มีทางเกิดสองครั้งภายในครึ่งหนึ่งของเวลานี้ ค่าต่ำคือบ่อยขึ้น 0 จะเหลือเพียงจุดตายตัว",
+    "Sandbox_SpringfieldMO_LocalLegends_tooltip": "สิ่งที่ News-Leader เอามาล้อเล่นในเดือนกรกฎาคม 1993 เปิดเป็นค่าเริ่มต้น ถ้าปิด จะไม่มีตัวใดในแปดตัวนี้ปรากฏ: Subject, Graft, Gowrow, Howler, the Kept, Snawfus, the Blue Man, Ratman ชุดป้องกันและเสื้อกาวน์แล็บในบังเกอร์ก็เป็นแค่ศพธรรมดาอยู่ดี"
+}

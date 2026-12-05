@@ -1,0 +1,7 @@
+{
+    "Sandbox_SpringfieldMO": "Springfield",
+    "Sandbox_SpringfieldMO_LocalLegends": "Lokale legender",
+    "Sandbox_SpringfieldMO_LegendHours": "Legendeobservasjoner: timer imellom",
+    "Sandbox_SpringfieldMO_LegendHours_tooltip": "Omtrent hvor mange spilltimer som går mellom legendemøter for en spiller utendørs. Hver legende holder seg til sitt eget område (hulene og bekkene for Gowrow, de nordlige skogene for Howler, de vestlige åsene for Snawfus og Blue Man, Jordan Creek i sentrum for Ratmen) og viser seg der på sin egen time; oftere finner du bare et tegn. Aldri to ganger innenfor halvparten av denne tiden. Lavere er oftere. 0 lar bare de faste stedene stå igjen.",
+    "Sandbox_SpringfieldMO_LocalLegends_tooltip": "Tingene News-Leader spøkte med i juli 1993. På som standard. Av: ingen av de åtte dukker opp: Subject, Graft, Gowrow, Howler, the Kept, Snawfus, the Blue Man, Ratman. Verneutstyr og laboratoriefrakker er vanlige døde i bunkeren uansett."
+}
