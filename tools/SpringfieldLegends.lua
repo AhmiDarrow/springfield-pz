@@ -328,10 +328,17 @@ local function onMinute()
 end
 
 -- Roaming legends. The sites above are eleven 70-tile circles on a 39 by 34 km
--- map, so nobody met one. Each game hour a player has a 1 in LegendHours chance
--- of one turning up 35 to 55 tiles off, outdoors: Howlers at night, Gowrows by
--- day, Ratmen in town at night. The Snawfus and the Blue Man stay one of a
--- kind: met roaming, their site is marked done.
+-- map, so nobody met one. Now each legend keeps a home range around its sites
+-- (TERRITORY) and turns up there, rarely, where the player is looking.
+--
+-- Each game hour a player outdoors has a 1 in LegendHours chance of a roll,
+-- and never twice inside half of LegendHours. A roll gives either a sighting
+-- (the legend whose range the player is in, at its hour, 20 to 38 tiles off
+-- in front of the player) or, more often, a sign that one is about: a call in
+-- the dark, blood and bones in the grass, a Ratman's dropped trinkets. Signs
+-- are cheap (one sound, a few world items) and are how the legends become
+-- part of the world before anyone meets one. The Snawfus and the Blue Man
+-- stay one of a kind: met roaming, their site is marked done.
 local function sightingHours()
     local hours = 24
     pcall(function()
@@ -339,18 +346,149 @@ local function sightingHours()
     end)
     return tonumber(hours) or 24
 end
+SpringfieldLegends.sightingHours = sightingHours
 
-local function roamKind(square)
+-- Home ranges, in tiles, around the real places in the lore (MANIFEST.md).
+-- when: "night", "day", "dusk" (dusk, night and dawn) or "any".
+local TERRITORY = {
+    { kind = "gowrow",  x = 45708, y = 38882, r = 1800, when = "any" },   -- Fantastic Caverns
+    { kind = "gowrow",  x = 56784, y = 54225, r = 1400, when = "any" },   -- Sequiota
+    { kind = "gowrow",  x = 58050, y = 56967, r = 1400, when = "any" },   -- Winoka
+    { kind = "gowrow",  x = 41713, y = 59742, r = 1800, when = "any" },   -- Wilson's Creek
+    { kind = "howler",  x = 49400, y = 40600, r = 3500, when = "night" }, -- north of town
+    { kind = "howler",  x = 45737, y = 39015, r = 3000, when = "night" }, -- caverns road
+    { kind = "howler",  x = 41800, y = 59680, r = 3000, when = "night" }, -- Wilson's Creek
+    { kind = "snawfus", x = 42998, y = 54467, r = 4000, when = "dusk" },  -- hills west
+    { kind = "blueman", x = 41200, y = 59400, r = 3000, when = "dusk" },  -- west of the battlefield
+    { kind = "ratman",  x = 51740, y = 47440, r = 1800, when = "night", town = true }, -- Jordan Creek
+}
+SpringfieldLegends.TERRITORY = TERRITORY
+
+local function hourNow()
+    local hour = 12
+    pcall(function() hour = getGameTime():getHour() end)
+    return hour
+end
+
+local function timeFits(when, hour)
+    if when == "any" then return true end
+    local isNight = hour >= 21 or hour < 5
+    if when == "night" then return isNight end
+    if when == "dusk" then return isNight or hour == 5 or hour == 6 or hour == 19 or hour == 20 end
+    return not isNight
+end
+
+local function inTown(square)
     local zone
     pcall(function() zone = square:getZone():getType() end)
-    if zone == "TownZone" or zone == "TrailerPark" or zone == "ParkingStall" then
-        return night() and "ratman" or nil
+    return zone == "TownZone" or zone == "TrailerPark" or zone == "ParkingStall"
+end
+
+-- The legend whose range (x, y) lies in and whose hour it is, nearest home first.
+local function rangeKind(x, y, town, hour)
+    local best, bestD
+    for _, t in ipairs(TERRITORY) do
+        local dx, dy = x - t.x, y - t.y
+        local d = dx * dx + dy * dy
+        if d <= t.r * t.r and (town == false or t.town) and timeFits(t.when, hour)
+            and not ((t.kind == "snawfus" or t.kind == "blueman") and marked(t.kind))
+            and (bestD == nil or d < bestD) then
+            best, bestD = t.kind, d
+        end
     end
-    if night() then return "howler" end
-    local pick = { "gowrow", "gowrow", "snawfus", "blueman" }
-    local kind = pick[ZombRand(#pick) + 1]
-    if kind ~= "gowrow" and marked(kind) then return "gowrow" end
-    return kind
+    return best
+end
+SpringfieldLegends.rangeKind = rangeKind
+
+-- The range a sign belongs to: any legend's, at any hour (signs linger).
+local function nearestRange(x, y)
+    local best, bestD
+    for _, t in ipairs(TERRITORY) do
+        local dx, dy = x - t.x, y - t.y
+        local d = dx * dx + dy * dy
+        if d <= t.r * t.r and (bestD == nil or d < bestD) then best, bestD = t, d end
+    end
+    return best
+end
+
+local function facing(player)
+    local angle
+    pcall(function() angle = player:getForwardDirection():getDirection() end)
+    if angle == nil then angle = math.rad(ZombRand(360)) end
+    -- within 50 degrees either side of where the player looks
+    return angle + math.rad(ZombRand(101) - 50)
+end
+
+local function ahead(player, near, far)
+    local angle, dist = facing(player), near + ZombRand(far - near + 1)
+    return math.floor(player:getX() + math.cos(angle) * dist), math.floor(player:getY() + math.sin(angle) * dist)
+end
+
+local function note(player, text)
+    pcall(function() HaloTextHelper.addText(player, text) end)
+end
+
+local function worldSound(name, x, y, radius)
+    pcall(function()
+        local square = getCell():getGridSquare(x, y, 0)
+        if square then getSoundManager():PlayWorldSound(name, square, 0, radius, 1.0, false) end
+    end)
+end
+
+local CALL = { howler = "MetaWolfHowl", snawfus = "AnimalVoiceBuckIdle" }
+local TRINKETS = { "Base.Ring_Left_RingFinger_Gold", "Base.Ring_Left_RingFinger_Silver", "Base.Necklace_Silver",
+    "Base.WristWatch_Left_ClassicBrown", "Base.KeyRing", "Base.Key1", "Base.CarKey" }
+
+-- A sign that a legend is about, near the player. Returns true when one was left.
+local function leaveSign(player, territory, hour)
+    local kind = territory.kind
+    local isNight = hour >= 21 or hour < 5
+    if isNight and CALL[kind] and kind ~= "gowrow" then
+        local x, y = ahead(player, 45, 70)
+        worldSound(CALL[kind], x, y, 90)
+        note(player, kind == "howler" and "Something howls out there. Not a dog." or "A deer calls, far off. Then nothing.")
+        return true
+    end
+    local x, y = ahead(player, 8, 16)
+    local sx, sy = drySquare(x, y, 0, true)
+    if not sx then return false end
+    local square = getCell():getGridSquare(sx, sy, 0)
+    if square == nil then return false end
+    local ok = pcall(function()
+        if kind == "ratman" then
+            for _ = 1, 2 + ZombRand(3) do
+                square:AddWorldInventoryItem(TRINKETS[ZombRand(#TRINKETS) + 1], ZombRand(10) / 10, ZombRand(10) / 10, 0)
+            end
+        else
+            for _ = 1, 3 do addBloodSplat(square, 4) end
+            square:AddWorldInventoryItem(kind == "gowrow" and "Base.AnimalBone" or "Base.SmallAnimalBone", 0.5, 0.5, 0)
+            if kind ~= "snawfus" then square:AddWorldInventoryItem("Base.AnimalBone", 0.2, 0.7, 0) end
+        end
+    end)
+    if ok then
+        local text = {
+            gowrow = "Gnawed bones, still wet. Something big dragged them here.",
+            howler = "Torn ground and bones. Whatever ate here was huge.",
+            snawfus = "Hoofprints, too big for a deer, and blood on the dogwood.",
+            blueman = "Bones, picked clean, laid out in a row.",
+            ratman = "Rings and keys, dropped in a line toward the drain.",
+        }
+        note(player, text[kind] or "Something was here.")
+    end
+    return ok
+end
+SpringfieldLegends.leaveSign = leaveSign
+
+local function worldHours()
+    local h = 0
+    pcall(function() h = getGameTime():getWorldAgeHours() end)
+    return tonumber(h) or 0
+end
+
+local function playerKey(player)
+    local key = "sp"
+    pcall(function() key = player:getUsername() or "sp" end)
+    return tostring(key)
 end
 
 local function onHour()
@@ -359,16 +497,38 @@ local function onHour()
     if hours < 1 then return end
     local cell = getCell()
     if cell == nil then return end
+    local data = store()
+    data.last = data.last or {}
+    local now, hour = worldHours(), hourNow()
     for _, player in ipairs(players()) do
-        if math.floor(player:getZ()) == 0 and ZombRand(hours) == 0 then
-            local angle, dist = math.rad(ZombRand(360)), 35 + ZombRand(21)
-            local x = math.floor(player:getX() + math.cos(angle) * dist)
-            local y = math.floor(player:getY() + math.sin(angle) * dist)
-            local square = cell:getGridSquare(x, y, 0)
-            local kind = square and square:isOutside() and roamKind(square)
-            if kind and spawnSite({ x = x, y = y, kind = kind, outside = true }) and (kind == "snawfus" or kind == "blueman") then
-                mark(kind)  -- their sites' ids too
+        local key = playerKey(player)
+        local last = data.last[key]
+        local square = player.getCurrentSquare and player:getCurrentSquare()
+        local outdoors = math.floor(player:getZ()) == 0 and (square == nil or square:isOutside())
+        if outdoors and (last == nil or now - last >= hours / 2) and ZombRand(hours) == 0 then
+            local px, py = player:getX(), player:getY()
+            local town = square ~= nil and inTown(square)
+            local kind = rangeKind(px, py, town, hour)
+            local done = false
+            -- A sighting one roll in three; otherwise a sign of the range's legend.
+            if kind and ZombRand(3) == 0 then
+                local near, far = 20, 38
+                if hour >= 21 or hour < 5 then near, far = 14, 24 end
+                local x, y = ahead(player, near, far)
+                local spot = cell:getGridSquare(x, y, 0)
+                if spot and spot:isOutside() and spawnSite({ x = x, y = y, kind = kind, outside = true }) then
+                    if kind == "snawfus" or kind == "blueman" then mark(kind) end
+                    if CALL[kind] then worldSound(CALL[kind], x, y, 60) end
+                    done = true
+                end
             end
+            if not done then
+                local territory = nearestRange(px, py)
+                if territory and not (town and not territory.town) then
+                    done = leaveSign(player, territory, hour)
+                end
+            end
+            if done then data.last[key] = now end
         end
     end
 end
