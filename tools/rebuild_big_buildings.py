@@ -74,7 +74,8 @@ HONEY = {"warehouse", "storage", "armystorage", "laundry", "janitor", "garage", 
          "hall", "bedroom", "kitchen", "livingroom"}
 STORE_LIKE = {"warehouse", "storage", "armystorage"}
 HONEY_ROOMS = 40          # this many rooms on a level is a honeycomb whatever their size
-MAX_ROOM_AREA = 40        # below that, rooms this small on average are
+MANY_ROOMS = 20           # 20 to 39 rooms: a honeycomb when they average up to 100 squares
+MAX_ROOM_AREA = 40        # 8 to 19 rooms: only when they average up to 40 squares
 MIN_ROOMS = 8           # a vanilla warehouse has a hall, an office and a rest room
 MIN_AREA = 400          # squares on the level
 MIN_STORE_SHARE = 0.55  # of the level's room squares
@@ -834,8 +835,10 @@ def candidates(header: dict):
             store = sum(a for n, a in area.items() if n in STORE_LIKE)
             if total < MIN_AREA or store < MIN_STORE_SHARE * total:
                 continue
-            if len(rids) < HONEY_ROOMS and total > MAX_ROOM_AREA * len(rids):
-                continue      # a few real rooms, not a honeycomb
+            if len(rids) < HONEY_ROOMS:
+                limit = 100 if len(rids) >= MANY_ROOMS else MAX_ROOM_AREA
+                if total > limit * len(rids):
+                    continue      # a few real rooms, not a honeycomb
             if any(n not in HONEY for n in area):
                 continue
             out.append((b, z, rids, area))
