@@ -127,8 +127,8 @@ BED_Y = ("furniture_bedding_01_9", "furniture_bedding_01_8")       # two squares
 # of the front wing (None: one of the plan module's office wings); rooms: walled
 # rooms on the floor (name, w, h); stock: a store's stockroom.
 PURPOSES = {
-    "distribution": dict(hall="warehouse", dock="loggingwarehouse", style="racks", fill=0.3, block=("office", "office", "meeting", "breakroom", "bathroom", "bathroom", "janitor"),
-                         rooms=(("janitor", 4, 4),)),
+    "distribution": dict(hall="warehouse", dock="loggingwarehouse", style="racks", fill=0.3, cage=True, block=("office", "office", "meeting", "breakroom", "bathroom", "bathroom", "janitor"),
+                         rooms=(("storage", 10, 8),)),          # the caged store
     "autoparts": dict(hall="carsupply", dock=None, style="racks", fill=0.32, block=("office", "office", "meeting", "breakroom", "bathroom", "bathroom", "janitor")),
     "food": dict(hall="producestorage", dock="grocerystorage", style="racks", fill=0.28, block=("office", "office", "meeting", "breakroom", "bathroom", "bathroom", "janitor"),
                  rooms=(("grocerystorage", 9, 7),)),
@@ -145,9 +145,13 @@ PURPOSES = {
     "bigbox": dict(hall="generalstore", dock=None, style="aisles", fill=0.55, block=("office", "bathroom"),
                    stock="generalstorestorage"),
     # not picked at random: by level
-    "upper": dict(hall="officestorage", dock=None, style="office_floor", fill=0.2, block=None),
-    "basement": dict(hall="storage", dock=None, style="racks", fill=0.2, lobby=False,
-                     block=("garagestorage", "janitor", "storage")),
+    "upper": dict(hall="hall", dock=None, style="office_floor", fill=0.2, block=None,
+                  seq=("office", "office", "meeting", "office", "officestorage", "bathroom", "bathroom",
+                       "office", "breakroom", "office", "janitor", "office", "storage")),
+    "basement": dict(hall="hall", dock=None, style="office_floor", fill=0.2, lobby=False, block=None,
+                     seq=("storage", "officestorage", "janitor", "laundry", "storage", "garagestorage",
+                          "technical", "officestorage", "storage", "security")),
+    "offices": dict(hall="hall", dock=None, style="office_floor", fill=0.3, block=None),
     "military": dict(hall="storage", dock=None, style="military", fill=0.25, lobby=False,
                      block=("bedroom", "bedroom", "armystorage", "kitchen", "office", "bathroom")),
     # the maze levels (schools, clinics, flats, churches): their own room names, laid out
@@ -159,9 +163,10 @@ PURPOSES = {
 # auto-parts warehouses, Kraft and the food distributors, the Zenith plants, the
 # metal shops, the cabinet makers, the outdoor-goods warehouses, and a good few
 # buildings that stood empty.
-WEIGHTS = (("distribution", 22), ("autoparts", 9), ("food", 9), ("electronics", 7), ("factory", 12),
-           ("cabinet", 6), ("outdoor", 6), ("clothing", 4), ("department", 4), ("selfstorage", 7),
-           ("vacant", 14))
+WEIGHTS = (("distribution", 12), ("autoparts", 6), ("food", 7), ("electronics", 9), ("factory", 15),
+           ("cabinet", 7), ("outdoor", 4), ("clothing", 3), ("department", 5), ("selfstorage", 6),
+           ("vacant", 8), ("bigbox", 10), ("offices", 8))
+DOWNTOWN = (51700, 46650, 1400)      # Park Central Square and around: offices, not warehouses
 BASEMENT_HALLS = (("storage", 30), ("garagestorage", 25), ("officestorage", 25), ("vacated", 20))
 
 # OpenStreetMap tags -> purpose (the first rule that matches)
@@ -692,6 +697,9 @@ def choose(ox, oy, z, foot: set, area: collections.Counter, osm: list):
         return "upper", None, "level", seed
     if tagged:
         return tagged, None, "osm", seed
+    dx, dy, rad = DOWNTOWN
+    if (gx0 + gx1) / 2 - dx < rad and abs((gx0 + gx1) / 2 - dx) < rad and abs((gy0 + gy1) / 2 - dy) < rad:
+        return weighted((("offices", 6), ("department", 2), ("bigbox", 1)), seed), None, "downtown", seed
     return weighted(WEIGHTS, seed), None, "pick", seed
 
 

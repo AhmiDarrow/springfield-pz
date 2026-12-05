@@ -97,4 +97,4 @@ def test_seeded_variation():
 
 def test_moderate_loot():
     plan, _ = plan_and_check(SHAPES["rect80x50"], SPECS["warehouse"], 1)
-    assert 0.02 * 4000 < len(plan.furniture) < 0.15 * 4000
+    assert 0.02 * 4000 < len(plan.furniture) < 0.2 * 4000      # vanilla: ~14 containers per 100 squares

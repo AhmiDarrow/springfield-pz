@@ -790,6 +790,24 @@ def exterior_doors(F, edge_kind):
     return out
 
 
+FRONT_SEQ = ("office", "office", "breakroom", "bathroom", "bathroom", "lockerroom", "meeting", "office",
+             "janitor", "security", "office", "storage", "office", "breakroom")
+
+
+def front_office_band(plan, body, box, front, usable):
+    """The squares of the body within the front office depth of the front wall: a fifth
+    of the building's depth, 14 to 24 squares. Empty for a building too shallow."""
+    x0, y0, x1, y1 = box
+    depth = (y1 - y0 + 1) if front in "NS" else (x1 - x0 + 1)
+    if depth < 40:
+        return set()
+    d = max(14, min(24, depth // 5))
+    def dist(c):
+        return {"N": c[1] - y0, "S": y1 - c[1], "W": c[0] - x0, "E": x1 - c[0]}[front]
+    band = {c for c in body if dist(c) < d and c in usable}
+    return band if len(band) >= 300 else set()
+
+
 def plan_level(F, stairs, purpose, spec, seed, z, free, edge_kind, door_near, street=None, landings=()):
     """The whole plan for one level. `free(x, y)` bare floor; `edge_kind(square, 'W'|'N')`
     'wall' / 'door' / None; `door_near(x, y, r)` a door or window within r."""
@@ -836,6 +854,14 @@ def plan_level(F, stairs, purpose, spec, seed, z, free, edge_kind, door_near, st
         wing_info = wing(plan, dice, usable, box, front, entrance, list(spec["block"]), lobby=True,
                          corridor=False, depth=6)
         storage_units(plan, dice, body, usable, box, front, reserved)
+    elif big and style in ("racks", "machines", "aisles") and front_office_band(plan, body, box, front, usable):
+        # front of house as vanilla builds it: a block of walled rooms along the front wall
+        # (reception, offices, shipping office, break room, rest rooms, locker room) on
+        # corridors that open onto the floor behind
+        band = front_office_band(plan, body, box, front, usable)
+        office_floor(plan, dice, band, band & usable, bbox(band), reserved, free, door_near,
+                     spec.get("front_seq") or FRONT_SEQ, front if doors_out[front] else None, entrance)
+        usable = usable - band
     else:
         names = list(spec.get("block") or dice.pick(WING_SETS, "wingset"))
         if spec.get("block") is None and not big:
