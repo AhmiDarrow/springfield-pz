@@ -28,8 +28,8 @@ Everything since the public release.
   in offices, lockers in locker rooms and police rooms, beds and medicine cabinets in clinics,
   fridges only in kitchens, break rooms and grocery back rooms. Stock rooms are lined with
   shelving that scales with the room.
-- About a fifth of the old container count on rebuilt floors, in line with vanilla
-  buildings of the same kind. The old honeycombs had a shelf in every closet.
+- Rebuilt floors have about a fifth of their old container count. The old honeycombs
+  had a shelf in every closet, so they were far richer than any vanilla building.
 - A hidden gun cache no longer prints its location to the console.
 
 ### Zombies
