@@ -597,7 +597,9 @@ local function awardKill(obj, title)
     local perk = perkFor(p)
     addXp(p, perk, amount)
     print(TAG .. title .. " killed: " .. amount .. " xp to " .. tostring(perk))
-    pcall(function() HaloTextHelper.addGoodText(p, title .. " +" .. amount .. " xp") end)
+    local text = getText and getText("IGUI_SGF_LegendXP", title, amount)
+    if not text or text == "" or text:find("IGUI_SGF_LegendXP", 1, true) then text = title .. " +" .. amount .. " xp" end
+    pcall(function() HaloTextHelper.addGoodText(p, text) end)
 end
 
 Events.OnZombieDead.Add(function(zed)

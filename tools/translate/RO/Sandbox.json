@@ -1,0 +1,7 @@
+{
+    "Sandbox_SpringfieldMO": "Springfield",
+    "Sandbox_SpringfieldMO_LocalLegends": "Legende locale",
+    "Sandbox_SpringfieldMO_LegendHours": "Apariții de legende: ore între ele",
+    "Sandbox_SpringfieldMO_LegendHours_tooltip": "Cam câte ore de joc trec între întâlnirile cu legende pentru un jucător aflat afară. Fiecare legendă rămâne pe teritoriul ei (peșterile și pâraiele pentru Gowrow, pădurile din nord pentru Howler, dealurile din vest pentru Snawfus și Blue Man, Jordan Creek din centru pentru Ratmen) și se arată acolo la ora ei; mai des găsești doar un semn al ei. Niciodată de două ori în mai puțin de jumătate din acest timp. Mai mic înseamnă mai des. 0 lasă doar locurile fixe.",
+    "Sandbox_SpringfieldMO_LocalLegends_tooltip": "Lucrurile despre care glumea News-Leader în iulie 1993. Activat implicit. Dezactivat, niciuna dintre cele opt nu apare: Subject, Graft, Gowrow, Howler, the Kept, Snawfus, the Blue Man, Ratman. Costumele de protecție și halatele de laborator sunt oricum morți obișnuiți în buncăr."
+}

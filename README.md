@@ -29,6 +29,8 @@ This repository is the source, the tools, and the art. The compiled lot files ar
 
 Any change to map data needs a new world.
 
+Translated into every language Build 42 ships (29 folders, STREW included): sandbox options, map and paper names, legend notes and signs, items, recipes, and tooltips. Place names, legend names, and the News-Leader stay in English. Newspaper article bodies are English in every language. Fixes are welcome in `tools/translate/<LANG>/` and `assets/legends/map_bundle/common/media/lua/shared/Translate/<LANG>/`. `tests/test_translations.py` checks each one against EN.
+
 ## Work on it
 
 Lua, scripts, and translations live in `tools/` and `assets/legends/map_bundle/`. The metro map (`tools/metro_region.json` is present) does not guess a destination: set `SPRINGFIELD_LOTS` to the map folder and `SPRINGFIELD_MOD` to the mod folder. Both must sit outside the game folders and outside the old KnoxMap projects (`tools/knoxmap/KnoxMap/output/SpringfieldMO` and `Sgf*`).

@@ -430,6 +430,13 @@ local function note(player, text)
     pcall(function() HaloTextHelper.addText(player, text) end)
 end
 
+-- The player's language when the Translate files have the key, else the English here.
+local function tr(key, fallback)
+    local text = getTextOrNull and getTextOrNull(key)
+    if text and text ~= "" and text ~= key then return text end
+    return fallback
+end
+
 local function worldSound(name, x, y, radius)
     pcall(function()
         local square = getCell():getGridSquare(x, y, 0)
@@ -448,7 +455,8 @@ local function leaveSign(player, territory, hour)
     if isNight and CALL[kind] and kind ~= "gowrow" then
         local x, y = ahead(player, 45, 70)
         worldSound(CALL[kind], x, y, 90)
-        note(player, kind == "howler" and "Something howls out there. Not a dog." or "A deer calls, far off. Then nothing.")
+        note(player, kind == "howler" and tr("IGUI_SGF_Legend_Howl", "Something howls out there. Not a dog.")
+            or tr("IGUI_SGF_Legend_DeerCall", "A deer calls, far off. Then nothing."))
         return true
     end
     local x, y = ahead(player, 8, 16)
@@ -475,7 +483,8 @@ local function leaveSign(player, territory, hour)
             blueman = "Bones, picked clean, laid out in a row.",
             ratman = "Rings and keys, dropped in a line toward the drain.",
         }
-        note(player, text[kind] or "Something was here.")
+        local key = ({ gowrow = "Gowrow", howler = "Howler", snawfus = "Snawfus", blueman = "BlueMan", ratman = "Ratman" })[kind]
+        note(player, text[kind] and tr("IGUI_SGF_Sign_" .. key, text[kind]) or tr("IGUI_SGF_Sign_Other", "Something was here."))
     end
     return ok
 end

@@ -50,7 +50,8 @@ local function guardRVEntry(ctx)
 	if x < RV_X0 or x > RV_X1 or y < RV_Y0 or y > RV_Y1 then return end
 	if getWorld():getMetaGrid():getRoomAt(math.floor(x), math.floor(y), room.z or 0) then return end
 	print("[Springfield] RV entry cancelled: no room at " .. x .. "," .. y .. "; check map_distanciado")
-	ctx.player:Say("RV Interior's room map is missing from this save.")
+	local text = getTextOrNull and getTextOrNull("IGUI_SGF_RVMissing")
+	ctx.player:Say(text and text ~= "IGUI_SGF_RVMissing" and text or "RV Interior's room map is missing from this save.")
 	return false
 end
 

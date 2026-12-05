@@ -1,0 +1,7 @@
+{
+    "Sandbox_SpringfieldMO": "Springfield",
+    "Sandbox_SpringfieldMO_LocalLegends": "Legenda lokal",
+    "Sandbox_SpringfieldMO_LegendHours": "Penampakan legenda: jam di antaranya",
+    "Sandbox_SpringfieldMO_LegendHours_tooltip": "Kira-kira berapa jam permainan berlalu di antara pertemuan dengan legenda bagi pemain yang berada di luar. Setiap legenda tetap di wilayahnya sendiri (gua dan sungai kecil untuk Gowrow, hutan utara untuk Howler, bukit barat untuk Snawfus dan Blue Man, Jordan Creek di pusat kota untuk Ratmen) dan muncul di sana pada jamnya sendiri; lebih sering kamu hanya menemukan tandanya. Tidak pernah dua kali dalam separuh waktu ini. Lebih rendah berarti lebih sering. 0 hanya menyisakan lokasi tetap.",
+    "Sandbox_SpringfieldMO_LocalLegends_tooltip": "Hal-hal yang dijadikan lelucon oleh News-Leader pada Juli 1993. Aktif secara bawaan. Jika nonaktif, tidak satu pun dari delapan ini muncul: Subject, Graft, Gowrow, Howler, the Kept, Snawfus, the Blue Man, Ratman. Baju pelindung dan jas lab di bunker tetap saja mayat biasa."
+}

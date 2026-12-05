@@ -63,6 +63,13 @@ The other door in this office is not.
 What is past it is not on the yard log. Cheese, and the rest of that floor.
 Le Compte is the tenant gate. Do not put this room on a map.]]
 
+-- The player's language when the Translate files have the key, else the English here.
+local function tr(key, fallback)
+  local text = getTextOrNull and getTextOrNull(key)
+  if text and text ~= "" and text ~= key then return text end
+  return fallback
+end
+
 local function addN(container, fullType, n)
   for _ = 1, n do
     container:AddItem(fullType)
@@ -145,9 +152,9 @@ local function onFill(roomName, _containerType, container)
     local notebook = container:AddItem("Base.Notebook")
     if notebook then
       pcall(function()
-        notebook:setName("Cold Zone lease")
+        notebook:setName(tr("IGUI_SGF_LeaseNotebook", "Cold Zone lease"))
         notebook:setCustomName(true)
-        notebook:addPage(1, NOTE)
+        notebook:addPage(1, tr("IGUI_SGF_LeaseNote", NOTE))
       end)
     end
     container:AddItem("Base.Processedcheese")
@@ -163,9 +170,9 @@ local function onFill(roomName, _containerType, container)
         local notebook = container:AddItem("Base.Notebook")
         if notebook then
           pcall(function()
-            notebook:setName("yard count")
+            notebook:setName(tr("IGUI_SGF_YardNotebook", "yard count"))
             notebook:setCustomName(true)
-            notebook:addPage(1, "Counted the lease floor. The count down here is not that count. Rifles in the lockers. Cheese in the lockers. Do not write this in the office book.")
+            notebook:addPage(1, tr("IGUI_SGF_YardNote", "Counted the lease floor. The count down here is not that count. Rifles in the lockers. Cheese in the lockers. Do not write this in the office book."))
           end)
         end
       end

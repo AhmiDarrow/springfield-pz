@@ -1,0 +1,7 @@
+{
+    "Sandbox_SpringfieldMO": "Springfield",
+    "Sandbox_SpringfieldMO_LocalLegends": "Місцеві легенди",
+    "Sandbox_SpringfieldMO_LegendHours": "Зустрічі з легендами: годин між ними",
+    "Sandbox_SpringfieldMO_LegendHours_tooltip": "Приблизно скільки ігрових годин минає між зустрічами з легендами для гравця просто неба. Кожна легенда тримається своєї території (печери й струмки для Gowrow, північні ліси для Howler, західні пагорби для Snawfus і Blue Man, Jordan Creek у центрі для Ratmen) і показується там у свою годину; частіше ти знайдеш лише її слід. Ніколи двічі швидше, ніж за половину цього часу. Менше означає частіше. 0 залишає лише постійні місця.",
+    "Sandbox_SpringfieldMO_LocalLegends_tooltip": "Те, з чого жартував News-Leader у липні 1993-го. Типово увімкнено. Якщо вимкнено, жодна з восьми не з'являється: Subject, Graft, Gowrow, Howler, the Kept, Snawfus, the Blue Man, Ratman. Захисні костюми й лабораторні халати в бункері в будь-якому разі звичайні мерці."
+}
