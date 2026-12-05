@@ -9,7 +9,9 @@ storage rooms, above ground and in two basement levels, at about 21 containers
 per hundred squares. Every big building looked the same and held a town's worth
 of loot.
 
-This pass rebuilds the interior of each such building level in place:
+This pass rebuilds the interior of each such building level in place, and of the
+"maze" levels too (schools, flats, clinics, churches cut into dozens of tiny rooms
+opening into one another: tools/building_sanity.py's maze check):
 
   * the honeycomb walls, doors, switches and furniture inside the footprint come
     out; the outer walls, outer doors and windows, floors, stairs and anything
@@ -18,27 +20,30 @@ This pass rebuilds the interior of each such building level in place:
     them, tools/big_buildings_osm.json; otherwise a weighted pick that fits
     Springfield in 1993: distribution warehouses, auto-parts, food, the Zenith
     electronics plants, metal and cabinet shops, outdoor goods, self storage,
-    and buildings standing empty);
-  * the floor becomes one open hall named for that purpose, so the game's own
-    loot table for it fills the containers, with rows of racking (or machine
-    islands, or nothing much) on a world-aligned grid so a building that runs
-    over a cell edge lines up;
-  * a block of rooms along one outer wall: offices, a break room and a rest
-    room above ground; a plant room and a store below; barracks, a mess and one
-    small armoury on a military level;
+    and buildings standing empty); upper floors are offices, basements storage;
+    a maze level keeps its own kinds of room, in the proportions it had;
+  * tools/big_building_plans.py lays the floor plan: a front wing at the main
+    entrance (reception, offices, rest rooms, a break room) on a corridor, the floor
+    fitted for the purpose (single rows of racking facing aisles, machine lines,
+    store aisles and a stockroom, storage units, pews), a dock on the side with the
+    most doors; office floors and maze levels as rooms either side of corridors;
+    every room has a door, a narrow spur of the footprint is a passage;
   * the old room definitions of that building level are replaced by the new
-    ones (a handful instead of hundreds), and the building lists are renumbered.
+    ones, and the building lists are renumbered.
+
+Every other building level gets small repairs (tools/building_surgery.py): strip
+rooms shared out to the rooms behind them, a door for any room no walk reaches.
 
 Container density falls from about 21 to 3-6 per hundred squares, and the
 racking is only partly stocked. Basements keep their stairs and their size.
 
-The choice is deterministic: the same map gives the same buildings, and a second
-run finds nothing to do (a rebuilt level has too few rooms to be a honeycomb).
+The choice is deterministic (seeded from the building's position): the same map
+gives the same buildings, and a second run finds nothing to do.
 
     python tools/rebuild_big_buildings.py MAP                              check: counts only
     python tools/rebuild_big_buildings.py MAP --cells 216_172,205_183      only these cells
     python tools/rebuild_big_buildings.py MAP --preview DIR --cells X_Y    before/after PNGs, no writes
-    python tools/rebuild_big_buildings.py MAP --write --backup DIR [--jobs 6]
+    python tools/rebuild_big_buildings.py MAP --write --backup DIR [--jobs 6] [--unlink]
 
 MAP is the map folder (X_Y.lotheader, world_X_Y.lotpack). The game's tile
 definitions are read from SPRINGFIELD_TILEDEFS, or the Steam folder
@@ -53,7 +58,6 @@ import argparse
 import collections
 import hashlib
 import json
-import math
 import os
 import shutil
 import sys
@@ -114,35 +118,39 @@ SINK = ("fixtures_sinks_01_17",)
 BED_Y = ("furniture_bedding_01_9", "furniture_bedding_01_8")       # two squares along y
 
 # ---------------------------------------------------------------- purposes
-# hall: the open floor's room name (a vanilla loot table); dock: the shipping
-# strip by the block, or None; style: how the hall is fitted; fill: the share of
-# rack slots stocked; block: the rooms along one outer wall, in turn.
-OFFICES = (("office", 8), ("office", 7), ("breakroom", 6), ("bathroom", 4))
+# The floor plans themselves come from tools/big_building_plans.py. hall: the open
+# floor's room name (a vanilla loot table); dock: the shipping strip, or None; style:
+# how the floor is laid out; fill: the share of rack slots stocked; block: the rooms
+# of the front wing (None: one of the plan module's office wings); rooms: walled
+# rooms on the floor (name, w, h); stock: a store's stockroom.
 PURPOSES = {
-    "distribution": dict(hall="warehouse", dock="loggingwarehouse", style="racks", fill=0.3, block=OFFICES),
-    "autoparts": dict(hall="carsupply", dock=None, style="racks", fill=0.32, block=OFFICES),
-    "food": dict(hall="producestorage", dock="grocerystorage", style="racks", fill=0.28, block=OFFICES),
+    "distribution": dict(hall="warehouse", dock="loggingwarehouse", style="racks", fill=0.3, block=None,
+                         rooms=(("janitor", 4, 4),)),
+    "autoparts": dict(hall="carsupply", dock=None, style="racks", fill=0.32, block=None),
+    "food": dict(hall="producestorage", dock="grocerystorage", style="racks", fill=0.28, block=None,
+                 rooms=(("grocerystorage", 9, 7),)),
     "electronics": dict(hall="radiofactory", dock="radioshipping", style="machines", fill=0.5,
-                        block=(("office", 8), ("electronicsstorage", 7), ("breakroom", 6), ("bathroom", 4))),
-    "factory": dict(hall="factory", dock="factorystorage", style="machines", fill=0.5, block=OFFICES),
-    "cabinet": dict(hall="cabinetfactory", dock="cabinetshipping", style="machines", fill=0.45, block=OFFICES),
-    "outdoor": dict(hall="outdoorsupply_storage", dock=None, style="racks", fill=0.3, block=OFFICES),
-    "clothing": dict(hall="clothingstorage", dock=None, style="racks", fill=0.28, block=OFFICES),
-    "department": dict(hall="departmentstorage", dock=None, style="racks", fill=0.28, block=OFFICES),
-    "selfstorage": dict(hall="storageunit", dock=None, style="units", fill=0.25,
-                        block=(("office", 6), ("bathroom", 4))),
-    "vacant": dict(hall="vacated", dock=None, style="vacant", fill=0.0,
-                   block=(("vacated", 8), ("bathroom", 4))),
-    "bigbox": dict(hall="generalstore", dock=None, style="aisles", fill=0.55,
-                   block=(("generalstorestorage", 10), ("office", 6), ("bathroom", 4))),
+                        block=("office", "electronicsstorage", "bathroom", "bathroom", "breakroom")),
+    "factory": dict(hall="factory", dock="factorystorage", style="machines", fill=0.5, block=None,
+                    rooms=(("garagestorage", 8, 6),)),
+    "cabinet": dict(hall="cabinetfactory", dock="cabinetshipping", style="machines", fill=0.45, block=None),
+    "outdoor": dict(hall="outdoorsupply_storage", dock=None, style="racks", fill=0.3, block=None),
+    "clothing": dict(hall="clothingstorage", dock=None, style="racks", fill=0.28, block=None),
+    "department": dict(hall="departmentstorage", dock=None, style="racks", fill=0.28, block=None),
+    "selfstorage": dict(hall="hall", dock=None, style="units", fill=0.25, block=("office", "bathroom")),
+    "vacant": dict(hall="vacated", dock=None, style="vacant", fill=0.0, block=("vacated", "bathroom", "bathroom")),
+    "bigbox": dict(hall="generalstore", dock=None, style="aisles", fill=0.55, block=("office", "bathroom"),
+                   stock="generalstorestorage"),
     # not picked at random: by level
-    "upper": dict(hall="officestorage", dock=None, style="sparse", fill=0.2,
-                  block=(("office", 8), ("office", 8), ("office", 7), ("breakroom", 6), ("bathroom", 4))),
-    "basement": dict(hall="storage", dock=None, style="sparse", fill=0.18,
-                     block=(("garagestorage", 8), ("janitor", 5), ("storage", 6))),
-    "military": dict(hall="storage", dock=None, style="military", fill=0.25,
-                     block=(("bedroom", 8), ("bedroom", 8), ("armystorage", 6), ("kitchen", 8), ("office", 6),
-                            ("bathroom", 4))),
+    "upper": dict(hall="officestorage", dock=None, style="office_floor", fill=0.2, block=None),
+    "basement": dict(hall="storage", dock=None, style="racks", fill=0.2, lobby=False,
+                     block=("garagestorage", "janitor", "storage")),
+    "military": dict(hall="storage", dock=None, style="military", fill=0.25, lobby=False,
+                     block=("bedroom", "bedroom", "armystorage", "kitchen", "office", "bathroom")),
+    # the maze levels (schools, clinics, flats, churches): their own room names, laid out
+    # along corridors (seq is filled in per level)
+    "rooms": dict(hall="hall", dock=None, style="office_floor", fill=0.3, block=None),
+    "church": dict(hall="church", dock=None, style="church", fill=0.0, block=("office", "bathroom", "storage")),
 }
 # Springfield, 1993: freight and distribution along the rail and I-44, the
 # auto-parts warehouses, Kraft and the food distributors, the Zenith plants, the
@@ -531,309 +539,80 @@ def edge_between(a, b):
     return (ax, ay), "N"
 
 
-def plan_block(level: Level, usable: set, spec_rooms, side_pref: int):
-    """Rooms along one outer wall: (side, depth, [(name, squares, start, width)]) or None."""
-    F = level.F
-    if not usable:
-        return None
-    xs = [x for x, _ in usable]
-    ys = [y for _, y in usable]
-    x0, x1, y0, y1 = min(xs), max(xs), min(ys), max(ys)
-    depth = 6 if level.z >= 0 else 5
-    want = sum(w for _n, w in spec_rooms)
-    best = None
-    for side in ("N", "S", "W", "E"):
-        good = []
-        along = range(x0, x1 + 1) if side in "NS" else range(y0, y1 + 1)
-        for a in along:
-            # the first usable square from this side, in this row / column
-            if side == "N":
-                line = [(a, b) for b in range(y0, y1 + 1)]
-            elif side == "S":
-                line = [(a, b) for b in range(y1, y0 - 1, -1)]
-            elif side == "W":
-                line = [(b, a) for b in range(x0, x1 + 1)]
-            else:
-                line = [(b, a) for b in range(x1, x0 - 1, -1)]
-            first = next((i for i, c in enumerate(line) if c in F), None)
-            if first is None or first + depth > len(line):
-                good.append(None)
-                continue
-            col = line[first:first + depth]
-            good.append((a, first) if all(c in usable for c in col) else None)
-        # longest run with the outer wall at the same depth (a straight wall)
-        best_here = (0, None, None)
-        run, start, at = 0, None, None
-        for g in good:
-            if g is None or (run and g[1] != at):
-                run = 0
-            if g is None:
-                continue
-            if run == 0:
-                start, at = g[0], g[1]
-            run += 1
-            if run > best_here[0]:
-                best_here = (run, start, at)
-        n, s, at = best_here
-        if n >= 12:
-            score = n + (10000 if "NSWE".index(side) == side_pref % 4 else 0)
-            if best is None or score > best[0]:
-                best = (score, side, s, n, at)
-    if best is None:
-        return None
-    _score, side, start, n, at = best
-    length = min(n, max(12, min(want + 4, int(n * 0.6))))
-    start += (n - length) // 2
-    widths, names = [], []
-    left, i = length, 0
-    while left > 0 and i < 40:
-        name, w = spec_rooms[i % len(spec_rooms)]
-        if left - w < 3:
-            w = left
-        widths.append(w)
-        names.append(name)
-        left -= w
-        i += 1
-    rooms = []
-    pos = start
-    for name, w in zip(names, widths):
-        sqs = set()
-        for a in range(pos, pos + w):
-            for d in range(depth):
-                if side == "N":
-                    sqs.add((a, y0 + at + d))
-                elif side == "S":
-                    sqs.add((a, y1 - at - d))
-                elif side == "W":
-                    sqs.add((x0 + at + d, a))
-                else:
-                    sqs.add((x1 - at - d, a))
-        rooms.append((name, sqs, pos, w))
-        pos += w
-    return side, depth, rooms
+def edge_kind(level: Level, sq, e):
+    """'door' / 'wall' / None on the west or north edge of a square."""
+    out = None
+    for t in level.tiles(*sq):
+        if e in edges_of(t, level.props):
+            if level.is_door(t):
+                return "door"
+            out = "wall"
+    return out
 
 
-def furnish_hall(level: Level, hall: set, spec: dict, seed: int) -> int:
-    """Fit out the open floor on a world-aligned grid. Returns the pieces laid."""
-    wx, wy = level.ox * CELL, level.oy * CELL
-    style, fill = spec["style"], spec["fill"]
-
-    def roll(*k) -> float:
-        return (seed_for(seed, *k) % 1000) / 1000.0
-
-    def ok(c):
-        return c in hall and level.free(*c)
-
-    xs = [x for x, _ in hall] or [0]
-    ys = [y for _, y in hall] or [0]
-    horizontal = (max(xs) - min(xs)) >= (max(ys) - min(ys))
-    placed = 0
-    if style in ("racks", "units", "aisles", "sparse", "military"):
-        period = {"racks": 7, "units": 5, "aisles": 5, "sparse": 8, "military": 7}[style]
-        cross = {"racks": 18, "units": 12, "aisles": 14, "sparse": 18, "military": 14}[style]
-        for x, y in sorted(hall, key=lambda c: (c[1], c[0])):
-            gx, gy = wx + x, wy + y
-            row, col = (gy, gx) if horizontal else (gx, gy)
-            r_in = row % period
-            if r_in not in (1, 2) or col % 2 or col % cross < 3:
-                continue
-            a = (x, y)
-            b = (x + 1, y) if horizontal else (x, y + 1)
-            # the aisle side of this row (the other side is the back-to-back row)
-            if horizontal:
-                aisle = [(x, y - 1), (x + 1, y - 1)] if r_in == 1 else [(x, y + 1), (x + 1, y + 1)]
-                ends = [(x - 1, y), (x + 2, y)]
-            else:
-                aisle = [(x - 1, y), (x - 1, y + 1)] if r_in == 1 else [(x + 1, y), (x + 1, y + 1)]
-                ends = [(x, y - 1), (x, y + 2)]
-            if not (ok(a) and ok(b) and all(ok(c) for c in aisle)):
-                continue
-            # an end of a row needs its own clear square, so a row never seals a wall off
-            if not all(c in hall for c in ends):
-                continue
-            if level.door_near(*a, 2) or level.door_near(*b, 2):
-                continue
-            r = roll(gx, gy)
-            rack = RACK_X if horizontal else RACK_Y
-            if style == "racks":
-                tiles = rack if r < fill else (PALLET + PALLET if r < fill + 0.15 else
-                                               (PALLET + BOX if r < fill + 0.22 else None))
-            elif style == "aisles":
-                tiles = SHOP_SHELF * 2 if r < fill else None
-            elif style == "units":
-                tiles = (TOOLCAB + LOCKER) if r < fill else (BOX + PALLET if r < fill + 0.1 else None)
-            elif style == "military":
-                tiles = (MIL_CRATE + PALLET) if r < fill else (PALLET + PALLET if r < fill + 0.2 else None)
-            else:
-                tiles = rack if r < fill else (BOX + PALLET if r < fill + 0.1 else None)
-            if tiles:
-                level.put(*a, tiles[0])
-                level.put(*b, tiles[1])
-                placed += 1
-    elif style == "machines":
-        for x, y in sorted(hall, key=lambda c: (c[1], c[0])):
-            gx, gy = wx + x, wy + y
-            if gy % 7 != 3 or gx % 8 != 3:
-                continue
-            island = [(x + i, y + j) for i in range(-1, 4) for j in range(-1, 3)]
-            if not all(ok(c) for c in island) or level.door_near(x, y, 2):
-                continue
-            r = roll(gx, gy)
-            if r < fill:
-                level.put(x, y, BENCH_X[0])
-                level.put(x + 1, y, BENCH_X[1])
-                level.put(x + 2, y, TOOLCAB[0] if r < fill * 0.6 else BARREL[0])
-                if r < fill * 0.35:
-                    level.put(x, y + 1, CHAIR[0])
-                placed += 1
-            elif r < fill + 0.2:
-                level.put(x, y, PALLET[0])
-                level.put(x + 1, y, BRICKS[0] if r < fill + 0.1 else BOX[0])
-                placed += 1
-    elif style == "vacant":
-        for x, y in sorted(hall):
-            gx, gy = wx + x, wy + y
-            if gy % 9 == 4 and gx % 11 == 5 and roll(gx, gy) < 0.35 and all(
-                    ok((x + i, y + j)) for i in (-1, 0, 1) for j in (-1, 0, 1)):
-                level.put(x, y, PALLET[0])
-                placed += 1
-    return placed
-
-
-KIT = {
-    "office": (DESK_X[0], CHAIR[0], FILING[0], FILING[0]),
-    "breakroom": (FRIDGE[0], TABLE[0], CHAIR[0]),
-    "bathroom": (TOILET[0], SINK[0]),
-    "bedroom": (BED_Y[0], LOCKER[0], BED_Y[0], LOCKER[0], BED_Y[0]),
-    "armystorage": (MIL_LOCKER[0], MIL_CRATE[0]),
-    "kitchen": (FRIDGE[0], TABLE[0], TABLE[0]),
-    "janitor": (LOCKER[0],),
-    "garagestorage": (TOOLCAB[0], BOX[0], BARREL[0]),
-    "electronicsstorage": (BOX[0], BOX[0], PALLET[0]),
-    "generalstorestorage": (BOX[0], BOX[0], PALLET[0]),
-    "storage": (BOX[0], GENERATOR[0]),
-    "vacated": (),
-}
-
-
-def furnish_block_room(level: Level, name: str, sqs: set, side: str):
-    """A few pieces along a block room's outer wall, clear of the door."""
-    if side == "N":
-        edge = min(y for _, y in sqs)
-        line = sorted(c for c in sqs if c[1] == edge)
-    elif side == "S":
-        edge = max(y for _, y in sqs)
-        line = sorted(c for c in sqs if c[1] == edge)
-    elif side == "W":
-        edge = min(x for x, _ in sqs)
-        line = sorted((c for c in sqs if c[0] == edge), key=lambda c: c[1])
-    else:
-        edge = max(x for x, _ in sqs)
-        line = sorted((c for c in sqs if c[0] == edge), key=lambda c: c[1])
-    kit = KIT.get(name, (BOX[0],))
-    if not kit or len(line) < 3:
-        return
-    spots = line[1:-1]
-    step = max(1, len(spots) // len(kit))
-    for i, piece in enumerate(kit):
-        k = i * step
-        if k >= len(spots):
-            break
-        x, y = spots[k]
-        if level.free(x, y) and not level.door_near(x, y, 1):
-            level.put(x, y, piece)
-
-
-def rebuild_level(level: Level, purpose: str, seed: int, hall_name: str | None):
-    """Clear the honeycomb and lay the new building. Returns ([(room name, squares)], pieces)."""
-    spec = PURPOSES[purpose]
+def rebuild_level(level: Level, purpose: str, seed: int, hall_name: str | None, spec: dict | None = None,
+                  landings=()):
+    """Clear the honeycomb and lay the new building (tools/big_building_plans.py).
+    Returns ([(room name, squares)], pieces of furniture)."""
+    import big_building_plans as bp
+    spec = dict(spec or PURPOSES[purpose])
+    if hall_name:
+        spec["hall"] = hall_name
     stairs = level.clear()
-    reserved = set()
-    for x, y in stairs:
-        for a in range(x - 1, x + 2):
-            for b in range(y - 1, y + 2):
-                reserved.add((a, b))
-    usable = {c for c in level.F if c not in reserved and level.free(*c)}
-    new_rooms = []
-    block_sqs = set()
-    planned = plan_block(level, usable, spec["block"], seed)
-    if planned:
-        side, depth, brooms = planned
-        for _n, sqs, _pos, _w in brooms:
-            block_sqs |= sqs
-        walls, doors = [], []
-        for name, sqs, pos, w in brooms:
-            new_rooms.append((name, sqs))
-            mid = pos + w // 2
-            door_done = False
-            for (x, y) in sorted(sqs):
-                for nb in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
-                    if nb in sqs or nb not in level.F:
-                        continue
-                    sq, e = edge_between((x, y), nb)
-                    into_hall = nb not in block_sqs
-                    on_mid = (x == mid) if side in "NS" else (y == mid)
-                    if into_hall and on_mid and not door_done and nb not in reserved:
-                        doors.append((sq, e, (x, y)))
-                        door_done = True
-                    else:
-                        walls.append((sq, e))
-        for sq, e in dict.fromkeys(walls):
-            level.wall(sq[0], sq[1], e)
-        for sq, e, inside in doors:
-            level.wall(sq[0], sq[1], e, door=True)
-            # the light switch: on the room's side of its door wall, one square along
-            x, y = inside
-            if side in "NS":
-                spot = (x + 1, y)
-            else:
-                spot = (x, y + 1)
-            if spot in block_sqs and level.free(*spot):
-                face = {"N": "S", "S": "N", "W": "E", "E": "W"}[side]
-                level.put(*spot, SWITCH[face])
-        for name, sqs, _pos, _w in brooms:
-            furnish_block_room(level, name, sqs, side)
-    hall = set(level.F) - block_sqs
-    dock = set()
-    if spec.get("dock") and planned:
-        side, depth, _b = planned
-        bx = [x for x, _ in block_sqs]
-        by = [y for _, y in block_sqs]
-        for x, y in hall:
-            if side == "N":
-                hit = max(by) < y <= max(by) + 6 and min(bx) - 6 <= x <= max(bx) + 6
-            elif side == "S":
-                hit = min(by) - 6 <= y < min(by) and min(bx) - 6 <= x <= max(bx) + 6
-            elif side == "W":
-                hit = max(bx) < x <= max(bx) + 6 and min(by) - 6 <= y <= max(by) + 6
-            else:
-                hit = min(bx) - 6 <= x < min(bx) and min(by) - 6 <= y <= max(by) + 6
-            if hit:
-                dock.add((x, y))
-        if len(dock) < 30 or len(hall - dock) < 60:
-            dock = set()
-    main = hall - dock
-    pieces = furnish_hall(level, main, spec, seed)
-    if dock:
-        for x, y in sorted(dock):
-            gx, gy = level.ox * CELL + x, level.oy * CELL + y
-            if gx % 4 == 1 and gy % 3 == 1 and seed_for(seed, gx, gy) % 100 < 30 and level.free(x, y) \
-                    and not level.door_near(x, y, 1):
-                level.put(x, y, PALLET[0] if (gx + gy) % 2 else BOX[0])
-        new_rooms.append((spec["dock"], dock))
-    # A hall bigger than a bay is split into rooms on a world-aligned grid (no walls):
-    # the game keeps a room's squares, lights and zombie budget per room, and a
-    # 400 x 400 single room is far past anything vanilla ships.
-    # Squares without a real floor (a dug face of rock floor in a basement) get rooms
-    # of their own, so a floored room never takes them in: tools/fix_room_floors.py
-    # would lay a floor over the rock.
-    bays = collections.defaultdict(set)
-    for x, y in main:
-        bare = not level.has_floor(x, y)
-        bays[(bare, (level.ox * CELL + x) // BAY, (level.oy * CELL + y) // BAY)].add((x, y))
-    for key in sorted(bays):
-        new_rooms.append((hall_name or spec["hall"], bays[key]))
-    return [(n, s) for n, s in new_rooms if s], pieces
+    plan = bp.plan_level(level.F, stairs, purpose, spec, seed, level.z, level.free,
+                         lambda sq, e: edge_kind(level, sq, e), level.door_near, landings=landings)
+    # walls and doors
+    want = collections.defaultdict(dict)             # square -> {edge: 'wall'|'door'}
+    for (sq, e), k in bp.plan_edges(plan).items():
+        if edge_kind(level, sq, e) is None:          # a wall the clear kept (a cell edge) stays
+            want[sq][e] = k
+    for sq, edges in sorted(want.items()):
+        here = level.tiles(*sq)
+        if not here:
+            continue
+        add = []
+        if edges.get("W") == "wall" and edges.get("N") == "wall":
+            add.append(WALL_NW)
+        else:
+            for e in ("W", "N"):
+                if edges.get(e) == "wall":
+                    add.append(WALL_W if e == "W" else WALL_N)
+                elif edges.get(e) == "door":
+                    add += list(DOOR_W if e == "W" else DOOR_N)
+        level.setv(*sq, here + add)
+    # a light switch inside each walled room, beside its first door
+    edges_now = bp.plan_edges(plan)
+    switched = set()
+    for a, b in plan.doors:
+        for c, o in ((a, b), (b, a)):
+            i = plan.room_of.get(c)
+            if i is None or i in switched or not plan.rooms[i][2] or plan.rooms[i][0] == "hall":
+                continue
+            d = {(0, -1): "N", (0, 1): "S", (-1, 0): "W", (1, 0): "E"}[(o[0] - c[0], o[1] - c[1])]
+            for step in ((1, 0), (-1, 0)) if d in "NS" else ((0, 1), (0, -1)):
+                spot = (c[0] + step[0], c[1] + step[1])
+                beyond = (spot[0] + o[0] - c[0], spot[1] + o[1] - c[1])
+                if plan.room_of.get(spot) == i and edges_now.get(bp.edge_between(spot, beyond)) == "wall" \
+                        and spot not in plan.taken:
+                    level.put(*spot, SWITCH[d])
+                    switched.add(i)
+                    break
+    for c, sprite in plan.furniture:
+        level.put(c[0], c[1], sprite)
+    # Squares without a real floor (a dug face of rock in a basement) get rooms of their
+    # own, so a floored room never takes them in: tools/fix_room_floors.py would lay a
+    # floor over the rock.
+    made = []
+    for name, sqs, walled in plan.rooms:
+        if not sqs:
+            continue
+        bare = {c for c in sqs if not level.has_floor(*c)}
+        if bare and not walled and len(bare) < len(sqs):
+            made.append((name, sqs - bare))
+            made.append((name, bare))
+        else:
+            made.append((name, sqs))
+    return made, len(plan.furniture)
 
 
 # ---------------------------------------------------------------- one cell
@@ -900,62 +679,173 @@ def choose(ox, oy, z, foot: set, area: collections.Counter, osm: list):
     return weighted(WEIGHTS, seed), None, "pick", seed
 
 
+MAZE_MIN_ROOMS = 12        # a level this busy is checked for a maze (tools/building_sanity.py)
+RESIDENTIAL = ("bedroom", "kidsbedroom", "livingroom", "kitchen", "bathroom", "laundry", "closet",
+               "diningroom", "motelroom")
+
+
+def room_sequence(area: collections.Counter, seed: int) -> tuple:
+    """The rooms of a maze level, in the proportions it had, for its corridors."""
+    import big_building_plans as bp
+    skip = ("hall", "corridor", "hallway", "empty", "elevator", "lobby")
+    pairs = [(n, a) for n, a in sorted(area.items()) if not n.startswith(skip) and not n.startswith("sgf_")]
+    total = sum(a for _n, a in pairs) or 1
+    seq = []
+    for n, a in sorted(pairs, key=lambda x: (-x[1], x[0])):
+        k = round(14 * a / total)
+        if k == 0 and a >= 0.03 * total:
+            k = 1
+        seq += [n] * k
+    if not seq:
+        return ("office", "bathroom")
+    out = []
+    dice = bp.Dice(seed)
+    pool = list(seq)
+    while pool:                                # interleaved: not all the bathrooms in a row
+        i = dice.between(0, len(pool) - 1, "seq", len(out))
+        out.append(pool.pop(i))
+    if any(n in RESIDENTIAL for n in out) and "bathroom" not in out:
+        out.append("bathroom")
+    return tuple(out)
+
+
+def level_of(header, b, z):
+    rooms = header["rooms"]
+    return [i for i in header["buildings"][b] if i < len(rooms) and rooms[i]["z"] == z]
+
+
 def plan_cell(job):
-    """Phase 1 (read only): plan every honeycomb level whose building this cell's header
-    holds. Square changes go to a shard file per destination cell; the new rooms come back."""
+    """Phase 1 (read only): every level of every building this cell's header holds:
+    honeycombs and mazes rebuilt, strip rooms shared out, cut-off rooms given a door.
+    Square changes go to a shard file per destination cell; the new rooms come back."""
+    import building_sanity as bs
+    import building_surgery as surgery
     folder, stem, shard_dir, osm = job
     folder = Path(folder)
     header = p.read_header(folder / f"{stem}.lotheader")
-    cands = candidates(header)
-    if not cands:
-        return stem, None, [], collections.Counter()
     ox, oy = (int(v) for v in stem.split("_"))
     props = tile_props()
     packs = Packs(folder)
     rooms = header["rooms"]
     replace, added, report = set(), collections.defaultdict(list), []
     stats = collections.Counter()
-    for b, z, rids, area in cands:
-        foot = set()
-        for i in rids:
-            foot |= cells_of(rooms[i]["rects"])
-        touched = {packs.where(ox, oy, x, y)[:2] for x, y in foot}
-        packs.keep = max(packs.keep, len(touched) + 1)     # never evict a pack this building needs
-        if any(packs.cell(*c) is None for c in touched):
-            stats["skipped: a neighbour cell is missing"] += 1
-            continue
-        foot = {c for c in foot if packs.get(ox, oy, c[0], c[1], z)}
-        # Dug levels (Springfield's own cave floor: the Springfield Underground, the
-        # cheese caves) belong to the underground tools; their honeycomb is left alone.
-        cave = sum(1 for c in foot if (packs.get(ox, oy, c[0], c[1], z) or [""])[0].startswith(CAVE_FLOORS))
-        if foot and cave > 0.3 * len(foot):
-            stats["skipped: dug level (underground tools)"] += 1
-            continue
-        if len(foot) < MIN_AREA:
-            continue
-        purpose, hall_name, why, seed = choose(ox, oy, z, foot, area, osm)
-        level = Level(packs, ox, oy, z, foot, props)
+    honey = {(b, z): (rids, area) for b, z, rids, area in candidates(header)}
+    for b, ids in enumerate(header["buildings"]):
+        zs = sorted({rooms[i]["z"] for i in ids if i < len(rooms)})
+        for z in zs:
+            rids = level_of(header, b, z)
+            owner = {}
+            for i in rids:
+                for c in cells_of(rooms[i]["rects"]):
+                    owner[c] = i
+            touched = {packs.where(ox, oy, x, y)[:2] for x, y in owner}
+            packs.keep = max(packs.keep, len(touched) + 1)     # never evict a pack this building needs
+            if any(packs.cell(*c) is None for c in touched):
+                stats["skipped: a neighbour cell is missing"] += 1
+                continue
+            foot = {c for c in owner if packs.get(ox, oy, c[0], c[1], z)}
+            if len(foot) < 12:
+                continue
+            names_all = [rooms[i]["name"] for i in rids]
+            # Dug levels (Springfield's own cave floor: the Springfield Underground, the
+            # cheese caves) belong to the underground tools.
+            cave = sum(1 for c in foot if (packs.get(ox, oy, c[0], c[1], z) or [""])[0].startswith(CAVE_FLOORS))
+            if cave > 0.3 * len(foot) or any(n.startswith("sgf_") for n in names_all):
+                continue
+            area = collections.Counter()
+            for i in rids:
+                area[rooms[i]["name"]] += sum(w * h for _x, _y, w, h in rooms[i]["rects"])
 
-        def count():
-            return sum(1 for c in foot for t in level.tiles(*c) if "container" in props.get(t, {}))
+            def get(x, y, z=z):
+                return packs.get(ox, oy, x, y, z) or []
 
-        before = count()
-        made, pieces = rebuild_level(level, purpose, seed, hall_name)
-        after = count()
-        replace.update(rids)
-        for name, sqs in made:
-            added[b].append({"name": name, "z": z, "rects": rects_from(sqs), "objects": []})
-        stats["levels"] += 1
-        stats[f"purpose {purpose}"] += 1
-        stats["rooms before"] += len(rids)
-        stats["rooms after"] += len(made)
-        stats["squares"] += len(foot)
-        stats["containers before"] += before
-        stats["containers after"] += after
-        report.append(dict(cell=stem, building=b, z=z, purpose=purpose, why=why, squares=len(foot),
-                           rooms=[len(rids), len(made)], containers=[before, after],
-                           removed=dict(level.removed)))
-    if not stats["levels"]:
+            def below(x, y, z=z):
+                return packs.get(ox, oy, x, y, z - 1) or []
+            names = {i: rooms[i]["name"] for i in rids}
+            found = None
+            purpose = None
+            if (b, z) in honey and len(foot) >= MIN_AREA:
+                purpose, hall_name, why, seed = choose(ox, oy, z, foot, area, osm)
+                spec = None
+            elif len(rids) >= MAZE_MIN_ROOMS and len(foot) >= MIN_AREA:
+                found = bs.check_level(get, foot, owner, names, props, below)
+                if any(k == "maze" for k, _d in found):
+                    seed = seed_for("sgf-maze", ox, oy, b, z)
+                    church = area.get("church", 0) >= 0.3 * sum(area.values())
+                    purpose = "church" if church else "rooms"
+                    spec = dict(PURPOSES[purpose])
+                    if not church:
+                        spec["seq"] = room_sequence(area, seed)
+                    hall_name, why = None, "maze"
+            level = Level(packs, ox, oy, z, foot, props)
+            if purpose:
+                landings = {c for c in foot if any(kind_of(t, props) == "stairs" for t in below(*c))}
+                landings = {(x + a, y + d) for x, y in landings for a in (-1, 0, 1) for d in (-1, 0, 1)}
+
+                def count():
+                    return sum(1 for c in foot for t in level.tiles(*c) if "container" in props.get(t, {}))
+                before = count()
+                made, pieces = rebuild_level(level, purpose, seed, hall_name, spec, landings & foot)
+                after = count()
+                replace.update(rids)
+                for name, sqs in made:
+                    added[b].append({"name": name, "z": z, "rects": rects_from(sqs), "objects": []})
+                stats["levels rebuilt"] += 1
+                stats[f"purpose {purpose}"] += 1
+                stats["rooms before"] += len(rids)
+                stats["rooms after"] += len(made)
+                stats["squares"] += len(foot)
+                stats["containers before"] += before
+                stats["containers after"] += after
+                report.append(dict(cell=stem, building=b, z=z, purpose=purpose, why=why, squares=len(foot),
+                                   rooms=[len(rids), len(made)], containers=[before, after],
+                                   removed=dict(level.removed)))
+                continue
+            # the small repairs
+            if found is None:
+                found = bs.check_level(get, foot, owner, names, props, below)
+            kinds = {k for k, _d in found}
+            if not kinds & {"aspect", "unreachable", "doorless"}:
+                continue
+            changed = {}
+            if "aspect" in kinds:
+                changed = surgery.merge_strips(level, owner, names)
+            doors = surgery.open_doors(level, owner, names, below) if (changed or kinds & {"unreachable",
+                                                                                           "doorless"}) else 0
+            if not changed and not doors:
+                continue
+            if len(rids) >= MAZE_MIN_ROOMS and len(foot) >= MIN_AREA and any(
+                    k == "maze" for k, _d in bs.check_level(get, foot, owner, names, props, below)):
+                # the doors join up a maze that was only cut off before: rebuild it too
+                seed = seed_for("sgf-maze", ox, oy, b, z)
+                spec = dict(PURPOSES["rooms"], seq=room_sequence(area, seed))
+                made, _pieces = rebuild_level(level, "rooms", seed, None, spec)
+                replace.update(rids)
+                for name, sqs in made:
+                    added[b].append({"name": name, "z": z, "rects": rects_from(sqs), "objects": []})
+                stats["levels rebuilt"] += 1
+                stats["purpose rooms"] += 1
+                stats["rooms before"] += len(rids)
+                stats["rooms after"] += len(made)
+                stats["squares"] += len(foot)
+                report.append(dict(cell=stem, building=b, z=z, purpose="rooms", why="maze once joined",
+                                   squares=len(foot), rooms=[len(rids), len(made)]))
+                continue
+            stats["levels repaired"] += 1
+            stats["strip rooms shared out"] += sum(1 for _i, sqs in changed.items() if not sqs)
+            stats["narrow wings made halls"] += sum(1 for i, sqs in changed.items() if sqs and names[i] == "hall")
+            stats["doors put in"] += doors
+            for i, sqs in changed.items():
+                replace.add(i)
+            for i in {owner[c] for c in owner if owner[c] in changed}:
+                sqs = {c for c in owner if owner[c] == i}
+                if sqs:
+                    added[b].append({"name": names[i], "z": z, "rects": rects_from(sqs), "objects": []})
+            report.append(dict(cell=stem, building=b, z=z, purpose="repair", why=sorted(kinds),
+                               squares=len(foot), rooms=[len(rids), len(rids) - sum(1 for s in changed.values()
+                                                                                    if not s)],
+                               doors=doors))
+    if not stats["levels rebuilt"] and not stats["levels repaired"]:
         return stem, None, report, stats
     shards = collections.defaultdict(dict)
     for (cx, cy, lx, ly, z), tiles in packs.changed.items():
@@ -993,7 +883,7 @@ def apply_rooms(header: dict, plan: dict) -> None:
 
 def apply_cell(job):
     """Phase 2: one cell's header and pack, written once with every change aimed at it."""
-    folder, stem, shard_dir, plan, write, backup, preview = job
+    folder, stem, shard_dir, plan, write, backup, preview, unlink = job
     import pickle
     folder = Path(folder)
     head, pack = folder / f"{stem}.lotheader", folder / f"world_{stem}.lotpack"
@@ -1047,8 +937,14 @@ def apply_cell(job):
         again = p.read_header(new_head)                   # read both back first
         p.read_pack(new_pack, again["lo"], again["hi"])
         data, hdr = new_pack.read_bytes(), new_head.read_bytes()
-    pack.write_bytes(data)          # in place: a test server's copy may be a hard link
-    head.write_bytes(hdr)
+    if unlink:                      # a new file: a hard-linked copy elsewhere keeps the old one
+        for f, b in ((pack, data), (head, hdr)):
+            tmp = f.with_name(f.name + ".sgf_tmp")
+            tmp.write_bytes(b)
+            os.replace(tmp, f)
+    else:
+        pack.write_bytes(data)      # in place: a test server's copy may be a hard link
+        head.write_bytes(hdr)
     return stem, len(changes)
 
 
@@ -1096,6 +992,8 @@ def main(argv=None) -> int:
     ap.add_argument("--preview", type=Path, help="before/after PNGs per changed cell and level; no writes")
     ap.add_argument("--report", type=Path, help="write the per-level report (JSON) here")
     ap.add_argument("--jobs", type=int, default=6)
+    ap.add_argument("--unlink", action="store_true",
+                    help="write new files instead of in place (a work copy hard-linked to the real map)")
     a = ap.parse_args(argv)
     if a.write and a.backup is None:
         print("rebuild_big_buildings: --write needs --backup DIR")
@@ -1131,17 +1029,20 @@ def main(argv=None) -> int:
         targets = sorted({d.name for d in Path(shard_dir).iterdir() if d.is_dir()} | set(plans))
         if a.write or a.preview:
             jobs = [(str(a.map), t, shard_dir, plans.get(t), a.write, str(a.backup) if a.backup else None,
-                     str(a.preview) if a.preview else None) for t in targets
+                     str(a.preview) if a.preview else None, a.unlink) for t in targets
                     if (a.map / f"{t}.lotheader").is_file()]
             for _stem, _n in run(apply_cell, jobs):
                 pass
     if a.report:
         a.report.write_text(json.dumps(sorted(report, key=lambda r: (r["cell"], r["building"], r["z"])),
                                        indent=1), encoding="utf-8")
-    verb = "rebuilt" if a.write else "to rebuild"
-    print(f"rebuild_big_buildings: {total['levels']} building levels {verb} from {len(work)} cells' headers "
-          f"({len(targets)} packs touched), {total['squares']} squares; rooms {total['rooms before']} -> "
-          f"{total['rooms after']}; containers {total['containers before']} -> {total['containers after']}")
+    verb = "" if a.write else "to be "
+    print(f"rebuild_big_buildings: {total['levels rebuilt']} building levels {verb}rebuilt and "
+          f"{total['levels repaired']} {verb}repaired from {len(work)} cells' headers "
+          f"({len(targets)} packs touched); rebuilt: {total['squares']} squares, rooms {total['rooms before']} -> "
+          f"{total['rooms after']}, containers {total['containers before']} -> {total['containers after']}; "
+          f"repairs: {total['strip rooms shared out']} strip rooms shared out, {total['narrow wings made halls']} "
+          f"narrow wings made halls, {total['doors put in']} doors put in")
     skips = sorted((k, v) for k, v in total.items() if k.startswith("skipped"))
     if skips:
         print("  " + ", ".join(f"{k} {v}" for k, v in skips))
@@ -1150,7 +1051,7 @@ def main(argv=None) -> int:
         print("  " + ", ".join(f"{k} {v}" for k, v in purposes))
     if a.write or a.preview:
         return 0
-    return 1 if total["levels"] else 0
+    return 1 if total["levels rebuilt"] or total["levels repaired"] else 0
 
 
 if __name__ == "__main__":

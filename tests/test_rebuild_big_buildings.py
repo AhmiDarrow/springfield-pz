@@ -110,11 +110,19 @@ def test_rebuild_opens_the_floor_and_keeps_the_shell():
     seen = collections.Counter(c for _n, sqs in made for c in sqs)
     assert set(seen) == foot and max(seen.values()) == 1
     names = [n for n, _ in made]
-    assert names[-1] == "warehouse" and "office" in names and "bathroom" in names
-    assert all(len(sqs) <= r.BAY * r.BAY for _n, sqs in made)
-    # one door per block room
+    assert "warehouse" in names and "office" in names and "bathroom" in names
+    assert all(len(sqs) <= 72 * 72 for _n, sqs in made)
+    # doors: at least one per walled room, and nothing a player would call broken
     doors = sum(1 for t in tiles.values() if r.DOOR_W[2] in t or r.DOOR_N[2] in t)
-    assert doors == len([n for n in names if n not in ("warehouse", "loggingwarehouse")])
+    assert doors >= len([n for n in names if n in ("office", "bathroom", "breakroom", "janitor")])
+    assert sanity(level, made) == []
+
+
+def sanity(level, made):
+    import building_sanity as bs
+    owner = {c: i for i, (_n, sqs) in enumerate(made) for c in sqs}
+    names = {i: n for i, (n, _s) in enumerate(made)}
+    return bs.check_level(level.tiles, set(level.F), owner, names, PROPS)
 
 
 def test_rebuild_is_deterministic():
@@ -146,3 +154,25 @@ def test_a_rebuilt_level_is_not_found_again():
     h = {"rooms": [{"name": n, "z": 0, "rects": r.rects_from(sqs), "objects": []} for n, sqs in big],
          "buildings": [list(range(len(big)))]}
     assert r.candidates(h) == []
+
+
+def test_every_purpose_gives_a_sane_building():
+    for purpose in r.PURPOSES:
+        if purpose in ("rooms",):
+            continue
+        level, foot, made, _pieces = rebuilt(purpose)
+        assert sanity(level, made) == [], purpose
+        assert {c for _n, sqs in made for c in sqs} == foot
+
+
+def test_a_maze_level_becomes_rooms_along_corridors():
+    names, sq = honeycomb()
+    packs = MemPacks({(0, 0): (names, sq)})
+    foot = {(x, y) for x in range(X0, X0 + N) for y in range(Y0, Y0 + N)}
+    level = r.Level(packs, 0, 0, 0, foot, PROPS)
+    area = collections.Counter({"classroom": 2000, "bathroom": 300, "office": 400, "hall": 800})
+    spec = dict(r.PURPOSES["rooms"], seq=r.room_sequence(area, 7))
+    made, _pieces = r.rebuild_level(level, "rooms", 7, None, spec)
+    got = collections.Counter(n for n, _s in made)
+    assert got["classroom"] >= 4 and got["bathroom"] >= 1 and got["hall"] >= 1
+    assert sanity(level, made) == []
