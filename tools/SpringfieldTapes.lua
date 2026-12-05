@@ -36,6 +36,7 @@ local function hasTape(container)
 end
 
 local function onFill(roomName, containerType, container)
+    if container == nil or not instanceof(container, "ItemContainer") then return end  -- B42 also fires this with a loot-table picker
     if not springfieldOnly() or container == nil then return end
     if type(roomName) ~= "string" or not ROOMS[string.lower(roomName)] then return end
     if type(containerType) ~= "string" or not CONTAINERS[string.lower(containerType)] then return end

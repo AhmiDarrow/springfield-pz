@@ -115,6 +115,7 @@ local function isFridge(container)
 end
 
 local function onFill(roomName, _containerType, container)
+  if container == nil or not instanceof(container, "ItemContainer") then return end  -- B42 also fires this with a loot-table picker
   -- Room name alone is not enough. The square has to sit in a baked rectangle.
   local square = squareOf(container)
   if not square then return end

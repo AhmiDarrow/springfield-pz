@@ -195,6 +195,7 @@ local function fill(roomName, containerType, container)
 end
 
 local function onFill(roomName, containerType, container)
+    if container == nil or not instanceof(container, "ItemContainer") then return end  -- B42 also fires this with a loot-table picker
     if busy or not springfieldOnly() or not container then return end
     busy = true
     local ok, err = pcall(fill, roomName, containerType, container)
