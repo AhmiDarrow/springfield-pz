@@ -270,6 +270,8 @@ ROOM_POOL = {
     "generalstorestorage": (8, 12), "bedroom": (4, 6), "armystorage": (5, 7), "kitchen": (5, 7),
     "classroom": (8, 11), "library": (10, 14), "kidsbedroom": (4, 5), "livingroom": (6, 8),
     "diningroom": (8, 12), "gym": (12, 16), "closet": (2, 3), "laundry": (4, 5), "lockerroom": (6, 8),
+    "prisoncells": (3, 4), "policelocker": (5, 7), "policeoutfitstorage": (4, 6), "armory": (4, 5),
+    "medicalstorage": (4, 5), "clinic": (4, 6), "medical": (4, 6), "medicaloffice": (4, 6),
 }
 WING_SETS = (
     ("office", "bathroom", "bathroom", "office", "breakroom", "janitor"),
@@ -421,6 +423,22 @@ def furnish_room(plan: Plan, name: str, sqs: set, dice: Dice, free, tag):
             if k % 2 == 0 and c not in plan.taken:
                 plan.put(c, WALL_SHELF[FACING_AWAY[wall_sides(plan, sqs, c)[0]]])
         return
+    if name in ("clinic", "medical") and (x1 - x0) >= 3:
+        kit_m = (BED_Y, MEDCAB, WALL_SHELF)
+        step = max(1, len(spots) // 4)
+        for k, piece in enumerate(kit_m):
+            i = k * step
+            if i >= len(spots) or spots[i] in plan.taken:
+                continue
+            c = spots[i]
+            if isinstance(piece, tuple):
+                b2 = (c[0], c[1] + 1)
+                if b2 in sqs and free(*b2) and b2 not in plan.taken and b2 not in door_sqs:
+                    plan.put(c, piece[0])
+                    plan.put(b2, piece[1])
+            else:
+                plan.put(c, piece[FACING_AWAY[wall_sides(plan, sqs, c)[0]]])
+        return
     if name.startswith(DESKLIKE) and name != "office":
         name = "office"
     if name == "office":
@@ -467,6 +485,11 @@ def furnish_room(plan: Plan, name: str, sqs: set, dice: Dice, free, tag):
         "schoolstorage": (WALL_SHELF, BOX, LOCKER_F),
         "sportstorage": (LOCKER_F, BOX, LOCKER_F),
         "lockerroom": (LOCKER_F, LOCKER_F, LOCKER_F, LOCKER_F),
+        "prisoncells": (BED_Y, TOILET),
+        "policelocker": (LOCKER_F, LOCKER_F, LOCKER_F),
+        "policeoutfitstorage": (LOCKER_F, WALL_SHELF, LOCKER_F),
+        "policestorage": (WALL_SHELF, BOX, LOCKER_F),
+        "armory": (MIL_LOCKER, LOCKER_F),
         "gym": (LOCKER_F, LOCKER_F),
     }.get(name, (WALL_SHELF, BOX))
     step = max(1, len(spots) // (len(kit) + 1))
@@ -711,7 +734,8 @@ def plan_level(F, stairs, purpose, spec, seed, z, free, edge_kind, door_near, st
     wing_info = None
     thin = min(box[2] - box[0], box[3] - box[1]) + 1 < 20
     if style == "office_floor":
-        office_floor(plan, dice, body, usable, box, reserved, free, door_near, spec.get("seq"))
+        office_floor(plan, dice, body, usable, box, reserved, free, door_near, spec.get("seq"),
+                     front if doors_out[front] else None, entrance)
     elif thin:
         names = list(spec.get("block") or ("office", "bathroom"))[:2]
         wing_info = end_rooms(plan, dice, usable, box, names, entrance, front)
@@ -871,35 +895,134 @@ def connect(plan: Plan, entries: set, reserved: set):
             return
 
 
-def office_floor(plan, dice, body, usable, box, reserved, free, door_near, seq=None):
-    """Offices either side of corridors along the long side, joined by a spine corridor."""
-    x0, y0, x1, y1 = box
-    horizontal = (x1 - x0) >= (y1 - y0)
-    short = (y1 - y0 + 1) if horizontal else (x1 - x0 + 1)
+def blocks_of(body: set, least=120) -> list:
+    """The body as rectangles, biggest first (greedy): each wing of an L or a T, the main
+    block apart from an annex. Scraps under `least` squares are left out."""
+    left = set(body)
+    out = []
+    while left:
+        best = None
+        rows = collections.defaultdict(set)
+        for x, y in left:
+            rows[y].add(x)
+        ys = sorted(rows)
+        allx = sorted({x for x, _y in left})
+        xmin, xmax = allx[0], allx[-1]
+        height = [0] * (xmax - xmin + 2)
+        for y in range(ys[0], ys[-1] + 1):
+            xs = rows.get(y, set())
+            for i in range(xmax - xmin + 1):
+                height[i] = height[i] + 1 if (xmin + i) in xs else 0
+            stack = []                       # largest rectangle in a histogram
+            for i in range(xmax - xmin + 2):
+                h = height[i] if i <= xmax - xmin else 0
+                start = i
+                while stack and stack[-1][1] >= h:
+                    j, hj = stack.pop()
+                    area = hj * (i - j)
+                    if hj and (best is None or area > best[0]):
+                        best = (area, xmin + j, y - hj + 1, xmin + i - 1, y)
+                    start = j
+                stack.append((start, h))
+        if best is None or best[0] < least:
+            break
+        _a, bx0, by0, bx1, by1 = best
+        out.append((bx0, by0, bx1, by1))
+        left -= {(x, y) for x in range(bx0, bx1 + 1) for y in range(by0, by1 + 1)}
+    return out
+
+
+def office_floor(plan, dice, body, usable, box, reserved, free, door_near, seq=None, front=None, entrance=None):
+    """Rooms either side of corridors: in each block of the building (its main block, each
+    wing) corridors run along the long side with a room depth either side, a cross
+    corridor through the stairs or the main entrance, a lobby inside the main entrance."""
     room_d = dice.between(6, 8, "od")
-    band = 2 * room_d + 3
-    k = max(1, short // band)
     corridors = set()
-    lo = y0 if horizontal else x0
-    for i in range(k):
-        centre = lo + int((i + 0.5) * short / k)
-        for d in (-1, 0, 1):
-            line = centre + d
-            for a in (range(x0, x1 + 1) if horizontal else range(y0, y1 + 1)):
-                c = (a, line) if horizontal else (line, a)
-                if c in body:
-                    corridors.add(c)
-    # the spine, at the stairs if there are any
-    long_lo, long_hi = (x0, x1) if horizontal else (y0, y1)
+    lobby = set()
     st = [c for c in reserved if c in body]
-    spine_at = (sum(c[0] if horizontal else c[1] for c in st) // len(st)) if st else (long_lo + long_hi) // 2
-    for d in (-1, 0, 1):
-        for b in (range(y0, y1 + 1) if horizontal else range(x0, x1 + 1)):
-            c = (spine_at + d, b) if horizontal else (b, spine_at + d)
-            if c in body:
-                corridors.add(c)
+    # the lobby: inside the front door, 6 - 8 deep and 8 - 10 wide, open to the corridors
+    if front is not None and entrance is not None:
+        bx0, by0, bx1, by1 = box
+        lw, ld = dice.between(8, 10, "lw"), dice.between(6, 8, "ld")
+        for d in range(ld):
+            for k in range(-(lw // 2), lw - lw // 2):
+                if front == "N":
+                    c = (entrance + k, by0 + d)
+                elif front == "S":
+                    c = (entrance + k, by1 - d)
+                elif front == "W":
+                    c = (bx0 + d, entrance + k)
+                else:
+                    c = (bx1 - d, entrance + k)
+                if c in body:
+                    lobby.add(c)
+    for bx0, by0, bx1, by1 in blocks_of(body):
+        horizontal = (bx1 - bx0) >= (by1 - by0)
+        short = (by1 - by0 + 1) if horizontal else (bx1 - bx0 + 1)
+        long_lo, long_hi = (bx0, bx1) if horizontal else (by0, by1)
+        lo = by0 if horizontal else bx0
+        if short < 2 * 4 + 2:
+            continue                                 # too narrow for a corridor: rooms end to end
+        width = 3 if short >= 3 * room_d + 6 else 2
+        band = 2 * room_d + width
+        k = max(1, round(short / band))
+        for i in range(k):
+            centre = lo + int((i + 0.5) * short / k)
+            for d in range(-(width // 2), width - width // 2):
+                line = centre + d
+                for a in range(long_lo, long_hi + 1):
+                    c = (a, line) if horizontal else (line, a)
+                    if c in body:
+                        corridors.add(c)
+        # cross corridors: through the stairs, else the entrance, else the middle; one
+        # more every 40 squares along a long block
+        length = long_hi - long_lo + 1
+        here = [(c[0] if horizontal else c[1]) for c in st
+                if bx0 <= c[0] <= bx1 and by0 <= c[1] <= by1]
+        if here:
+            at = sum(here) // len(here)
+        elif entrance is not None and front is not None and ((front in "NS") == horizontal) \
+                and long_lo <= entrance <= long_hi:
+            at = entrance
+        else:
+            at = (long_lo + long_hi) // 2
+        cross = [at]
+        n_extra = length // 40
+        for j in range(1, n_extra + 1):
+            cross.append(long_lo + j * length // (n_extra + 1))
+        if length < 24:
+            cross = cross[:1] if k > 1 or here else []
+        for at in cross:
+            for d in (0, 1):
+                for b2 in (range(by0, by1 + 1) if horizontal else range(bx0, bx1 + 1)):
+                    c = (at + d, b2) if horizontal else (b2, at + d)
+                    if c in body:
+                        corridors.add(c)
     corridors |= {c for c in reserved if c in plan.F}       # the stair landings are corridor
+    if not corridors:
+        # a narrow building: one corridor down the middle of its long side
+        x0, y0, x1, y1 = box
+        horizontal = (x1 - x0) >= (y1 - y0)
+        mid = (y0 + y1) // 2 if horizontal else (x0 + x1) // 2
+        for c in body:
+            if (c[1] if horizontal else c[0]) in (mid, mid + 1):
+                corridors.add(c)
+    corridors -= lobby
+    if lobby:
+        # the lobby opens onto the corridors: a corridor straight in from it if none touches
+        if not any(n in corridors for c in lobby for n in neighbours(c)):
+            step = {"N": (0, 1), "S": (0, -1), "W": (1, 0), "E": (-1, 0)}[front]
+            mid = sorted(lobby)[len(lobby) // 2]
+            for _ in range(80):
+                mid = (mid[0] + step[0], mid[1] + step[1])
+                if mid not in body or mid in corridors:
+                    break
+                corridors |= {mid, (mid[0] + step[1], mid[1] + step[0])} & body
+        corridors |= lobby
     join_corridors(corridors, body)
+    corridors -= lobby
+    if lobby:
+        plan.add_room("lobby", lobby, False)
     hall = plan.add_room("hall", corridors, False)
     # cut what is left into rooms along each corridor; strips under 4 deep are corridor too
     left = {c for c in body if c not in plan.room_of}

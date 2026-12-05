@@ -769,14 +769,15 @@ def plan_cell(job):
                 spec = None
             elif len(rids) >= MAZE_MIN_ROOMS and len(foot) >= MIN_AREA:
                 found = bs.check_level(get, foot, owner, names, props, below)
-                if any(k == "maze" for k, _d in found):
+                kinds = {k for k, _d in found}
+                if kinds & {"maze", "patchwork"} and not any(n.startswith(bs.HAND_BUILT) for n in names_all):
                     seed = seed_for("sgf-maze", ox, oy, b, z)
                     church = area.get("church", 0) >= 0.3 * sum(area.values())
                     purpose = "church" if church else "rooms"
                     spec = dict(PURPOSES[purpose])
                     if not church:
                         spec["seq"] = room_sequence(area, seed)
-                    hall_name, why = None, "maze"
+                    hall_name, why = None, ("maze" if "maze" in kinds else "patchwork")
             level = Level(packs, ox, oy, z, foot, props)
             if purpose:
                 landings = {c for c in foot if any(kind_of(t, props) == "stairs" for t in below(*c))}

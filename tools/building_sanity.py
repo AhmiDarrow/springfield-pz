@@ -193,7 +193,35 @@ def check_level(get, F, owner, names, props, below=None):
                 bad += 1
         if bad >= 0.10 * len(F):
             found.append(("maze", f"{bad}/{len(F)} squares"))
+    pw = patchwork({i: (names[i], len(sqs)) for i, sqs in rooms.items()}, len(F))
+    if pw:
+        found.append(("patchwork", pw))
     return found
+
+
+RESIDENTIAL = ("bedroom", "kidsbedroom", "livingroom", "kitchen", "bathroom", "laundry", "closet",
+               "diningroom", "motelroom")
+HAND_BUILT = ("sgf_", "foodcourt", "departmentstore")
+
+
+def patchwork(rooms, total):
+    """KnoxMap's cut-up floor: a big non-residential level of 20 or more rooms whose halls
+    are a scatter of pieces (5 or more hall rooms, or 3 or more dead-end hall nooks under
+    40 squares) - the winding spine with stubs off it a player reads as a spiral. Vanilla
+    has it on 11% of such levels (hospitals, the prison); KnoxMap on 23%.
+    rooms: {id: (name, squares)}. Returns a description or None."""
+    if len(rooms) < 20 or total < 600:
+        return None
+    names = [n for n, _a in rooms.values()]
+    if any(n.startswith(HAND_BUILT) for n in names):
+        return None
+    if sum(a for n, a in rooms.values() if n in RESIDENTIAL) > 0.5 * total:
+        return None
+    halls = [a for n, a in rooms.values() if n.startswith(HALLS)]
+    nooks = sum(1 for a in halls if a < 40)
+    if len(halls) >= 5 or nooks >= 3:
+        return f"{len(halls)} hall pieces ({nooks} nooks) among {len(rooms)} rooms"
+    return None
 
 
 def check_cell(job):
