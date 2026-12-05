@@ -219,6 +219,8 @@ def patchwork(rooms, total):
         return None
     halls = [a for n, a in rooms.values() if n.startswith(HALLS)]
     nooks = sum(1 for a in halls if a < 40)
+    if halls and max(halls) >= 0.8 * sum(halls):
+        return None                  # one corridor system with offcuts (cell edges, bare squares): a plan
     if len(halls) >= 5 or nooks >= 3:
         return f"{len(halls)} hall pieces ({nooks} nooks) among {len(rooms)} rooms"
     return None
