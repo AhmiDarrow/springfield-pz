@@ -255,8 +255,6 @@ function M.pick(Sites, scene, target)
                 scene.reserved[#scene.reserved + 1] = { x = s.cx, y = s.cy }
                 scene.reserved[#scene.reserved + 1] = { x = last.x, y = last.y }
                 M.stats.picked = M.stats.picked + 1
-                log(string.format("A-Life car arrival uses designated site %s (%s) at %d,%d, %.0f tiles from target.",
-                    tostring(s.town), tostring(s.note or ""), s.x, s.y, math.sqrt(row.d2)))
                 return { x = s.cx, y = s.cy, z = 0, route = route, springfieldSite = s.town }
             end
         end
