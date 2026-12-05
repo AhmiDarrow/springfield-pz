@@ -45,7 +45,7 @@ The built mod is a single copy:
 
 It is the master copy. There is no copy under `Zomboid\mods`.
 
-- Map data: post-install Python tools edit the Workshop map in place (`add_underground.py`, `add_cave_links.py`, `add_deep_leg.py`, `polish_house_lots.py`, `map_sense.py`, `town_stations.py`, `make_springfield_signs.py`, `make_springfield_props.py`, ...).
+- Map data: post-install Python tools edit the Workshop map in place (`add_underground.py`, `add_cave_links.py`, `add_deep_leg.py`, `polish_house_lots.py`, `map_sense.py`, `town_stations.py`, `make_springfield_signs.py`, `make_springfield_props.py`, ...). `refit_underground_facilities.py SOURCE STAGE --cells X_Y,...` refurnishes and partitions (`partition_underground_facilities.py`) the military levels into an empty stage folder; copy the staged cells in after checking them.
 - Lua, scripts and translations: sources live in `tools\` and `assets\legends\map_bundle\`. Push them into the built mod with `python tools\sync_mod.py`. `--check` lists drift without copying. `--mod-root PATH` overrides the destination.
 - Repairs (all have `--check`):
   - `tools\fix_room_only_squares.py` blanks pack records that hold a room id and no tiles. Those make the game fail to load a chunk.

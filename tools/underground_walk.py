@@ -23,8 +23,8 @@ import polish_house_lots as p  # noqa: E402
 
 TOP = {"fixtures_stairs_01_10": (0, -1), "fixtures_stairs_01_2": (-1, 0)}   # top piece: the way off it, upward
 STAIRS = "fixtures_stairs_01_"
-WEST = {"cave_sgf_01_3", "cave_sgf_01_16", "industry_bunker_01_24", "industry_01_0", "walls_commercial_01_48"}
-NORTH = {"cave_sgf_01_4", "cave_sgf_01_17", "industry_bunker_01_25", "industry_01_1", "walls_commercial_01_49"}
+WEST = {"cave_sgf_01_3", "cave_sgf_01_16", "industry_bunker_01_24", "industry_01_0", "walls_commercial_01_48", "walls_commercial_01_64"}
+NORTH = {"cave_sgf_01_4", "cave_sgf_01_17", "industry_bunker_01_25", "industry_01_1", "walls_commercial_01_49", "walls_commercial_01_65"}
 BOTH = {"cave_sgf_01_5", "cave_sgf_01_18", "industry_bunker_01_26", "industry_01_2", "walls_commercial_01_50"}
 
 
