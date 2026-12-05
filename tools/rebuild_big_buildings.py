@@ -73,11 +73,13 @@ SKIP = 0xFFFFFFFF
 HONEY = {"warehouse", "storage", "armystorage", "laundry", "janitor", "garage", "office", "bathroom",
          "hall", "bedroom", "kitchen", "livingroom"}
 STORE_LIKE = {"warehouse", "storage", "armystorage"}
-HONEY_ROOMS = 40          # this many rooms on a level is a honeycomb whatever their size
+HONEY_ROOMS = 40          # 40 rooms or more: a honeycomb when they average up to 200 squares
 MANY_ROOMS = 20           # 20 to 39 rooms: a honeycomb when they average up to 100 squares
 MAX_ROOM_AREA = 40        # 8 to 19 rooms: only when they average up to 40 squares
 MIN_ROOMS = 8           # a vanilla warehouse has a hall, an office and a rest room
 MIN_AREA = 400          # squares on the level
+BAY = 64                # the hall is split into rooms of at most BAY x BAY squares
+CAVE_FLOORS = ("cave_sgf_",)
 MIN_STORE_SHARE = 0.55  # of the level's room squares
 NEVER = ("sgf_", "elevator", "foodcourt", "departmentstore", "church", "classroom", "hospital",
          "medical", "prisoncells", "policestorage", "gunstore")
@@ -808,7 +810,14 @@ def rebuild_level(level: Level, purpose: str, seed: int, hall_name: str | None):
                     and not level.door_near(x, y, 1):
                 level.put(x, y, PALLET[0] if (gx + gy) % 2 else BOX[0])
         new_rooms.append((spec["dock"], dock))
-    new_rooms.append((hall_name or spec["hall"], main))
+    # A hall bigger than a bay is split into rooms on a world-aligned grid (no walls):
+    # the game keeps a room's squares, lights and zombie budget per room, and a
+    # 400 x 400 single room is far past anything vanilla ships.
+    bays = collections.defaultdict(set)
+    for x, y in main:
+        bays[((level.ox * CELL + x) // BAY, (level.oy * CELL + y) // BAY)].add((x, y))
+    for key in sorted(bays):
+        new_rooms.append((hall_name or spec["hall"], bays[key]))
     return [(n, s) for n, s in new_rooms if s], pieces
 
 
@@ -835,10 +844,14 @@ def candidates(header: dict):
             store = sum(a for n, a in area.items() if n in STORE_LIKE)
             if total < MIN_AREA or store < MIN_STORE_SHARE * total:
                 continue
-            if len(rids) < HONEY_ROOMS:
-                limit = 100 if len(rids) >= MANY_ROOMS else MAX_ROOM_AREA
-                if total > limit * len(rids):
-                    continue      # a few real rooms, not a honeycomb
+            if len(rids) >= HONEY_ROOMS:
+                limit = 200           # a rebuilt hall's bays average thousands: never twice
+            elif len(rids) >= MANY_ROOMS:
+                limit = 100
+            else:
+                limit = MAX_ROOM_AREA
+            if total > limit * len(rids):
+                continue              # a few real rooms, not a honeycomb
             if any(n not in HONEY for n in area):
                 continue
             out.append((b, z, rids, area))
@@ -892,10 +905,17 @@ def plan_cell(job):
         for i in rids:
             foot |= cells_of(rooms[i]["rects"])
         touched = {packs.where(ox, oy, x, y)[:2] for x, y in foot}
+        packs.keep = max(packs.keep, len(touched) + 1)     # never evict a pack this building needs
         if any(packs.cell(*c) is None for c in touched):
             stats["skipped: a neighbour cell is missing"] += 1
             continue
         foot = {c for c in foot if packs.get(ox, oy, c[0], c[1], z)}
+        # Dug levels (Springfield's own cave floor: the Springfield Underground, the
+        # cheese caves) belong to the underground tools; their honeycomb is left alone.
+        cave = sum(1 for c in foot if (packs.get(ox, oy, c[0], c[1], z) or [""])[0].startswith(CAVE_FLOORS))
+        if foot and cave > 0.3 * len(foot):
+            stats["skipped: dug level (underground tools)"] += 1
+            continue
         if len(foot) < MIN_AREA:
             continue
         purpose, hall_name, why, seed = choose(ox, oy, z, foot, area, osm)
@@ -1107,6 +1127,9 @@ def main(argv=None) -> int:
     print(f"rebuild_big_buildings: {total['levels']} building levels {verb} from {len(work)} cells' headers "
           f"({len(targets)} packs touched), {total['squares']} squares; rooms {total['rooms before']} -> "
           f"{total['rooms after']}; containers {total['containers before']} -> {total['containers after']}")
+    skips = sorted((k, v) for k, v in total.items() if k.startswith("skipped"))
+    if skips:
+        print("  " + ", ".join(f"{k} {v}" for k, v in skips))
     purposes = sorted(((k[8:], v) for k, v in total.items() if k.startswith("purpose ")), key=lambda kv: -kv[1])
     if purposes:
         print("  " + ", ".join(f"{k} {v}" for k, v in purposes))

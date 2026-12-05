@@ -111,6 +111,7 @@ def test_rebuild_opens_the_floor_and_keeps_the_shell():
     assert set(seen) == foot and max(seen.values()) == 1
     names = [n for n, _ in made]
     assert names[-1] == "warehouse" and "office" in names and "bathroom" in names
+    assert all(len(sqs) <= r.BAY * r.BAY for _n, sqs in made)
     # one door per block room
     doors = sum(1 for t in tiles.values() if r.DOOR_W[2] in t or r.DOOR_N[2] in t)
     assert doors == len([n for n in names if n not in ("warehouse", "loggingwarehouse")])
@@ -137,3 +138,11 @@ def test_rects_cover_cells():
     rects = r.rects_from(cells)
     assert r.cells_of(rects) == cells
     assert all(w <= 80 and h <= 80 for _x, _y, w, h in rects)
+
+
+def test_a_rebuilt_level_is_not_found_again():
+    _level, _foot, made, _pieces = rebuilt()
+    big = made * 10                                  # even with 40+ rooms
+    h = {"rooms": [{"name": n, "z": 0, "rects": r.rects_from(sqs), "objects": []} for n, sqs in big],
+         "buildings": [list(range(len(big)))]}
+    assert r.candidates(h) == []
