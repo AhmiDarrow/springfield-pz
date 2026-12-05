@@ -49,10 +49,10 @@ VANILLA = Path(
     r"C:\Program Files (x86)\Steam\steamapps\common\ProjectZomboid\media\maps"
     r"\Muldraugh, KY"
 )
-TILES = Path(
+TILES = Path(os.environ.get("SPRINGFIELD_TILEDEFS") or (
     r"C:\Program Files (x86)\Steam\steamapps\common\ProjectZomboid\media"
     r"\tile_definitions\newtiledefinitions.tiles.txt"
-)
+))   # SPRINGFIELD_TILEDEFS: the game installed elsewhere (or a Linux test box)
 SAT = ROOT / "bounds" / "satellites.json"   # the old stitched map only; towns come from lots_target
 SHIFT = lots_target.CITY_SHIFT_CELLS        # city canvas cell 0,0 is live cell 160,156 in both maps
 CELL = 256
