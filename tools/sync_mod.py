@@ -52,6 +52,7 @@ MANIFEST = [
     ("tools/SpringfieldLegends.lua", "common/media/lua/server/KnoxMap/"),
     # The dead below: zombies in the caves, one fill per room per save.
     ("tools/SpringfieldCaves.lua", "common/media/lua/server/KnoxMap/"),
+    ("tools/SpringfieldRoomSeen.lua", "common/media/lua/shared/KnoxMap/"),  # MP relay for the two above
     ("tools/SpringfieldSaveBuffer.lua", "common/media/lua/server/KnoxMap/"),
     ("tools/SpringfieldPrintMedia.lua", "common/media/lua/shared/KnoxMap/"),
     ("tools/translate/EN/Print_Media.json", "common/media/lua/shared/Translate/EN/"),

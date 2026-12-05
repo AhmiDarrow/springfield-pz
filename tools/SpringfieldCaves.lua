@@ -128,3 +128,7 @@ local function onSeeRoom(room)
 end
 
 Events.OnSeeNewRoom.Add(onSeeRoom)
+-- Dedicated servers: the client relays the rooms it sees (SpringfieldRoomSeen.lua).
+SpringfieldRoomSeen = SpringfieldRoomSeen or { handlers = {} }
+SpringfieldRoomSeen.handlers = SpringfieldRoomSeen.handlers or {}
+SpringfieldRoomSeen.handlers["caves"] = onSeeRoom
