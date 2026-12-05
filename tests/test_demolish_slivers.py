@@ -27,7 +27,7 @@ def test_sliver_rule():
 def test_patchwork_flags_knoxmap_halls_not_a_corridor_plan():
     knox = {i: ("office", 25) for i in range(24)}
     knox.update({100 + i: ("hall", 12) for i in range(4)})     # stubs off the spine
-    knox[200] = ("hall", 300)
+    knox[200] = ("hall", 150)
     assert s.patchwork(knox, 1200)
     plan = {i: ("office", 40) for i in range(24)}
     plan[100] = ("hall", 300)
