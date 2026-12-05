@@ -824,10 +824,23 @@ def plan_cell(job):
             if not kinds & {"aspect", "unreachable", "doorless"}:
                 continue
             changed = {}
+            snap, owner_snap = dict(packs.changed), dict(owner)
             if "aspect" in kinds:
                 changed = surgery.merge_strips(level, owner, names)
             doors = surgery.open_doors(level, owner, names, below) if (changed or kinds & {"unreachable",
                                                                                            "doorless"}) else 0
+
+            def shut(fs):
+                return sum(1 for k, _d in fs if k in ("doorless", "unreachable"))
+            if changed and shut(bs.check_level(get, foot, owner, names, props, below)) > shut(found):
+                # sharing the strip out shut a room in (it was the way in): leave the strip, doors only
+                packs.changed = snap
+                owner.clear()
+                owner.update(owner_snap)
+                changed = {}
+                stats["strip merges undone (they shut rooms in)"] += 1
+                doors = surgery.open_doors(level, owner, names, below) if kinds & {"unreachable",
+                                                                                   "doorless"} else 0
             if not changed and not doors:
                 continue
             if len(rids) >= MAZE_MIN_ROOMS and len(foot) >= MIN_AREA and any(
