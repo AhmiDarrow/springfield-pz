@@ -492,6 +492,10 @@ def furnish_room(plan: Plan, name: str, sqs: set, dice: Dice, free, tag):
         "armory": (MIL_LOCKER, LOCKER_F),
         "gym": (LOCKER_F, LOCKER_F),
     }.get(name, (WALL_SHELF, BOX))
+    if name.endswith("storage") or name in ("lockerroom", "policelocker", "armory", "janitor"):
+        # a stock room is lined with shelving and boxes, not three pieces whatever its size:
+        # the kit again for every 30 squares of room, as vanilla's back rooms
+        kit = kit * max(1, min(4, len(sqs) // 30))
     step = max(1, len(spots) // (len(kit) + 1))
     for k, piece in enumerate(kit):
         i = (k + 1) * step
