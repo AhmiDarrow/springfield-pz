@@ -170,7 +170,8 @@ def main(argv: list[str] | None = None, root: Path | None = None) -> int:
     root = Path(root) if root else Path(__file__).resolve().parents[1]  # root= is for tests
     mod = target(args.mod_root, args.check)
 
-    if not mod.is_dir() or not (mod / "mod.info").is_file():
+    # Build 42 keeps mod.info in 42/ (common/ beside it); older builds at the root
+    if not mod.is_dir() or not any((mod / sub / "mod.info").is_file() for sub in ("", "42")):
         print(f"REFUSED: {mod} is not the mod folder (missing folder or mod.info)")
         return 2
     if not args.check and not args.force and os.name == "nt" and pz_running():

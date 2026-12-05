@@ -82,6 +82,12 @@ def main() -> int:
         bare.mkdir()
         code, _ = run("--mod-root", str(bare), root=proj)
         assert code == 2 and not any(bare.iterdir()), code
+        # Build 42 layout: mod.info in 42/ is a mod folder (--check reports drift, exit 1)
+        b42 = tmp / "b42"
+        (b42 / "42").mkdir(parents=True)
+        (b42 / "42" / "mod.info").write_bytes(b"name=Springfield\r\n")
+        code, _ = run("--mod-root", str(b42), "--check", root=proj)
+        assert code == 1, code
 
         mod = tmp / "mod"
         mod.mkdir()
