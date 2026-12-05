@@ -2,7 +2,6 @@
 -- Drives the zombies marked modData.sgfLegend and the three Legend
 -- animal types. Server side (also runs in single player). It only
 -- touches Legends, only near players, and runs a few times a second.
--- Lineup Legends that are frozen (Ctrl+Shift+U) are left alone.
 if isClient() then return end
 if SpringfieldLegendBehaviors and SpringfieldLegendBehaviors.wired then return end
 SpringfieldLegendBehaviors = SpringfieldLegendBehaviors or {}
@@ -78,11 +77,6 @@ end
 local function night()
     local h = getGameTime():getHour()
     return h >= 21 or h < 5
-end
-
-local function lineupFrozen(md)
-    if md == nil or md.sgfLineup ~= true then return false end
-    return ModData.getOrCreate("SgfLineup").unfrozen ~= true
 end
 
 -- A player in god mode (an admin's own, or a bus rider's protection) is left alone.
@@ -268,7 +262,7 @@ Z.Ratman = function(zed, s, p, d, t)
         for other, ostate in pairs(zeds) do
             if other ~= zed and ostate.title == "Ratman" and not ostate.fleeUntil
                 and not other:isDead() and math.floor(other:getZ()) == math.floor(zed:getZ())
-                and not lineupFrozen(other:getModData()) and other:DistTo(zed) < 12 then
+                and other:DistTo(zed) < 12 then
                 hunt(other, p)
             end
         end
@@ -346,8 +340,7 @@ end
 -- howls, then charges the nearest person.
 A.Howler = function(animal, s, p, d, t)
     local beh = animal:getBehavior()
-    -- Lineup Howlers act as if it is night so their charge can be inspected.
-    if not night() and animal:getModData().sgfLineup ~= true then
+    if not night() then
         s.stage = nil
         if p and d < 12 and t - (s.fleeAt or 0) > 5000 then
             s.fleeAt = t
@@ -454,7 +447,6 @@ local function migrateGowrow(zed, md)
     if not dress or not dress.spawnLegendAnimal or zed:isDead() or not zed:getCurrentSquare() then return end
     local animal = dress.spawnLegendAnimal(math.floor(zed:getX()), math.floor(zed:getY()), math.floor(zed:getZ()), "Gowrow")
     if not animal then return end
-    animal:getModData().sgfLineup = md.sgfLineup
     if md.sgfHpInit then
         local fraction = math.min(1, zed:getHealth() / B.HEALTH.Gowrow)
         animal:setHealth(animal:getHealth() * fraction)
@@ -497,7 +489,7 @@ local function stepZombies(plist, t)
         local md = zed:hasModData() and zed:getModData() or nil
         if zed:isDead() or zed:getCurrentSquare() == nil or md == nil or md.sgfLegend ~= s.title then
             zeds[zed] = nil
-        elseif not lineupFrozen(md) then
+        else
             local p, d = nearestPlayer(zed, ACTIVE_DIST, plist)
             local dmg = B.DAMAGE[s.title]
             if dmg and dmg[1] > 0 then
@@ -518,8 +510,7 @@ local function stepAnimals(plist, t)
         elseif a:getCurrentSquare() == nil then
             animals[a] = nil
         else
-            local md = a:getModData()
-            if not lineupFrozen(md) then
+            do
                 local p, d = nearestPlayer(a, ACTIVE_DIST, plist)
                 local okP, errP = pcall(animalPool, a, s)
                 if not okP then warnOnce("pool:" .. s.title, s.title .. " health pool error: " .. tostring(errP)) end
@@ -596,7 +587,6 @@ local function awardKill(obj, title)
     if p == nil then return end
     local perk = perkFor(p)
     addXp(p, perk, amount)
-    print(TAG .. title .. " killed: " .. amount .. " xp to " .. tostring(perk))
     local text = getText and getText("IGUI_SGF_LegendXP", title, amount)
     if not text or text == "" or text:find("IGUI_SGF_LegendXP", 1, true) then text = title .. " +" .. amount .. " xp" end
     pcall(function() HaloTextHelper.addGoodText(p, text) end)
@@ -621,16 +611,3 @@ function B.animalDied(a, title)
     end
 end
 
--- For the lineup diagnostic key.
-function B.describe(obj)
-    local s = zeds[obj] or animals[obj]
-    if s == nil then return "not tracked" end
-    local parts = {}
-    for k, v in pairs(s) do
-        if type(v) ~= "table" then parts[#parts + 1] = tostring(k) .. "=" .. tostring(v) end
-    end
-    table.sort(parts)
-    return table.concat(parts, " ")
-end
-
-print(TAG .. "LegendBehaviors ready")

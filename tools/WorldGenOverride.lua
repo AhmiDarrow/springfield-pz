@@ -88,5 +88,6 @@ end
 local gone = {}
 for name in pairs(missing) do gone[#gone + 1] = name end
 table.sort(gone)
-print("[SpringfieldMO] WorldGenOverride: random trails off, " .. count .. " biomes for the map's biome maps"
-    .. (#gone > 0 and ("; the game has no " .. table.concat(gone, ", ")) or ""))
+if #gone > 0 then
+    print("[SpringfieldMO] WorldGenOverride: the game has no biome " .. table.concat(gone, ", "))
+end

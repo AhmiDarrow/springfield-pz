@@ -71,7 +71,7 @@ def test_override_on_the_games_tables(game):
     assert len(list(g.worldgen.roads)) == 0
     ours = {k: v for k, v in g.worldgen.biomes_map.items() if str(k).startswith("sgf_")}
     assert set(ours) == {f"sgf_{grey}." for grey in GREYS}
-    assert "8 biomes" in printed(game) and "the game has no" not in printed(game)   # every feature named is the game's
+    assert "the game has no" not in printed(game)   # every feature named is the game's; no log line otherwise
     dark = g.worldgen.features.GROUND.dark_grass
     same = game.eval("rawequal")                         # two handles on one Lua table are not == in Python
     shares = {}
@@ -120,7 +120,7 @@ def test_noblend_marks_chunks_of_this_world():
     c = lua.eval("chunk(true, { false, true, false, false })")
     lua.globals().onLoad(c)
     assert c.full is False and list(c.done.values()) == [True, True, True, True]
-    assert "blending and tree thinning off" in printed(lua)
+    assert printed(lua) == ""                           # no console line when all goes well
 
 
 def test_noblend_leaves_other_worlds_alone():

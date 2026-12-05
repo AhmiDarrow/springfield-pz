@@ -21,8 +21,6 @@ local function place()
     local uw = ItemBodyLocation.UNDERWEAR_BOTTOM
     local idx = uw and group:indexOf(uw) or -1
     if idx >= 0 then group:moveLocationToIndex(loc, idx) end
-    print(TAG .. "body location " .. LOCATION .. " in Human group at index "
-        .. tostring(group:indexOf(loc)) .. " (located=" .. tostring(group:getLocation(loc) ~= nil) .. ")")
 end
 
 Events.OnGameBoot.Add(function()

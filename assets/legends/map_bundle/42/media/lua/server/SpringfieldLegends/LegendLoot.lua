@@ -141,4 +141,3 @@ function L.dropBeside(animal, title)
     if not ok then warnOnce("aloot", "animal Legend loot failed: " .. tostring(err)) end
 end
 
-print(TAG .. "LegendLoot ready")

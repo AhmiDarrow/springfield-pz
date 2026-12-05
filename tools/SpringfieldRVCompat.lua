@@ -37,7 +37,6 @@ end
 local function patchGlobals()
 	if type(CheckIfInRV) == "function" and CheckIfInRV ~= inRVRooms then
 		CheckIfInRV = inRVRooms
-		print("[Springfield] RV Interior: in-RV check limited to its room cells")
 	end
 end
 
