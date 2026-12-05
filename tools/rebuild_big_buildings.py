@@ -85,7 +85,7 @@ MANY_ROOMS = 20           # 20 to 39 rooms: a honeycomb when they average up to 
 MAX_ROOM_AREA = 40        # 8 to 19 rooms: only when they average up to 40 squares
 MIN_ROOMS = 8           # a vanilla warehouse has a hall, an office and a rest room
 MIN_AREA = 400          # squares on the level
-BAY = 64                # the hall is split into rooms of at most BAY x BAY squares
+BAY = 24                # the hall is split into rooms of at most BAY x BAY squares
 CAVE_FLOORS = ("cave_sgf_",)
 MIN_STORE_SHARE = 0.55  # of the level's room squares
 NEVER = ("sgf_", "elevator", "foodcourt", "departmentstore", "church", "classroom", "hospital",
@@ -127,19 +127,19 @@ BED_Y = ("furniture_bedding_01_9", "furniture_bedding_01_8")       # two squares
 # of the front wing (None: one of the plan module's office wings); rooms: walled
 # rooms on the floor (name, w, h); stock: a store's stockroom.
 PURPOSES = {
-    "distribution": dict(hall="warehouse", dock="loggingwarehouse", style="racks", fill=0.3, block=None,
+    "distribution": dict(hall="warehouse", dock="loggingwarehouse", style="racks", fill=0.3, block=("office", "office", "meeting", "breakroom", "bathroom", "bathroom", "janitor"),
                          rooms=(("janitor", 4, 4),)),
-    "autoparts": dict(hall="carsupply", dock=None, style="racks", fill=0.32, block=None),
-    "food": dict(hall="producestorage", dock="grocerystorage", style="racks", fill=0.28, block=None,
+    "autoparts": dict(hall="carsupply", dock=None, style="racks", fill=0.32, block=("office", "office", "meeting", "breakroom", "bathroom", "bathroom", "janitor")),
+    "food": dict(hall="producestorage", dock="grocerystorage", style="racks", fill=0.28, block=("office", "office", "meeting", "breakroom", "bathroom", "bathroom", "janitor"),
                  rooms=(("grocerystorage", 9, 7),)),
     "electronics": dict(hall="radiofactory", dock="radioshipping", style="machines", fill=0.5,
                         block=("office", "electronicsstorage", "bathroom", "bathroom", "breakroom")),
-    "factory": dict(hall="factory", dock="factorystorage", style="machines", fill=0.5, block=None,
+    "factory": dict(hall="factory", dock="factorystorage", style="machines", fill=0.5, block=("office", "office", "meeting", "breakroom", "bathroom", "bathroom", "janitor"),
                     rooms=(("garagestorage", 8, 6),)),
-    "cabinet": dict(hall="cabinetfactory", dock="cabinetshipping", style="machines", fill=0.45, block=None),
-    "outdoor": dict(hall="outdoorsupply_storage", dock=None, style="racks", fill=0.3, block=None),
-    "clothing": dict(hall="clothingstorage", dock=None, style="racks", fill=0.28, block=None),
-    "department": dict(hall="departmentstorage", dock=None, style="racks", fill=0.28, block=None),
+    "cabinet": dict(hall="cabinetfactory", dock="cabinetshipping", style="machines", fill=0.45, block=("office", "office", "meeting", "breakroom", "bathroom", "bathroom", "janitor")),
+    "outdoor": dict(hall="outdoorsupply_storage", dock=None, style="racks", fill=0.3, block=("office", "office", "meeting", "breakroom", "bathroom", "bathroom", "janitor")),
+    "clothing": dict(hall="clothingstorage", dock=None, style="racks", fill=0.28, block=("office", "office", "meeting", "breakroom", "bathroom", "bathroom", "janitor")),
+    "department": dict(hall="departmentstorage", dock=None, style="racks", fill=0.28, block=("office", "office", "meeting", "breakroom", "bathroom", "bathroom", "janitor")),
     "selfstorage": dict(hall="hall", dock=None, style="units", fill=0.25, block=("office", "bathroom")),
     "vacant": dict(hall="vacated", dock=None, style="vacant", fill=0.0, block=("vacated", "bathroom", "bathroom")),
     "bigbox": dict(hall="generalstore", dock=None, style="aisles", fill=0.55, block=("office", "bathroom"),

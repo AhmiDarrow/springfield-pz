@@ -43,7 +43,7 @@ import hashlib
 
 SIDES = ("N", "S", "W", "E")
 OPP = {"N": "S", "S": "N", "W": "E", "E": "W"}
-BAY = 64
+BAY = 24                # a vanilla warehouse room is at most ~600 squares
 BODY = 8                       # a square of the body lies inside an 8 x 8 block of the footprint
 
 # ------------------------------------------------------------------ sprites
@@ -620,11 +620,9 @@ def rack_rows(plan, dice, area: set, free, reserved, door_near, fill, kind="rack
         return 0
     x0, y0, x1, y1 = bbox(area)
     horizontal = (x1 - x0) >= (y1 - y0)
-    if dice.roll(tag, "flip") < 0.2:
-        horizontal = not horizontal
-    aisle = dice.between(3, 4, tag, "aisle")
+    aisle = 4
     period = aisle + 1
-    cross = dice.between(16, 26, tag, "cross")
+    cross = 20                                       # the same plan in every bay: rows line up
     margin = 2
     placed = 0
     rows = range(y0 + margin, y1 - margin + 1, period) if horizontal else range(x0 + margin, x1 - margin + 1, period)
@@ -842,9 +840,16 @@ def plan_level(F, stairs, purpose, spec, seed, z, free, edge_kind, door_near, st
         names = list(spec.get("block") or dice.pick(WING_SETS, "wingset"))
         if spec.get("block") is None and not big:
             names = names[:4]
-        wing_info = wing(plan, dice, usable, box, front, entrance, names,
-                         lobby=spec.get("lobby", True) and style != "military",
-                         corridor=big and style != "military")
+        wing_info = None
+        for side in [front] + [s2 for s2 in SIDES if s2 != front]:
+            # the front offices, on the front wall, else the first wall long enough
+            got = wing(plan, dice, usable, box, side, entrance if side == front else None, names,
+                       lobby=spec.get("lobby", True) and style != "military",
+                       corridor=big and style != "military")
+            if got:
+                wing_info = got
+                break
+        wing_info = wing_info or set()
     # rooms the purpose walls off on its floor
     extra = []
     for k, (name, w, h) in enumerate(spec.get("rooms", ())):
@@ -900,7 +905,7 @@ def plan_level(F, stairs, purpose, spec, seed, z, free, edge_kind, door_near, st
     main = (open_floor & body) - reserved
     fill = spec["fill"] * (0.85 + 0.3 * dice.roll("fill"))
     if style == "racks":
-        rack_rows(plan, dice, main, free, reserved, door_near, fill)
+        rack_rows(plan, dice, main, free, reserved, door_near, 1.0)     # whole rows, as vanilla: no gaps
     elif style == "machines":
         machine_lines(plan, dice, main, free, reserved, door_near, fill)
     elif style == "aisles":
