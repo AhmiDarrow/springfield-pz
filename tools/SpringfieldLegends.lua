@@ -37,6 +37,8 @@ local function legendsOn()
     return option:getValue() ~= false
 end
 
+SpringfieldLegends.legendsOn = legendsOn
+
 local function store()
     return ModData.getOrCreate("SgfLegends")
 end
