@@ -77,6 +77,9 @@ SKIP = 0xFFFFFFFF
 HONEY = {"warehouse", "storage", "armystorage", "laundry", "janitor", "garage", "office", "bathroom",
          "hall", "bedroom", "kitchen", "livingroom"}
 STORE_LIKE = {"warehouse", "storage", "armystorage"}
+RETAIL_ENDS = ("store", "shop")
+RETAIL = {"grocery", "pharmacy", "liquorstore", "bakery", "restaurant", "restaurantdining", "bar", "cafe",
+          "gasstore", "furniturestore", "carsupply", "bank", "dinerbackroom", "pizzawhirled", "spiffo"}
 HONEY_ROOMS = 40          # 40 rooms or more: a honeycomb when they average up to 200 squares
 MANY_ROOMS = 20           # 20 to 39 rooms: a honeycomb when they average up to 100 squares
 MAX_ROOM_AREA = 40        # 8 to 19 rooms: only when they average up to 40 squares
@@ -770,7 +773,19 @@ def plan_cell(job):
             elif len(rids) >= MAZE_MIN_ROOMS and len(foot) >= MIN_AREA:
                 found = bs.check_level(get, foot, owner, names, props, below)
                 kinds = {k for k, _d in found}
-                if kinds & {"maze", "patchwork"} and not any(n.startswith(bs.HAND_BUILT) for n in names_all):
+                total_a = sum(area.values()) or 1
+                store_share = sum(a for n, a in area.items() if n in STORE_LIKE) / total_a
+                retail_share = sum(a for n, a in area.items() if n.endswith(RETAIL_ENDS) or n in RETAIL) / total_a
+                if not kinds & {"maze", "patchwork"} or any(n.startswith(bs.HAND_BUILT) for n in names_all):
+                    pass
+                elif store_share >= MIN_STORE_SHARE:
+                    # a warehouse KnoxMap cut up: racking and a front office, as the honeycombs get
+                    purpose, hall_name, why, seed = choose(ox, oy, z, foot, area, osm)
+                    spec = None
+                    why = "maze warehouse" if "maze" in kinds else "patchwork warehouse"
+                elif retail_share >= 0.4:
+                    stats["skipped: shops (big sales floors, not a maze of rooms)"] += 1
+                else:
                     seed = seed_for("sgf-maze", ox, oy, b, z)
                     church = area.get("church", 0) >= 0.3 * sum(area.values())
                     purpose = "church" if church else "rooms"
