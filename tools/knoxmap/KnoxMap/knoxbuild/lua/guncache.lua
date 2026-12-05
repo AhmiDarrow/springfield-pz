@@ -83,9 +83,6 @@ local function onFillContainer(_roomName, _containerType, container)
         container:AddItem(item)
     end
     filled[box.id] = true
-    print("KnoxMap: left a rifle in " .. tostring(box.id) ..
-          " (" .. tostring(box.kind) .. ") at " ..
-          tostring(square:getX()) .. "," .. tostring(square:getY()))
 end
 
 -- The fallback list, for a map file written before the items were recorded
