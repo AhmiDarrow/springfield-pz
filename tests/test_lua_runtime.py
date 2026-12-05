@@ -57,6 +57,7 @@ function getLotDirectories()
 end
 
 function ZombRand(n) return 0 end
+function instanceof(o, cls) return type(o) == "table" or type(o) == "userdata" end
 
 _printed = {}
 function print(...)
