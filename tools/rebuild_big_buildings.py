@@ -731,6 +731,7 @@ def plan_cell(job):
     packs = Packs(folder)
     rooms = header["rooms"]
     replace, added, report = set(), collections.defaultdict(list), []
+    touched_levels = []          # (level, owner, names, get, below) for the final door pass
     stats = collections.Counter()
     honey = {(b, z): (rids, area) for b, z, rids, area in candidates(header)}
     for b, ids in enumerate(header["buildings"]):
@@ -776,8 +777,15 @@ def plan_cell(job):
                 total_a = sum(area.values()) or 1
                 store_share = sum(a for n, a in area.items() if n in STORE_LIKE) / total_a
                 retail_share = sum(a for n, a in area.items() if n.endswith(RETAIL_ENDS) or n in RETAIL) / total_a
+                hall_pieces = [a for n, a in area.items() if n.startswith(bs.HALLS)]
+                hall_rooms = [sum(w * h for _x, _y, w, h in rooms[i]["rects"]) for i in rids
+                              if rooms[i]["name"].startswith(bs.HALLS)]
+                planned = (hall_rooms and max(hall_rooms) >= 0.8 * sum(hall_rooms)
+                           and sum(hall_rooms) >= 0.12 * total_a)
                 if not kinds & {"maze", "patchwork"} or any(n.startswith(bs.HAND_BUILT) for n in names_all):
                     pass
+                elif planned:
+                    stats["skipped: already a corridor plan"] += 1
                 elif store_share >= MIN_STORE_SHARE:
                     # a warehouse KnoxMap cut up: racking and a front office, as the honeycombs get
                     purpose, hall_name, why, seed = choose(ox, oy, z, foot, area, osm)
@@ -802,6 +810,12 @@ def plan_cell(job):
                     return sum(1 for c in foot for t in level.tiles(*c) if "container" in props.get(t, {}))
                 before = count()
                 made, pieces = rebuild_level(level, purpose, seed, hall_name, spec, landings & foot)
+                own2, nm2 = {}, {}
+                for k2, (name2, sqs2) in enumerate(made):
+                    nm2[k2] = name2
+                    for c2 in sqs2:
+                        own2[c2] = k2
+                touched_levels.append((level, own2, nm2, get, below, foot))
                 after = count()
                 replace.update(rids)
                 for name, sqs in made:
@@ -861,6 +875,7 @@ def plan_cell(job):
                                    squares=len(foot), rooms=[len(rids), len(made)]))
                 continue
             stats["levels repaired"] += 1
+            touched_levels.append((level, owner, names, get, below, foot))
             stats["strip rooms shared out"] += sum(1 for _i, sqs in changed.items() if not sqs)
             stats["narrow wings made halls"] += sum(1 for i, sqs in changed.items() if sqs and names[i] == "hall")
             stats["doors put in"] += doors
@@ -874,6 +889,12 @@ def plan_cell(job):
                                squares=len(foot), rooms=[len(rids), len(rids) - sum(1 for s in changed.values()
                                                                                     if not s)],
                                doors=doors))
+    # the final door pass: a later level's or building's edit can shut a room an earlier
+    # check passed (shared walls between buildings), so every touched level is checked again
+    for level, own, nm, get, below, foot in touched_levels:
+        fs = bs.check_level(get, foot, own, nm, props, below)
+        if any(k in ("doorless", "unreachable") for k, _d in fs):
+            stats["doors put in (final pass)"] += surgery.open_doors(level, own, nm, below)
     if not stats["levels rebuilt"] and not stats["levels repaired"]:
         return stem, None, report, stats
     shards = collections.defaultdict(dict)
