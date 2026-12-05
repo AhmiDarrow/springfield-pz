@@ -454,6 +454,17 @@ class Level:
                 self.setv(x, y, keep)
         return stairs
 
+    def has_floor(self, x, y) -> bool:
+        """A floor as tools/fix_room_floors.py sees one (solidfloor), or stairs."""
+        for t in self.tiles(x, y):
+            if t.startswith("fixtures_stairs"):
+                return True
+            base, _, index = t.rpartition("_")
+            plain = f"{base}_{int(index)}" if base and index.isdigit() else t
+            if "solidfloor" in self.props.get(t, {}) or "solidfloor" in self.props.get(plain, {}):
+                return True
+        return False
+
     def is_door(self, t) -> bool:
         q = self.props.get(t, {})
         return t.startswith("fixtures_doors") or any(
@@ -813,9 +824,13 @@ def rebuild_level(level: Level, purpose: str, seed: int, hall_name: str | None):
     # A hall bigger than a bay is split into rooms on a world-aligned grid (no walls):
     # the game keeps a room's squares, lights and zombie budget per room, and a
     # 400 x 400 single room is far past anything vanilla ships.
+    # Squares without a real floor (a dug face of rock floor in a basement) get rooms
+    # of their own, so a floored room never takes them in: tools/fix_room_floors.py
+    # would lay a floor over the rock.
     bays = collections.defaultdict(set)
     for x, y in main:
-        bays[((level.ox * CELL + x) // BAY, (level.oy * CELL + y) // BAY)].add((x, y))
+        bare = not level.has_floor(x, y)
+        bays[(bare, (level.ox * CELL + x) // BAY, (level.oy * CELL + y) // BAY)].add((x, y))
     for key in sorted(bays):
         new_rooms.append((hall_name or spec["hall"], bays[key]))
     return [(n, s) for n, s in new_rooms if s], pieces
