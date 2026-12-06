@@ -5,13 +5,37 @@
 Everything since the public release.
 
 ### Buildings
-- **Big buildings rebuilt to make sense.** The generator used to cut big buildings into
-  hundreds of tiny rooms joined by winding one-square passages. More than 4,500 floors
-  (offices, schools, hospitals, warehouses, factories, churches, the police station) now
-  have real layouts: a lobby by the entrance, corridors with rooms on both sides, cross
-  corridors to the stairs, and bathrooms, break rooms and storerooms where you'd expect them.
-- **Warehouses and distribution centres** are open floors with rows of racking, aisles and
-  a front office, instead of a honeycomb of closets.
+- **Big buildings laid out the way vanilla lays them out.** The generator used to cut big
+  buildings into hundreds of tiny rooms joined by winding one-square passages. More than
+  4,500 floors now have real layouts, built from the rooms and furniture of vanilla's own
+  buildings (the room names, loot tables and furniture sets of Muldraugh, West Point and
+  Louisville), not just open floors with shelves.
+- **Factories** have a walled front office block (reception, offices, a meeting room, break
+  room, rest rooms, locker room, security), one big production hall fitted out like vanilla's
+  own factory floors, and the support rooms round its walls in their own sizes: a metal shop,
+  welding booths, a paint shop, a QC lab, a tool crib, machinery and parts stores. Electronics
+  plants and cabinet works get their own mix.
+- **Warehouses and distribution centres** keep their racked floors, now with vanilla's front
+  of house: the office block, a loading dock with staging lanes of loaded pallets, a caged
+  store and cold rooms along the walls. Food warehouses are produce stores, cold rooms and
+  freezers of mixed sizes on walkways.
+- **Big-box stores** have one layout: checkouts and a customer service desk by the doors, rest
+  rooms, the manager's office and a break room beside them, the pharmacy in a front corner,
+  a racetrack aisle, then departments of their own sizes (clothing, shoes, electronics, toys,
+  housewares, hardware, garden), each once and stocked like the vanilla shop, the grocery
+  block across the back with its coolers on the back wall, and the stockroom and receiving
+  dock behind.
+- **Upper floors and basements** are offices, meeting rooms, records and store rooms on
+  corridors, never racking. The few giant floors (KnoxMap blocks 300 squares across) are
+  offices along the front and walled offices, meeting rooms, records and store rooms of mixed
+  sizes behind, instead of thousands of closets.
+- Building purposes come from OpenStreetMap where it knows them, then from where the building
+  stands: downtown is offices, department stores and shops; the industrial belts are
+  factories, works and warehouses.
+- **The Springfield Underground** (the business park in the old limestone mine under
+  Kearney Street) is laid out like the real one: tenant warehouses, offices and cold storage
+  in blocks along wide truck lanes, hung lamps over the lanes, its cave floor, rubble and
+  work lamps left as they were. It was a honeycomb of more than 600 rooms on two levels.
 - **The police station at Chestnut Expressway and Jefferson** is no longer a spiral of
   73 tiny rooms. It has a lobby, offices, holding cells, a locker room, an armory and evidence storage.
 - **Sliver buildings removed.** 352 free-standing buildings only 2-3 squares wide and dozens
@@ -23,12 +47,19 @@ Everything since the public release.
 - Thin strip rooms down the side of shops are merged into the rooms beside them.
 - Shops and malls keep their sales floors.
 
+### Performance
+- **Stutter under the Springfield Underground fixed at the source.** Each of its two levels
+  held 314 rooms, 5,100 containers and 400 lights in one building. It now has about 150
+  rooms, under 1,000 containers and two thirds of the lights a level.
+- Giant floors that the generator made as honeycombs of offices are laid out as offices, meeting rooms and records rooms of mixed sizes, instead of thousands of closets.
+- Repeated vanilla furniture sets bring their lamps once per room, not once per copy.
+
 ### Loot
 - Furniture and containers fit the room: racking in warehouses, desks and filing cabinets
   in offices, lockers in locker rooms and police rooms, beds and medicine cabinets in clinics,
   fridges only in kitchens, break rooms and grocery back rooms. Stock rooms are lined with
   shelving that scales with the room.
-- Rebuilt floors have about a fifth of their old container count. The old honeycombs
+- Rebuilt floors have about a quarter of their old container count (5.4 million down to 1.4 million). The old honeycombs
   had a shelf in every closet, so they were far richer than any vanilla building.
 - A hidden gun cache no longer prints its location to the console.
 
