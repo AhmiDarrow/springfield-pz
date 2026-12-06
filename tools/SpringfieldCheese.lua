@@ -210,9 +210,14 @@ local function bunkerLoaded(x, y)
   return getCell():getGridSquare(x, y, -2) ~= nil
 end
 
-local function spawnHorde()
+local spawnHorde
+spawnHorde = function()
   local data = ModData.getOrCreate("SpringfieldBunkerHorde")
-  if data.done then return end  -- a world from before the blocks keeps what it got
+  if data.done then
+    -- the horde is placed for good: no need to wake every game minute any more
+    if Events.EveryOneMinute.Remove then Events.EveryOneMinute.Remove(spawnHorde) end
+    return
+  end  -- a world from before the blocks keeps what it got
   data.blocks = data.blocks or {}
   local outfits = { "ArmyCamoGreen", "ArmyCamoDesert", "ArmyServiceUniform" }
   local left = false
