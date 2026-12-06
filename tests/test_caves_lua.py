@@ -81,3 +81,35 @@ def test_ignores_rooms_that_are_not_caves():
     L = run()
     L.execute("function room:getName() return 'kitchen' end; handler(room)")
     assert L.eval("#spawned") == 0
+
+
+def test_gowrow_in_the_caverns_is_rare_and_capped():
+    L = run()
+    L.execute("""
+        SpringfieldLegends = { legendsOn = function() return true end }
+        gowrows, bones = 0, 0
+        SpringfieldLegendsDress = { spawnLegendAnimal = function() gowrows = gowrows + 1; return {} end }
+        addBloodSplat = function() end
+        ZombRand = function(n) if n == 100 then return 0 end return n - 1 end   -- every chance roll wins
+        local def = room:getRoomDef()
+        for i = 1, 5 do
+            local x = 100 + i * 20
+            local d = { getX = function() return x end, getY = def.getY, getZ = def.getZ,
+                        getX2 = function() return x + 10 end, getY2 = def.getY2, getName = def.getName }
+            local r = { getName = room.getName, getRoomDef = function() return d end, getSquares = room.getSquares }
+            handler(r)
+        end
+    """)
+    assert L.eval("gowrows") == 2                 # at most twice a save
+
+
+def test_no_gowrow_with_legends_off():
+    L = run()
+    L.execute("""
+        SpringfieldLegends = { legendsOn = function() return false end }
+        gowrows = 0
+        SpringfieldLegendsDress = { spawnLegendAnimal = function() gowrows = gowrows + 1; return {} end }
+        ZombRand = function(n) return 0 end
+        handler(room)
+    """)
+    assert L.eval("gowrows") == 0

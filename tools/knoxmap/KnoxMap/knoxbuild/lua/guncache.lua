@@ -61,6 +61,7 @@ local function boxFor(x, y)
 end
 
 local function onFillContainer(_roomName, _containerType, container)
+    if container == nil or not instanceof(container, "ItemContainer") then return end  -- B42 also fires this with a loot-table picker
     if #KnoxMapGunCache.boxes == 0 then return end
     local square = squareOf(container)
     if not square then return end
@@ -83,9 +84,6 @@ local function onFillContainer(_roomName, _containerType, container)
         container:AddItem(item)
     end
     filled[box.id] = true
-    print("KnoxMap: left a rifle in " .. tostring(box.id) ..
-          " (" .. tostring(box.kind) .. ") at " ..
-          tostring(square:getX()) .. "," .. tostring(square:getY()))
 end
 
 -- The fallback list, for a map file written before the items were recorded

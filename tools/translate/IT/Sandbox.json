@@ -1,0 +1,7 @@
+{
+    "Sandbox_SpringfieldMO": "Springfield",
+    "Sandbox_SpringfieldMO_LocalLegends": "Leggende locali",
+    "Sandbox_SpringfieldMO_LegendHours": "Avvistamenti di leggende: ore di distanza",
+    "Sandbox_SpringfieldMO_LegendHours_tooltip": "Circa quante ore di gioco passano tra un incontro con una leggenda e l'altro per un giocatore all'aperto. Ogni leggenda resta nel suo territorio (le grotte e i torrenti per il Gowrow, i boschi a nord per l'Howler, le colline a ovest per lo Snawfus e il Blue Man, Jordan Creek in centro per i Ratmen) e si fa vedere lì alla sua ora; più spesso ne trovi solo un segno. Mai due volte in meno di metà di questo tempo. Più basso significa più spesso. 0 lascia solo i luoghi fissi.",
+    "Sandbox_SpringfieldMO_LocalLegends_tooltip": "Le cose su cui il News-Leader scherzava nel luglio 1993. Attivo di default. Disattivato, nessuna delle otto compare: Subject, Graft, Gowrow, Howler, the Kept, Snawfus, the Blue Man, Ratman. Le tute protettive e i camici da laboratorio sono comunque morti normali nel bunker."
+}

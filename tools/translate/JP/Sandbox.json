@@ -1,0 +1,7 @@
+{
+    "Sandbox_SpringfieldMO": "Springfield",
+    "Sandbox_SpringfieldMO_LocalLegends": "地元の伝説",
+    "Sandbox_SpringfieldMO_LegendHours": "伝説の出現：間隔（時間）",
+    "Sandbox_SpringfieldMO_LegendHours_tooltip": "屋外にいるプレイヤーが伝説に遭遇するまでのおおよそのゲーム内時間。伝説はそれぞれ縄張りにとどまり（Gowrow は洞窟と小川、Howler は北の森、Snawfus と Blue Man は西の丘、Ratmen はダウンタウンの Jordan Creek）、そこで自分の時刻に姿を見せる。たいていは痕跡しか見つからない。この時間の半分以内に二度現れることはない。低いほど頻繁。0 だと固定の場所のみ。",
+    "Sandbox_SpringfieldMO_LocalLegends_tooltip": "1993年7月に News-Leader が冗談のネタにしていたもの。デフォルトでオン。オフにすると8体のどれも現れない：Subject、Graft、Gowrow、Howler、the Kept、Snawfus、the Blue Man、Ratman。防護服や白衣は、どちらにせよバンカーではただの死者だ。"
+}

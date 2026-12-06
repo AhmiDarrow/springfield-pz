@@ -27,6 +27,16 @@ local SIGNS = {
   ["54265:50842"] = "signs_sgf_01_19",
 }
 
+-- x -> y -> sign, so a loaded square is a number lookup, not a new "x:y" string
+-- (LoadGridsquare runs for every square the game loads: millions in a session).
+local BY_X = {}
+for key, name in pairs(SIGNS) do
+  local x, y = key:match("^(%d+):(%d+)$")
+  x, y = tonumber(x), tonumber(y)
+  BY_X[x] = BY_X[x] or {}
+  BY_X[x][y] = name
+end
+
 local function already(sq, name)
   local objs = sq:getObjects()
   for i = 0, objs:size() - 1 do
@@ -37,8 +47,9 @@ local function already(sq, name)
 end
 
 local function onSquare(sq)
-  if sq:getZ() ~= 0 then return end
-  local name = SIGNS[sq:getX() .. ":" .. sq:getY()]
+  local col = BY_X[sq:getX()]
+  if not col or sq:getZ() ~= 0 then return end
+  local name = col[sq:getY()]
   if not name or already(sq, name) then return end
   if sq:getModData().sgfSign == name then return end
   sq:AddTileObject(IsoObject.new(sq, name))

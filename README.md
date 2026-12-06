@@ -11,7 +11,7 @@ Mod id `SpringfieldMO`. Map folder `Springfield, Missouri`. In-game title `Sprin
 - Springfield Underground (the Kearney Street cheese warehouse and the bunker under it) and the cave links.
 - Landmark signs, shop posters, and the Batterfield Mall signs.
 - July 1993 News-Leader issues, fliers, and paper maps for the city, the towns, and the caverns.
-- Local Legends. Sandbox options `SpringfieldMO.LocalLegends` and `SpringfieldMO.LegendHours` (game hours between sightings, default 24, 0 is off). Plates and models are in `assets/legends/`.
+- Local Legends. Sandbox options `SpringfieldMO.LocalLegends` and `SpringfieldMO.LegendHours` (about how many game hours apart a player outdoors meets a legend or, more often, a sign of one, each in its home range; default 24, 0 leaves only the fixed sites). Caves are filled on dedicated servers too, through `SpringfieldRoomSeen.lua`. Plates and models are in `assets/legends/`.
 
 The map does not paste into Knox Country. `map.info` has no `lots=` line. The northwest of the map sits clear of vanilla Kentucky.
 
@@ -28,6 +28,8 @@ This repository is the source, the tools, and the art. The compiled lot files ar
 3. Start a new game on **Springfield, Missouri** or one of the town regions. A save from before the last map-data change still has the old chunks.
 
 Any change to map data needs a new world.
+
+Translated into every language Build 42 ships (29 folders, STREW included): sandbox options, map and paper names, legend notes and signs, items, recipes, and tooltips. Place names, legend names, and the News-Leader stay in English. Newspaper article bodies are English in every language. Fixes are welcome in `tools/translate/<LANG>/` and `assets/legends/map_bundle/common/media/lua/shared/Translate/<LANG>/`. `tests/test_translations.py` checks each one against EN.
 
 ## Work on it
 

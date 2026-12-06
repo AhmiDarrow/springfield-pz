@@ -204,28 +204,36 @@ def test_field_is_uniform_smooth_and_deterministic():
     assert (zd.field(X[:50, :50], Y[:50, :50]) == u[:50, :50]).all()       # the same whatever the window
 
 
+def expected_cdf(kind, region="rosewood"):
+    """The country (far from the city and the towns) uses Rosewood's shares for town kinds."""
+    return zd.REGION_CDF[zd.REGION_NAMES.index(region), K[kind]]
+
+
 def test_levels_continue_across_cell_edges():
     kinds = np.full((32, 32), K["residential"], np.uint8)
     a = zd.levels_for(kinds, (10, 10))
     b = zd.levels_for(kinds, (11, 10))
     X, Y = np.meshgrid(np.arange(320, 384), np.arange(320, 352))
     u = zd.field(X, Y)
-    want = (u[..., None] >= zd.CDF[K["residential"]]).sum(-1)
+    want = (u[..., None] >= expected_cdf("residential")).sum(-1)
     assert (np.hstack([a, b]) == want).all()
 
 
 @pytest.mark.parametrize("kind", ["residential", "downtown", "road", "open", "school", "military"])
 def test_levels_have_vanilla_shares(kind):
-    """Over a big area of one kind the shares at each level are vanilla's."""
+    """Over a big area of one kind the shares at each level are vanilla's (in the country,
+    town kinds take Rosewood's; the special places and the wild take all of Kentucky's)."""
     kinds = np.full((32, 32), K[kind], np.uint8)
     hist = np.zeros(zd.MAX_LEVEL + 1)
     for cx in range(40):
         for cy in range(40):
             hist += np.bincount(zd.levels_for(kinds, (cx, cy)).ravel(), minlength=zd.MAX_LEVEL + 1)
     share = hist / hist.sum()
-    v = np.zeros(zd.MAX_LEVEL + 1)
-    v[:len(zd.VANILLA[kind])] = zd.VANILLA[kind]
-    v /= v.sum()
+    v = np.diff(np.concatenate([[0.0], expected_cdf(kind)]))
+    if kind in ("open", "school", "military"):
+        w = np.zeros(zd.MAX_LEVEL + 1)
+        w[:len(zd.VANILLA[kind])] = zd.VANILLA[kind]
+        assert np.allclose(v, w / w.sum())
     mean, vmean = (share * np.arange(11)).sum(), (v * np.arange(11)).sum()
     assert abs(mean - vmean) < 0.12 + 0.05 * vmean, (mean, vmean)
     assert np.abs(share - v).max() < 0.06
@@ -298,37 +306,83 @@ def test_lake_resort_records_its_rects():
         Path("x/output/restamp/lake_resort_density.json")
 
 
-def test_game_folder_refused(tmp_path):
+def test_game_folder_refused(tmp_path, monkeypatch):
+    monkeypatch.setenv("SPRINGFIELD_REBUILD", "1")   # strict mode, with or without metro_region.json
     with pytest.raises(SystemExit, match="REFUSED"):
         zd.run(Path(r"C:\Program Files (x86)\Steam\steamapps\common\ProjectZomboid\media\maps\Muldraugh, KY"),
                tmp_path / "state", tmp_path / "backup", 1, True, False)
 
 
-def test_springfield_city_density_keeps_neighboring_towns_at_vanilla(monkeypatch):
-    def sample(kind, x, y):
-        kinds = np.full((zd.CHUNKS, zd.CHUNKS), zd.KINDS.index(kind), dtype=np.uint8)
-        return zd.levels_for(kinds, (x // zd.CELL, y // zd.CELL))
+def _mean(kind, x, y, cells=3):
+    """Mean level of one kind over cells x cells lot cells centred on live tile (x, y)."""
+    kinds = np.full((zd.CHUNKS, zd.CHUNKS), zd.KINDS.index(kind), dtype=np.uint8)
+    c0x, c0y = x // zd.CELL - cells // 2, y // zd.CELL - cells // 2
+    return float(np.mean([zd.levels_for(kinds, (c0x + i, c0y + j)) for i in range(cells) for j in range(cells)]))
 
-    downtown = sample("downtown", 51728, 47579)
-    mall = sample("mall", 53820, 52556)
-    water = sample("water", 51728, 47579)
-    towns = [(45007, 58018), (51854, 65916), (59812, 68257), (35234, 57755),
-             (72922, 57150), (67111, 40578), (39456, 37115)]
-    before = [sample("strip", *town) for town in towns]
-    monkeypatch.setattr(zd, "CITY_LOW", np.zeros_like(zd.CITY_LOW))
-    monkeypatch.setattr(zd, "CITY_HIGH", np.zeros_like(zd.CITY_HIGH))
 
-    assert downtown.min() >= 8 and downtown.mean() > sample("downtown", 51728, 47579).mean()
-    assert mall.min() >= 9 and mall.max() <= zd.MAX_LEVEL
-    assert np.array_equal(water, sample("water", 51728, 47579))
-    for town, levels in zip(towns, before):
-        assert np.array_equal(levels, sample("strip", *town))
+def _vmean(region, kind):
+    v = np.diff(np.concatenate([[0.0], zd.REGION_CDF[zd.REGION_NAMES.index(region), K[kind]]]))
+    return float((v * np.arange(zd.MAX_LEVEL + 1)).sum())
+
+
+def test_springfield_is_on_par_with_vanilla_towns():
+    """Downtown is vanilla Louisville's busy core, the city's middle West Point, the
+    bigger satellite towns Muldraugh and the smallest Rosewood: busiest in the middle,
+    quieter as the towns get smaller (Joe, 2026-12-05: counts were far too high)."""
+    cx, cy = zd.CITY_CENTER
+    core = _mean("residential", cx, cy)
+    mid = _mean("residential", cx + int(0.62 * zd.CITY_RADII[0]), cy)
+    towns = {t.key: t for t in zd.lots_target.towns()}
+    def centre(t):
+        x0, y0, x1, y1 = t.box
+        return (x0 + x1) // 2, (y0 + y1) // 2
+    nixa = _mean("residential", *centre(towns["nixa"]))
+    willard = _mean("residential", *centre(towns["willard"]))
+    assert abs(core - _vmean("louisville_core", "residential")) < 0.25, core
+    assert abs(mid - _vmean("west_point", "residential")) < 0.25, mid
+    assert abs(nixa - _vmean("muldraugh", "residential")) < 0.25, nixa
+    assert abs(willard - _vmean("rosewood", "residential")) < 0.25, willard
+    assert core > mid and nixa > willard
+    # Downtown is the busiest place, at vanilla Louisville downtown's level, not above it.
+    down = _mean("downtown", cx, cy)
+    assert abs(down - 2.533) < 0.3 and down > core, down
+    # Nothing near the old boost (downtown 8..10, every city street 4..8).
+    for kind in ("downtown", "strip", "residential", "road", "industrial"):
+        assert _mean(kind, cx, cy) < 3.0, kind
+
+
+def test_wild_and_special_places_keep_kentuckys_shares():
+    cx, cy = zd.CITY_CENTER
+    for kind in ("water", "forest", "open", "mall", "hospital", "prison"):
+        kinds = np.full((zd.CHUNKS, zd.CHUNKS), K[kind], np.uint8)
+        a = zd.levels_for(kinds, (cx // zd.CELL, cy // zd.CELL))
+        X, Y = np.meshgrid((cx // zd.CELL) * 32 + np.arange(32), (cy // zd.CELL) * 32 + np.arange(32))
+        u = zd.field(X, Y, zd.WILD_OCTAVES, zd.SALT ^ 0x3C3C_0F0F_7777_1111) if kind in zd.WILD_KINDS else zd.field(X, Y)
+        assert (a == (u[..., None] >= zd.CDF[K[kind]]).sum(-1)).all(), kind
+
+
+def test_region_weights_sum_to_one():
+    xs, ys = np.meshgrid(np.linspace(30000, 78000, 60), np.linspace(33000, 72000, 60))
+    w = zd.region_weights(xs, ys)
+    assert np.allclose(w.sum(0), 1) and (w >= -1e-12).all()
+
+
+def test_lake_sites_keep_their_bytes(tmp_path):
+    lots = tmp_path / "lots"
+    site = zd.site_boxes()[0]
+    ck = (site[0] // zd.CELL, site[1] // zd.CELL)
+    town_cell(lots, ck, tail=bytes([4]) * 1024)
+    assert zd.main(run_args(tmp_path, lots, "--write")) == 0
+    g = zd.tail_grid((lots / f"{ck[0]}_{ck[1]}.lotheader").read_bytes()[-1024:])
+    bx, by = ck[0] * zd.CELL, ck[1] * zd.CELL
+    cx0, cy0 = max(0, (site[0] - bx) // zd.CHUNK), max(0, (site[1] - by) // zd.CHUNK)
+    assert (g[cy0:, cx0:] >= 4).all()
 
 
 # ---------------------------------------------------------------- the city test window (read only)
 
 @pytest.mark.skipif(not CITY.exists(), reason="no city test window")
-def test_city_window_plan_is_denser(tmp_path):
+def test_city_window_plan_is_vanilla_busy(tmp_path):
     cells = [c for c in zd.list_cells(CITY) if 180 <= c[0] <= 185 and 193 <= c[1] <= 198]
     rep = zd.run(CITY, tmp_path / "state", tmp_path / "backup", 1, False, False, tmp_path / "none.json",
                  tmp_path / "none.json", tmp_path / "none", cells)
@@ -337,5 +391,5 @@ def test_city_window_plan_is_denser(tmp_path):
     n = sum(rep["kinds"][k]["chunks"] for k in town)
     after = sum(rep["kinds"][k]["chunks"] * rep["kinds"][k]["mean_after"] for k in town) / n
     want = sum(rep["kinds"][k]["chunks"] * rep["kinds"][k]["mean_vanilla"] for k in town) / n
-    assert after > want, (after, want)
-    assert rep["kinds"]["open"]["mean_after"] <= 4
+    assert after < 2.6, (after, want)             # at most vanilla Louisville's busiest
+    assert rep["kinds"]["open"]["mean_after"] <= 1

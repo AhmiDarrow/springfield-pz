@@ -109,8 +109,6 @@ local function wrap()
 			params:setMinYCell(REGION_CELL_Y)
 			params:setMaxXCell(REGION_CELL_X)
 			params:setMaxYCell(REGION_CELL_Y)
-			print("[KnoxMap] Springfield world gen bounds " .. REGION_CELL_X .. "," .. REGION_CELL_Y
-				.. " (lot cells set the far edges)")
 		end
 	end
 end

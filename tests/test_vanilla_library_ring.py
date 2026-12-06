@@ -22,6 +22,10 @@ def test_ring_past_the_curb():
 
 
 def test_a_design_with_a_ghost_room_is_left_out():
+    import pytest
+    import polish_house_lots as P
+    if not P.TILES.is_file():   # the game's tile definitions: set SPRINGFIELD_TILEDEFS off Windows
+        pytest.skip(f"tile definitions not found at {P.TILES}")
     import vanilla_houses as VH
     floor, wall = "floors_interior_tilesandwood_01_45", "walls_exterior_house_01_0"
     sq = [[x, y, 0, 0, [floor] + ([wall] if x == 0 else [])] for x in range(4) for y in range(4)]

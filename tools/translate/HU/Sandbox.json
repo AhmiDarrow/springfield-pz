@@ -1,0 +1,7 @@
+{
+    "Sandbox_SpringfieldMO": "Springfield",
+    "Sandbox_SpringfieldMO_LocalLegends": "Helyi legendák",
+    "Sandbox_SpringfieldMO_LegendHours": "Legendaészlelések: órák köztük",
+    "Sandbox_SpringfieldMO_LegendHours_tooltip": "Nagyjából hány játékóra telik el két legendatalálkozás között egy szabadban lévő játékos számára. Minden legenda a saját területén marad (a barlangok és patakok a Gowrow-é, az északi erdők a Howleré, a nyugati dombok a Snawfusé és a Blue Mané, a belvárosi Jordan Creek a Ratmeneké), és ott a saját órájában mutatkozik; gyakrabban csak a nyomát találod. Ennek az időnek a felén belül soha nem kétszer. Kisebb érték gyakoribb. A 0 csak a fix helyeket hagyja meg.",
+    "Sandbox_SpringfieldMO_LocalLegends_tooltip": "Amiken a News-Leader 1993 júliusában viccelődött. Alapból bekapcsolva. Kikapcsolva a nyolc közül egy sem jelenik meg: Subject, Graft, Gowrow, Howler, the Kept, Snawfus, the Blue Man, Ratman. A védőruhák és laborköpenyek a bunkerben így is, úgy is közönséges halottak."
+}

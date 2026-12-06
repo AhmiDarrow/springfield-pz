@@ -52,14 +52,11 @@ MANIFEST = [
     ("tools/SpringfieldLegends.lua", "common/media/lua/server/KnoxMap/"),
     # The dead below: zombies in the caves, one fill per room per save.
     ("tools/SpringfieldCaves.lua", "common/media/lua/server/KnoxMap/"),
+    ("tools/SpringfieldRoomSeen.lua", "common/media/lua/shared/KnoxMap/"),  # MP relay for the two above
     ("tools/SpringfieldSaveBuffer.lua", "common/media/lua/server/KnoxMap/"),
     ("tools/SpringfieldPrintMedia.lua", "common/media/lua/shared/KnoxMap/"),
-    ("tools/translate/EN/Print_Media.json", "common/media/lua/shared/Translate/EN/"),
-    ("tools/translate/EN/Print_Text.json", "common/media/lua/shared/Translate/EN/"),
     # make_paper_art.py: photos, fliers, nameplate, lab form for the print media
     ("assets/papers/ship/*.png", "common/media/textures/printMedia/Springfield/"),
-    ("tools/translate/EN/Sandbox.json", "common/media/lua/shared/Translate/EN/"),
-    ("tools/translate/EN/Sandbox.json", "42/media/lua/shared/Translate/EN/"),  # present in the built mod
     ("tools/scripts/SpringfieldMaps.txt", "42/media/scripts/"),
     ("tools/sandbox-options.txt", "42/media/sandbox-options.txt"),
     ("tools/savebuffer/SpringfieldSave.jar", "42/media/java/SpringfieldSave.jar"),
@@ -79,6 +76,14 @@ MANIFEST = [
     ("tools/WorldGenOverride.lua", MAP),
     ("tools/SpringfieldNoBlend.lua", "common/media/lua/shared/KnoxMap/"),
 ]
+
+# Every language the game ships. tools/translate/<LANG>/*.json goes to common; Sandbox also to 42
+# (present in the built mod). Keys missing from a language fall back to EN in game.
+LANGS = ("AR", "CA", "CH", "CN", "CS", "DA", "DE", "EN", "ES", "ES_CL", "ES_MX", "FI", "FR", "HU",
+         "ID", "IT", "JP", "KO", "NL", "NO", "PL", "PT", "PTBR", "RO", "RU", "STREW", "TH", "TR", "UA")
+for _lang in LANGS:
+    MANIFEST.append((f"tools/translate/{_lang}/*.json", f"common/media/lua/shared/Translate/{_lang}/"))
+    MANIFEST.append((f"tools/translate/{_lang}/Sandbox.json", f"42/media/lua/shared/Translate/{_lang}/"))
 
 # Generated or patched in place by other tools: never written here.
 PROTECTED = ("*.lotheader", "*.lotpack", "chunkdata_*.bin", "worldmap*.xml*",
@@ -169,7 +174,8 @@ def main(argv: list[str] | None = None, root: Path | None = None) -> int:
     root = Path(root) if root else Path(__file__).resolve().parents[1]  # root= is for tests
     mod = target(args.mod_root, args.check)
 
-    if not mod.is_dir() or not (mod / "mod.info").is_file():
+    # Build 42 keeps mod.info in 42/ (common/ beside it); older builds at the root
+    if not mod.is_dir() or not any((mod / sub / "mod.info").is_file() for sub in ("", "42")):
         print(f"REFUSED: {mod} is not the mod folder (missing folder or mod.info)")
         return 2
     if not args.check and not args.force and os.name == "nt" and pz_running():

@@ -35,6 +35,7 @@ from __future__ import annotations
 import json
 import math
 import os
+import re
 import sys
 from dataclasses import dataclass
 from pathlib import Path
@@ -213,7 +214,9 @@ def in_game_folder(path) -> bool:
         if _inside(path, root):
             return True
     s = _norm(path)
-    parts = [q.lower() for q in Path(s).parts]
+    # split on both separators: a Windows path checked on Linux (tests, a Linux box) is one
+    # "part" to PosixPath
+    parts = [q.lower() for q in re.split(r"[\\/]+", s) if q]
     # Any Steam library: ...\steamapps\workshop\... or ...\steamapps\common\ProjectZomboid\...
     for i, q in enumerate(parts[:-1]):
         if q == "steamapps" and (parts[i + 1] == "workshop"

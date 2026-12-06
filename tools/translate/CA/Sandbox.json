@@ -1,0 +1,7 @@
+{
+    "Sandbox_SpringfieldMO": "Springfield",
+    "Sandbox_SpringfieldMO_LocalLegends": "Llegendes locals",
+    "Sandbox_SpringfieldMO_LegendHours": "Aparicions de llegendes: hores entre elles",
+    "Sandbox_SpringfieldMO_LegendHours_tooltip": "Aproximadament quantes hores de joc passen entre trobades amb llegendes per a un jugador a l'aire lliure. Cada llegenda es queda al seu territori (les coves i els rierols per al Gowrow, els boscos del nord per a l'Howler, els turons de l'oest per al Snawfus i el Blue Man, Jordan Creek al centre per als Ratmen) i s'hi mostra a la seva hora; més sovint només en trobes un senyal. Mai dues vegades en menys de la meitat d'aquest temps. Més baix és més sovint. 0 deixa només els llocs fixos.",
+    "Sandbox_SpringfieldMO_LocalLegends_tooltip": "Les coses de què el News-Leader feia broma el juliol de 1993. Activat per defecte. Desactivat, no apareix cap de les vuit: Subject, Graft, Gowrow, Howler, the Kept, Snawfus, the Blue Man, Ratman. Els vestits de protecció i les bates de laboratori són morts corrents al búnquer en qualsevol cas."
+}
