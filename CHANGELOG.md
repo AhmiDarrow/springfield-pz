@@ -41,6 +41,16 @@ Everything since the public release.
 - **Sliver buildings removed.** 352 free-standing buildings only 2-3 squares wide and dozens
   long (stretched houses, lone stair towers) are gone; the ground is grass again. Real
   sheds, barns and garages stay.
+- **Every building has its walls.** A map-wide audit of building shells (`tools/building_shell.py`)
+  found 721 room edges open to the outside above ground. 439 were holes of 1-3 squares in an
+  otherwise straight wall line (walled at both ends, the level at least 70% walled, a door
+  already in it) and are closed with that building's own commonest wall of the same
+  orientation. The other 282 are left open on purpose: open barns, stables, garages, carports,
+  porches, pavilions and the few open structures (parking decks, an elevator shaft) whose
+  levels are mostly unwalled. Stair wells are never closed; nothing underground is touched, so
+  the cheese bunker, military bunker and labs chain and the caves stay as they were.
+- **85,262 doubled pieces removed:** the same roof, wall, window trim or light placed twice on one
+  square.
 - **Every room has a way in.** Rooms with no door, and upstairs flats cut off from their
   stairs, get a door to the hall or to a neighbouring room. Furniture that blocked a doorway
   makes way.

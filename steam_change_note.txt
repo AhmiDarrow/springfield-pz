@@ -10,6 +10,7 @@ BUILDINGS
 * The Springfield Underground (the business park in the old limestone mine under Kearney Street) is laid out like the real one: tenant warehouses, offices and cold storage in blocks along wide truck lanes, hung lamps over the lanes, its cave floor, rubble and work lamps left as they were. It was a honeycomb of more than 600 rooms on two levels.
 * The police station at Chestnut Expressway and Jefferson is no longer a spiral of 73 tiny rooms. It has a lobby, offices, holding cells, a locker room, an armory and evidence storage.
 * Sliver buildings removed. 352 free-standing buildings only 2-3 squares wide and dozens long (stretched houses, lone stair towers) are gone; the ground is grass again. Real sheds, barns and garages stay.
+* Every building has its walls: 439 holes of one to three squares in building walls are closed with the building's own wall; open barns, garages, carports, porches and pavilions stay open, stair wells stay open, and nothing underground is touched. 85,262 doubled pieces (the same roof, wall, trim or light twice on one square) are gone.
 * Every room has a way in. Rooms with no door, and upstairs flats cut off from their stairs, get a door to the hall or to a neighbouring room. Furniture that blocked a doorway makes way.
 
 STREETS AND LOTS
