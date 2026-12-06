@@ -12,10 +12,16 @@ BUILDINGS
 * Sliver buildings removed. 352 free-standing buildings only 2-3 squares wide and dozens long (stretched houses, lone stair towers) are gone; the ground is grass again. Real sheds, barns and garages stay.
 * Every room has a way in. Rooms with no door, and upstairs flats cut off from their stairs, get a door to the hall or to a neighbouring room. Furniture that blocked a doorway makes way.
 
+STREETS AND LOTS
+* Street furniture out of the traffic lanes: benches, bins and street lights in a lane or a driveway move to the nearest sidewalk or verge (street lights to the curb); the ones in the middle of a wide road go. Car parks keep theirs.
+* Vacant lots grown over: about 430 bare dirt lots and blank paved pads are now, four in five, grassed lots with grass, tall grass, scattered trees and bushes; the rest stay dirt or gravel with weeds.
+* Empty town land the game grows between houses and works gets more grass, trees and bushes.
+
 PERFORMANCE
 * Stutter under the Springfield Underground fixed at the source. Each of its two levels held 314 rooms, 5,100 containers and 400 lights in one building. It now has about 150 rooms, under 1,000 containers and two thirds of the lights a level.
 * Giant floors that the generator made as honeycombs of offices are laid out as offices, meeting rooms and records rooms of mixed sizes, instead of thousands of closets.
 * Repeated vanilla furniture sets bring their lamps once per room, not once per copy.
+* Lighter scripts: landmark signs check loaded squares faster, and one-off spawns stop listening once placed.
 
 LOOT
 * Furniture and containers fit the room, taken from vanilla's own rooms of the same name: racking and pallets in warehouses, workbenches and machinery on factory floors, lab benches in the QC lab, fridges and shelving in cold rooms, desks and filing cabinets in offices, lockers in locker rooms, shop shelving and fridges in store departments.

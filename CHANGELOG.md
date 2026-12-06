@@ -47,12 +47,29 @@ Everything since the public release.
 - Thin strip rooms down the side of shops are merged into the rooms beside them.
 - Shops and malls keep their sales floors.
 
+### Streets and lots
+- **Street furniture out of the traffic lanes.** Benches, bins and street lights standing on
+  or beside a lane line, or in a street or driveway, move to the nearest free sidewalk or
+  verge square within 8 (street lights to a square at the curb, with their lamp heads, never
+  back on the walk or by a door); the ones out in the middle of a wide road go. About 340
+  street lights, 370 bins and 180 benches moved; 130 lights, 160 bins and 100 benches
+  removed. Car parks keep theirs.
+- **Vacant lots grown over.** About 430 bare dirt lots and blank paved pads with nothing on
+  them (not the striped fields, tracks or car parks) are now, four in five, grassed lots with
+  vanilla's grass, tall grass, scattered trees, bushes and weeds, kept clear of the curb and
+  walls; the rest stay dirt or gravel with weeds, so not every lot looks the same.
+- The ground the game grows between houses and works (town land) gets more grass tufts,
+  trees and bushes, so empty town land no longer reads as a blank lawn.
+
 ### Performance
 - **Stutter under the Springfield Underground fixed at the source.** Each of its two levels
   held 314 rooms, 5,100 containers and 400 lights in one building. It now has about 150
   rooms, under 1,000 containers and two thirds of the lights a level.
 - Giant floors that the generator made as honeycombs of offices are laid out as offices, meeting rooms and records rooms of mixed sizes, instead of thousands of closets.
 - Repeated vanilla furniture sets bring their lamps once per room, not once per copy.
+- Lighter scripts: the landmark signs check each loaded square with a number lookup instead
+  of building a text key for every square, and the 1865 revolver and the bunker horde stop
+  listening once they are placed.
 
 ### Loot
 - Furniture and containers fit the room: racking in warehouses, desks and filing cabinets
