@@ -35,7 +35,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import polish_house_lots as p  # noqa: E402
 import street_life as sl  # noqa: E402
 
-MOVE = 5
+MOVE = 8
 SPACING = 4
 CELL = 256
 
@@ -44,7 +44,7 @@ DUMPSTER_TILES = set(sl.DUMPSTER_TILES)
 BIN_TILES = {f"trashcontainers_01_{i}" for i in range(0, 64)} - DUMPSTER_TILES
 POLES = set(sl.POLES)
 HEADS = set(sl.POLE_HEADS)
-LANE = 3            # asphalt within this of a lane line is carriageway, however wide the road
+LANE = 1            # asphalt on or beside a painted line is in a lane (wider would take car-park rows)
 SIDEWALK = {f"blends_street_01_{i}" for i in range(48, 56)}   # vanilla's sidewalk blends, not asphalt
 # where each kind may not stand: carriageway always; drives too for the small things
 KIND_DRIVE = {"bench": True, "bin": True, "streetlight": True, "dumpster": False}
@@ -62,8 +62,9 @@ def kind_of(name: str) -> str | None:
     return None
 
 
-def offsets() -> list[tuple[int, int]]:
-    out = [(dx, dy) for dx in range(-MOVE, MOVE + 1) for dy in range(-MOVE, MOVE + 1) if (dx, dy) != (0, 0)]
+def offsets(r: int = None) -> list[tuple[int, int]]:
+    r = r or MOVE
+    out = [(dx, dy) for dx in range(-r, r + 1) for dy in range(-r, r + 1) if (dx, dy) != (0, 0)]
     out.sort(key=lambda d: (max(abs(d[0]), abs(d[1])), abs(d[0]) + abs(d[1]), d))
     return out
 
@@ -135,13 +136,41 @@ def fix_cell(job: dict) -> dict:
     poles = {b for b, ks in at.items() if "streetlight" in ks}
     taken = set()
     near_road = sl.grow(G.g == sl.ROAD, 1)
+    curb = (G.fl & sl.CURB) > 0
+    # the walk behind a curb is sometimes paved with asphalt blends: off the lane, not a drive, beside a curb
+    kerbwalk = asph & ~lane & ~drive & ~curb & sl.grow(curb, 1) & (G.g != sl.ROAD) & (G.g != sl.ROOM)
+    curbside = (sl.grow(curb, 1) | (sl.grow(asph, 1) & ~asph)) & ~curb
+
+    def reason(x, y, k, own):
+        if not (sl.EDGE <= x < CELL - sl.EDGE and sl.EDGE <= y < CELL - sl.EDGE):
+            return "edge"
+        if (x, y) in taken:
+            return "taken"
+        if (asph[y, x] and not kerbwalk[y, x]) or lane[y, x]:
+            return "asphalt"
+        if G.g[y, x] in (sl.ROOM, sl.WATER, sl.NOSQ, sl.FLOOR) and not kerbwalk[y, x]:
+            return "room/water/none"
+        f = int(G.fl[y, x])
+        for nm_, bit in (("curb", sl.CURB), ("door", sl.DOORZ | sl.DOOR), ("cover", sl.COVER), ("tree", sl.TREE), ("wall", sl.WALLED)):
+            if f & bit:
+                return nm_
+        if f & sl.BUSY and (x, y) not in own:
+            return "busy"
+        if k == "streetlight":
+            if not curbside[y, x]:
+                return "not-curb"
+            if sq.get((x, y, 1)) and len(sq[(x, y, 1)]) > 1:
+                return "above"
+            if any(abs(px - x) <= SPACING and abs(py - y) <= SPACING for px, py in poles if (px, py) not in own):
+                return "pole-near"
+        return "ok"
 
     def free(x, y, k, own):
         if not (sl.EDGE <= x < CELL - sl.EDGE and sl.EDGE <= y < CELL - sl.EDGE):
             return False
         if (x, y) in taken:
             return False
-        if asph[y, x] or lane[y, x] or G.g[y, x] in (sl.ROOM, sl.WATER, sl.NOSQ, sl.FLOOR):
+        if (asph[y, x] and not kerbwalk[y, x]) or lane[y, x] or (G.g[y, x] in (sl.ROOM, sl.WATER, sl.NOSQ, sl.FLOOR) and not kerbwalk[y, x]):
             return False
         f = int(G.fl[y, x])
         if f & (sl.CURB | sl.DOORZ | sl.DOOR | sl.COVER | sl.TREE | sl.WALLED):
@@ -149,6 +178,8 @@ def fix_cell(job: dict) -> dict:
         if f & sl.BUSY and (x, y) not in own:
             return False
         if k == "streetlight":
+            if not curbside[y, x]:
+                return False      # a street light stands at the curb, never back on the walk
             if sq.get((x, y, 1)) and len(sq[(x, y, 1)]) > 1:
                 return False
             if any(abs(px - x) <= SPACING and abs(py - y) <= SPACING for px, py in poles if (px, py) not in own):
@@ -182,6 +213,12 @@ def fix_cell(job: dict) -> dict:
                         moved_tiles[(x, y, 1)] = hs
         if dest is None:
             stats["removed"][k] += 1
+            if job.get("debug"):
+                why = Counter()
+                for dx, dy in offsets(8):
+                    for x, y in comp:
+                        why[reason(x + dx, y + dy, k, own)] += 1
+                stats.setdefault("gone", []).append((k, ck[0] * CELL + comp[0][0], ck[1] * CELL + comp[0][1], dict(why)))
             continue
         dx, dy = dest
         for (x, y, z), ts in moved_tiles.items():
