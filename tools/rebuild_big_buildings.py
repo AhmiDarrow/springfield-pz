@@ -831,6 +831,10 @@ def plan_cell(job):
                            and sum(hall_rooms) >= 0.12 * total_a)
                 if not kinds & {"maze", "patchwork"} or any(n.startswith(bs.HAND_BUILT) for n in names_all):
                     pass
+                elif len(foot) >= 20000 and {"policearchive", "meetingroom"} <= set(names_all):
+                    # a giant floor this tool already laid out (offices, meeting and records
+                    # rooms on walkways): its long walks are its size, not a maze
+                    stats["skipped: a giant floor already laid out"] += 1
                 elif planned:
                     stats["skipped: already a corridor plan"] += 1
                 elif store_share >= MIN_STORE_SHARE:
