@@ -54,10 +54,11 @@ Everything since the public release.
   back on the walk or by a door); the ones out in the middle of a wide road go. About 340
   street lights, 370 bins and 180 benches moved; 130 lights, 160 bins and 100 benches
   removed. Car parks keep theirs.
-- **Vacant lots grown over.** About 430 bare dirt lots and blank paved pads with nothing on
-  them (not the striped fields, tracks or car parks) are now, four in five, grassed lots with
+- **Vacant lots grown over.** 396 bare dirt lots and blank paved pads with nothing on
+  them (not the striped fields, tracks, car parks or a building's yard) are now, 305 of them
+  (about 83,000 squares), grassed lots with
   vanilla's grass, tall grass, scattered trees, bushes and weeds, kept clear of the curb and
-  walls; the rest stay dirt or gravel with weeds, so not every lot looks the same.
+  walls; the other 91 stay dirt or gravel with weeds, so not every lot looks the same.
 - The ground the game grows between houses and works (town land) gets more grass tufts,
   trees and bushes, so empty town land no longer reads as a blank lawn.
 
@@ -67,6 +68,12 @@ Everything since the public release.
   rooms, under 1,000 containers and two thirds of the lights a level.
 - Giant floors that the generator made as honeycombs of offices are laid out as offices, meeting rooms and records rooms of mixed sizes, instead of thousands of closets.
 - Repeated vanilla furniture sets bring their lamps once per room, not once per copy.
+- **Fewer containers in the most crowded buildings.** Building floors with more than 12
+  containers per 100 squares lose the excess, spare boxes and crates first, then extra shelves,
+  counters and desks; every room keeps its last ones of a kind, bedrooms keep all their own
+  furniture, and fridges, stoves, sinks, washers, tills, displays and anything underground are
+  never touched. 13,400 floors, 219,000 containers: the map goes from 8.6 to 8.1 containers per
+  100 room squares (vanilla 7.2), with fewer loot rolls when a chunk first loads.
 - Lighter scripts: the landmark signs check each loaded square with a number lookup instead
   of building a text key for every square, and the 1865 revolver and the bunker horde stop
   listening once they are placed.

@@ -14,13 +14,14 @@ BUILDINGS
 
 STREETS AND LOTS
 * Street furniture out of the traffic lanes: benches, bins and street lights in a lane or a driveway move to the nearest sidewalk or verge (street lights to the curb); the ones in the middle of a wide road go. Car parks keep theirs.
-* Vacant lots grown over: about 430 bare dirt lots and blank paved pads are now, four in five, grassed lots with grass, tall grass, scattered trees and bushes; the rest stay dirt or gravel with weeds.
+* Vacant lots grown over: 396 bare dirt lots and blank paved pads; 305 are now grassed lots with tall grass, scattered trees and bushes, the other 91 stay dirt or gravel with weeds.
 * Empty town land the game grows between houses and works gets more grass, trees and bushes.
 
 PERFORMANCE
 * Stutter under the Springfield Underground fixed at the source. Each of its two levels held 314 rooms, 5,100 containers and 400 lights in one building. It now has about 150 rooms, under 1,000 containers and two thirds of the lights a level.
 * Giant floors that the generator made as honeycombs of offices are laid out as offices, meeting rooms and records rooms of mixed sizes, instead of thousands of closets.
 * Repeated vanilla furniture sets bring their lamps once per room, not once per copy.
+* Fewer containers in the most crowded buildings: floors over 12 containers per 100 squares lose spare boxes, crates, shelves and counters (219,000 in all); every room keeps what makes it that room, and nothing underground is touched.
 * Lighter scripts: landmark signs check loaded squares faster, and one-off spawns stop listening once placed.
 
 LOOT
