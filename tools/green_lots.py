@@ -104,9 +104,12 @@ def fix_cell(job: dict) -> dict:
             if any(t in tl for t in v[1:]):
                 lines[y, x] = True
     paved &= (G.g == sl.WALK) & ((G.fl & (sl.BUSY | sl.COVER | sl.CURB | sl.DOORZ)) == 0)
-    paved &= ~sl.grow(lines, 2) & ~sl.grow(G.room | ((G.fl & sl.WALLED) > 0), PAD_CLEAR)
+    paved &= ~sl.grow(lines, 2)
     # a pad never touches the carriageway or a drive: unpainted wide roads class as car park
     paved &= ~sl.grow(np.isin(G.g, (sl.ROAD, sl.DRIVE)) | ((G.fl & sl.CURB) > 0), 1)
+    # and serves no building: a paved run that comes within PAD_CLEAR of one is its yard or forecourt,
+    # left whole (cutting the far part off would leave a patch of grass in a plaza)
+    near_building = sl.grow(G.room | ((G.fl & sl.WALLED) > 0), PAD_CLEAR)
     lab, n = sl.label(d)
     plab, pn = sl.label(paved)
     if not n and not pn:
@@ -128,7 +131,7 @@ def fix_cell(job: dict) -> dict:
         ys, xs = np.nonzero(m)
         if src == "dirt" and furrow(m, xs, ys, size):
             continue          # a field's furrow or a dirt track, not a lot
-        if src == "pad" and (erode(erode(m)).sum() < 0.5 * size or size > MAX_PAD
+        if src == "pad" and ((m & near_building).any() or erode(erode(m)).sum() < 0.5 * size or size > MAX_PAD
                              or xs.max() - xs.min() >= 64 or ys.max() - ys.min() >= 64):
             continue          # a walk, a drive, a car park's edge or open asphalt that is road, not a pad
         k0 = np.lexsort((xs, ys))[0]
