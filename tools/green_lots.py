@@ -7,7 +7,7 @@ lots should be grass and trees". The KnoxMap build lays open land it has no use 
 construction, open ground by works) as bare dirt blends: flat brown parcels with nothing on
 them, which vanilla's towns do not have.
 
-A lot is a compact connected run (4-way; at least half its squares inside it, 6 or more across) of at least MIN_LOT level-0 squares of plain dirt ground
+A lot is a connected run (4-way; not a furrow or track, see furrow()) of at least MIN_LOT level-0 squares of plain dirt ground
 (blends_natural_01 Dirt and Dirt_Grass, with nothing on them but ground blends): no room, no
 cover, no crops, nothing standing. Per lot, a hash of its first square decides:
 * GREEN_SHARE of lots become a grassed vacant lot: vanilla's dark and medium grass blends in
@@ -36,6 +36,8 @@ import street_life as sl  # noqa: E402
 
 CELL = 256
 MIN_LOT = 30
+MIN_PAD = 100
+PAD_CLEAR = 6
 GREEN_SHARE = 0.8
 EDGE_CLEAR = 2
 DIRT = {f"blends_natural_01_{i}" for i in (*range(64, 72), *range(80, 88))}
@@ -53,6 +55,20 @@ P_WEED = 0.10
 SALT_LOT, SALT_SQ = sl.salt_of("green_lots"), sl.salt_of("green_lots_sq")
 
 
+def erode(m):
+    return m & np.roll(m, 1, 0) & np.roll(m, -1, 0) & np.roll(m, 1, 1) & np.roll(m, -1, 1)
+
+
+def furrow(m, xs, ys, size) -> bool:
+    """A furrow or track: no wider than about four squares anywhere (twice eroded, almost
+    nothing is left), long (40 squares or more end to end) and filling under 40 % of its
+    box (a diagonal or winding stripe). Measured on map_orig 2026-12-05: 134 of 502 dirt
+    runs, the striped fields; the other 368 are lots."""
+    w, h = int(xs.max() - xs.min() + 1), int(ys.max() - ys.min() + 1)
+    core2 = erode(erode(m)).sum()
+    return core2 < 0.1 * size and max(w, h) >= 40 and size < 0.4 * w * h
+
+
 def pick(lst, u):
     return lst[min(int(u * len(lst)), len(lst) - 1)]
 
@@ -62,10 +78,8 @@ def fix_cell(job: dict) -> dict:
     hp, pp = folder / f"{stem}.lotheader", folder / f"world_{stem}.lotpack"
     h = p.read_header(hp)
     names = h["names"]
-    st = {"cell": stem, "green": 0, "gravel": 0, "green_sq": 0, "gravel_sq": 0, "trees": 0, "lots": []}
+    st = {"cell": stem, "green": 0, "gravel": 0, "green_sq": 0, "gravel_sq": 0, "trees": 0, "pads": 0, "lots": []}
     dirt_ids = {i for i, n in enumerate(names) if n in DIRT}
-    if not dirt_ids:
-        return st
     sl.load_wall_sides()
     sq = p.read_pack(pp, h["lo"], h["hi"])
     version = sq.pop("__version__", None)
@@ -78,10 +92,24 @@ def fix_cell(job: dict) -> dict:
     d &= (G.fl & (sl.BUSY | sl.COVER)) == 0
     d &= G.g == sl.NAT
     d &= ~G.room
+    # pads: bare concrete or asphalt with nothing on it, no lane lines or curbs, compact (not a
+    # walk or a drive), and no building within PAD_CLEAR squares: nothing it serves
+    tl = {i for i, nm in enumerate(names) if nm.startswith("street_trafficlines")}
+    paved = np.zeros((CELL, CELL), bool)
+    lines = np.zeros((CELL, CELL), bool)
+    for (x, y, z), v in sq.items():
+        if z == 0 and len(v) > 1 and v[0] == sl.NONE:
+            paved[y, x] = True
+            if any(t in tl for t in v[1:]):
+                lines[y, x] = True
+    paved &= np.isin(G.g, (sl.WALK, sl.LOT)) & ((G.fl & (sl.BUSY | sl.COVER | sl.CURB | sl.DOORZ)) == 0)
+    paved &= ~sl.grow(lines, 2) & ~sl.grow(G.room | ((G.fl & sl.WALLED) > 0), PAD_CLEAR)
     lab, n = sl.label(d)
-    if not n:
+    plab, pn = sl.label(paved)
+    if not n and not pn:
         return st
     sizes = np.bincount(lab.ravel(), minlength=n + 1)
+    psizes = np.bincount(plab.ravel(), minlength=pn + 1)
     lookup = {nm: i for i, nm in enumerate(names)}
 
     def idx(t):
@@ -91,14 +119,14 @@ def fix_cell(job: dict) -> dict:
         return lookup[t]
     gx0, gy0 = ck[0] * CELL, ck[1] * CELL
     changed = False
-    for li in range(1, n + 1):
-        if sizes[li] < MIN_LOT:
-            continue
-        m = lab == li
+    todo = [("dirt", lab == li, int(sizes[li])) for li in range(1, n + 1) if sizes[li] >= MIN_LOT]
+    todo += [("pad", plab == li, int(psizes[li])) for li in range(1, pn + 1) if psizes[li] >= MIN_PAD]
+    for src, m, size in todo:
         ys, xs = np.nonzero(m)
-        core = m & np.roll(m, 1, 0) & np.roll(m, -1, 0) & np.roll(m, 1, 1) & np.roll(m, -1, 1)
-        if core.sum() < 0.5 * sizes[li] or min(xs.max() - xs.min(), ys.max() - ys.min()) < 6:
-            continue          # a strip (a dirt track, a field's furrow, a trail), not a lot
+        if src == "dirt" and furrow(m, xs, ys, size):
+            continue          # a field's furrow or a dirt track, not a lot
+        if src == "pad" and erode(erode(m)).sum() < 0.5 * size:
+            continue          # a walk, a drive or the edge of a car park, not a pad
         k0 = np.lexsort((xs, ys))[0]
         fx, fy = gx0 + int(xs[k0]), gy0 + int(ys[k0])
         green = sl.frac(fx, fy, SALT_LOT) < GREEN_SHARE
@@ -110,13 +138,13 @@ def fix_cell(job: dict) -> dict:
         inner[-(EDGE_CLEAR + sl.EDGE):, :] = False
         inner[:, :EDGE_CLEAR + sl.EDGE] = False
         inner[:, -(EDGE_CLEAR + sl.EDGE):] = False
-        st["lots"].append({"x": fx, "y": fy, "squares": int(sizes[li]), "kind": "green" if green else "gravel"})
+        st["lots"].append({"x": fx, "y": fy, "squares": int(size), "kind": "green" if green else "gravel"})
         if green:
             st["green"] += 1
-            st["green_sq"] += int(sizes[li])
+            st["green_sq"] += int(size)
         else:
             st["gravel"] += 1
-            st["gravel_sq"] += int(sizes[li])
+            st["gravel_sq"] += int(size)
         for x, y in zip(xs.tolist(), ys.tolist()):
             wx, wy = gx0 + x, gy0 + y
             v = sq[(x, y, 0)]
@@ -168,14 +196,14 @@ def main(argv=None) -> int:
         for st in ex.map(fix_cell, jobs, chunksize=16):
             if st.get("changed"):
                 cells += 1
-            for k in ("green", "gravel", "green_sq", "gravel_sq", "trees"):
+            for k in ("green", "gravel", "green_sq", "gravel_sq", "trees", "pads"):
                 tot[k] += st[k]
             if st["lots"]:
                 rep.append({"cell": st["cell"], "lots": st["lots"]})
     if a.report:
         Path(a.report).write_text(json.dumps(rep))
     print(f"green_lots: {cells} cells {'written' if a.write else 'to change'}; lots green {tot['green']} "
-          f"({tot['green_sq']} squares, {tot['trees']} trees), dirt/gravel {tot['gravel']} ({tot['gravel_sq']} squares)")
+          f"({tot['green_sq']} squares, {tot['trees']} trees), dirt/gravel {tot['gravel']} ({tot['gravel_sq']} squares); of them bare pads {tot['pads']}")
     return 0
 
 
