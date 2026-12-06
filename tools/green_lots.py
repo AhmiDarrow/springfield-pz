@@ -37,7 +37,8 @@ import street_life as sl  # noqa: E402
 CELL = 256
 MIN_LOT = 30
 MIN_PAD = 100
-PAD_CLEAR = 6
+MAX_PAD = 2500
+PAD_CLEAR = 12
 GREEN_SHARE = 0.8
 EDGE_CLEAR = 2
 DIRT = {f"blends_natural_01_{i}" for i in (*range(64, 72), *range(80, 88))}
@@ -92,7 +93,7 @@ def fix_cell(job: dict) -> dict:
     d &= (G.fl & (sl.BUSY | sl.COVER)) == 0
     d &= G.g == sl.NAT
     d &= ~G.room
-    # pads: bare concrete or asphalt with nothing on it, no lane lines or curbs, compact (not a
+    # pads: bare paving (not asphalt: an asphalt field is a car park serving a building) with nothing on it, no lane lines or curbs, compact (not a
     # walk or a drive), and no building within PAD_CLEAR squares: nothing it serves
     tl = {i for i, nm in enumerate(names) if nm.startswith("street_trafficlines")}
     paved = np.zeros((CELL, CELL), bool)
@@ -102,8 +103,10 @@ def fix_cell(job: dict) -> dict:
             paved[y, x] = True
             if any(t in tl for t in v[1:]):
                 lines[y, x] = True
-    paved &= np.isin(G.g, (sl.WALK, sl.LOT)) & ((G.fl & (sl.BUSY | sl.COVER | sl.CURB | sl.DOORZ)) == 0)
+    paved &= (G.g == sl.WALK) & ((G.fl & (sl.BUSY | sl.COVER | sl.CURB | sl.DOORZ)) == 0)
     paved &= ~sl.grow(lines, 2) & ~sl.grow(G.room | ((G.fl & sl.WALLED) > 0), PAD_CLEAR)
+    # a pad never touches the carriageway or a drive: unpainted wide roads class as car park
+    paved &= ~sl.grow(np.isin(G.g, (sl.ROAD, sl.DRIVE)) | ((G.fl & sl.CURB) > 0), 1)
     lab, n = sl.label(d)
     plab, pn = sl.label(paved)
     if not n and not pn:
@@ -125,8 +128,9 @@ def fix_cell(job: dict) -> dict:
         ys, xs = np.nonzero(m)
         if src == "dirt" and furrow(m, xs, ys, size):
             continue          # a field's furrow or a dirt track, not a lot
-        if src == "pad" and erode(erode(m)).sum() < 0.5 * size:
-            continue          # a walk, a drive or the edge of a car park, not a pad
+        if src == "pad" and (erode(erode(m)).sum() < 0.5 * size or size > MAX_PAD
+                             or xs.max() - xs.min() >= 64 or ys.max() - ys.min() >= 64):
+            continue          # a walk, a drive, a car park's edge or open asphalt that is road, not a pad
         k0 = np.lexsort((xs, ys))[0]
         fx, fy = gx0 + int(xs[k0]), gy0 + int(ys[k0])
         green = sl.frac(fx, fy, SALT_LOT) < GREEN_SHARE
@@ -138,7 +142,8 @@ def fix_cell(job: dict) -> dict:
         inner[-(EDGE_CLEAR + sl.EDGE):, :] = False
         inner[:, :EDGE_CLEAR + sl.EDGE] = False
         inner[:, -(EDGE_CLEAR + sl.EDGE):] = False
-        st["lots"].append({"x": fx, "y": fy, "squares": int(size), "kind": "green" if green else "gravel"})
+        st["lots"].append({"x": fx, "y": fy, "squares": int(size), "kind": "green" if green else "gravel", "src": src})
+        st["pads"] += src == "pad"
         if green:
             st["green"] += 1
             st["green_sq"] += int(size)
