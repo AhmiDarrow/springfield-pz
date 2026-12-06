@@ -25,7 +25,7 @@ worldgen.roads = {}
 -- of each band pack_ground.py sorts a chunk into (BIOME_BY_TREES); town and water banks are a guess.
 local LAND = {
     [0]   = { trees = 0.02,  grass = 0.15, bushes = 0.01 },    -- by the water: the bank
-    [115] = { trees = 0.02,  grass = 0.03, bushes = 0.002 },   -- town: lawns and verges
+    [115] = { trees = 0.04,  grass = 0.15, bushes = 0.008 },   -- town: lawns, verges and the empty lots between (was 0.02 / 0.03 / 0.002: bare, Joe 2026-12-05)
     [141] = { trees = 0.01,  grass = 0.20, bushes = 0.005 },   -- fields and open ground, under 4 % trees
     [204] = { trees = 0.065, grass = 0.30, bushes = 0.01 },    -- 4 to 9.5 %
     [153] = { trees = 0.12,  grass = 0.35, bushes = 0.02 },    -- 9.5 to 15 %
@@ -88,5 +88,6 @@ end
 local gone = {}
 for name in pairs(missing) do gone[#gone + 1] = name end
 table.sort(gone)
-print("[SpringfieldMO] WorldGenOverride: random trails off, " .. count .. " biomes for the map's biome maps"
-    .. (#gone > 0 and ("; the game has no " .. table.concat(gone, ", ")) or ""))
+if #gone > 0 then
+    print("[SpringfieldMO] WorldGenOverride: the game has no biome " .. table.concat(gone, ", "))
+end

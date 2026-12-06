@@ -63,6 +63,13 @@ The other door in this office is not.
 What is past it is not on the yard log. Cheese, and the rest of that floor.
 Le Compte is the tenant gate. Do not put this room on a map.]]
 
+-- The player's language when the Translate files have the key, else the English here.
+local function tr(key, fallback)
+  local text = getTextOrNull and getTextOrNull(key)
+  if text and text ~= "" and text ~= key then return text end
+  return fallback
+end
+
 local function addN(container, fullType, n)
   for _ = 1, n do
     container:AddItem(fullType)
@@ -108,6 +115,7 @@ local function isFridge(container)
 end
 
 local function onFill(roomName, _containerType, container)
+  if container == nil or not instanceof(container, "ItemContainer") then return end  -- B42 also fires this with a loot-table picker
   -- Room name alone is not enough. The square has to sit in a baked rectangle.
   local square = squareOf(container)
   if not square then return end
@@ -145,9 +153,9 @@ local function onFill(roomName, _containerType, container)
     local notebook = container:AddItem("Base.Notebook")
     if notebook then
       pcall(function()
-        notebook:setName("Cold Zone lease")
+        notebook:setName(tr("IGUI_SGF_LeaseNotebook", "Cold Zone lease"))
         notebook:setCustomName(true)
-        notebook:addPage(1, NOTE)
+        notebook:addPage(1, tr("IGUI_SGF_LeaseNote", NOTE))
       end)
     end
     container:AddItem("Base.Processedcheese")
@@ -163,9 +171,9 @@ local function onFill(roomName, _containerType, container)
         local notebook = container:AddItem("Base.Notebook")
         if notebook then
           pcall(function()
-            notebook:setName("yard count")
+            notebook:setName(tr("IGUI_SGF_YardNotebook", "yard count"))
             notebook:setCustomName(true)
-            notebook:addPage(1, "Counted the lease floor. The count down here is not that count. Rifles in the lockers. Cheese in the lockers. Do not write this in the office book.")
+            notebook:addPage(1, tr("IGUI_SGF_YardNote", "Counted the lease floor. The count down here is not that count. Rifles in the lockers. Cheese in the lockers. Do not write this in the office book."))
           end)
         end
       end
@@ -202,9 +210,14 @@ local function bunkerLoaded(x, y)
   return getCell():getGridSquare(x, y, -2) ~= nil
 end
 
-local function spawnHorde()
+local spawnHorde
+spawnHorde = function()
   local data = ModData.getOrCreate("SpringfieldBunkerHorde")
-  if data.done then return end  -- a world from before the blocks keeps what it got
+  if data.done then
+    -- the horde is placed for good: no need to wake every game minute any more
+    if Events.EveryOneMinute.Remove then Events.EveryOneMinute.Remove(spawnHorde) end
+    return
+  end  -- a world from before the blocks keeps what it got
   data.blocks = data.blocks or {}
   local outfits = { "ArmyCamoGreen", "ArmyCamoDesert", "ArmyServiceUniform" }
   local left = false

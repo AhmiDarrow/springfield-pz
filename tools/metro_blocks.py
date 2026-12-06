@@ -200,7 +200,20 @@ class _MemStatus(ctypes.Structure):
                 ("ullAvailExtendedVirtual", ctypes.c_ulonglong)]
 
 
+def _proc_meminfo_available() -> int:
+    """Linux: MemAvailable from /proc/meminfo, in bytes (0 when unreadable)."""
+    try:
+        for line in Path("/proc/meminfo").read_text().splitlines():
+            if line.startswith("MemAvailable:"):
+                return int(line.split()[1]) * 1024
+    except (OSError, ValueError, IndexError):
+        pass
+    return 0
+
+
 def free_bytes() -> int:
+    if not hasattr(ctypes, "windll"):
+        return _proc_meminfo_available()
     st = _MemStatus()
     st.dwLength = ctypes.sizeof(_MemStatus)
     if not ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(st)):
@@ -218,14 +231,21 @@ def cpu_busy() -> float:
     now = time.time()
     if now - _CPU["at"] < CPU_SAMPLE_S:
         return _CPU["busy"]
-    idle, kern, user = (ctypes.c_ulonglong(), ctypes.c_ulonglong(), ctypes.c_ulonglong())
-    if not ctypes.windll.kernel32.GetSystemTimes(ctypes.byref(idle), ctypes.byref(kern),
-                                                  ctypes.byref(user)):
-        return 0.0
-    total = kern.value + user.value
+    if hasattr(ctypes, "windll"):
+        idle, kern, user = (ctypes.c_ulonglong(), ctypes.c_ulonglong(), ctypes.c_ulonglong())
+        if not ctypes.windll.kernel32.GetSystemTimes(ctypes.byref(idle), ctypes.byref(kern),
+                                                      ctypes.byref(user)):
+            return 0.0
+        idle_now, total = idle.value, kern.value + user.value
+    else:                          # Linux: the first line of /proc/stat (idle + iowait idle)
+        try:
+            ticks = [int(v) for v in Path("/proc/stat").read_text().split("\n", 1)[0].split()[1:]]
+        except (OSError, ValueError):
+            return 0.0
+        idle_now, total = ticks[3] + (ticks[4] if len(ticks) > 4 else 0), sum(ticks)
     if _CPU["total"] and total > _CPU["total"]:
-        _CPU["busy"] = 1.0 - (idle.value - _CPU["idle"]) / (total - _CPU["total"])
-    _CPU.update(at=now, idle=idle.value, total=total)
+        _CPU["busy"] = 1.0 - (idle_now - _CPU["idle"]) / (total - _CPU["total"])
+    _CPU.update(at=now, idle=idle_now, total=total)
     return _CPU["busy"]
 
 

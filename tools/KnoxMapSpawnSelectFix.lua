@@ -23,7 +23,6 @@ KnoxMapSpawnSelectFixOtherPyramid = nil -- any non-Springfield pyramid (e.g. Mul
 KnoxMapSpawnSelectFixSpringfieldInList = false
 KnoxMapSpawnSelectFixSpringfieldOnly = false
 
-print("[KnoxMap] SpawnSelect fix loaded (per-selection pyramid v2)")
 
 local function isSpringfieldDir(name)
 	if name == nil or name == "" then return false end
@@ -161,9 +160,6 @@ local function applyPyramid(self, want)
 	self.mapPanel:clear()
 	if want then
 		self.mapPanel:setImagePyramid(want)
-		print("[KnoxMap] pyramid -> " .. tostring(want))
-	else
-		print("[KnoxMap] pyramid cleared (no image for this region)")
 	end
 	self.mapPanel.hasResetView = false
 	self.mapPanel.shownInitialLocation = false
@@ -187,7 +183,6 @@ local function initMapDataForItem(self, item)
 	self.mapPanel.hasResetView = false
 	self.mapPanel.shownInitialLocation = false
 	self.selectedMapIndex = nil
-	print("[KnoxMap] map data -> media/maps/" .. dir)
 end
 
 local function syncPyramidToSelection(self)

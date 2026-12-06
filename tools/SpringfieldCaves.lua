@@ -3,6 +3,9 @@
 -- were living down there, now and then one in a passage (sgf_caveleg) or in
 -- a breach cellar (sgf_breach). Each room is filled once per save
 -- (ModData "SgfCaves"). Same spawning call as SpringfieldLegends.lua.
+-- The Gowrow lives in wet caves (assets/legends/MANIFEST.md): now and then a
+-- chamber holds its leavings (blood, gnawed bones), and very rarely the
+-- Gowrow itself, at most twice a save, only with Local Legends on.
 
 if isClient() then return end
 if SpringfieldCaves and SpringfieldCaves.wired then return end
@@ -70,6 +73,32 @@ local function freeSquare(room, def)
     return nil
 end
 
+local function legendsOn()
+    return SpringfieldLegends ~= nil and SpringfieldLegends.legendsOn ~= nil and SpringfieldLegends.legendsOn()
+end
+
+local SIGN_CHANCE, GOWROW_CHANCE, GOWROW_MAX = 12, 3, 2
+
+local function gowrowSigns(room, def, data)
+    if not legendsOn() then return end
+    local roll = ZombRand(100)
+    if roll < GOWROW_CHANCE and (data.gowrows or 0) < GOWROW_MAX
+        and SpringfieldLegendsDress and SpringfieldLegendsDress.spawnLegendAnimal then
+        local sq = freeSquare(room, def)
+        if sq and SpringfieldLegendsDress.spawnLegendAnimal(sq:getX(), sq:getY(), sq:getZ(), "Gowrow") then
+            data.gowrows = (data.gowrows or 0) + 1
+            return
+        end
+    end
+    if roll < SIGN_CHANCE then
+        local sq = freeSquare(room, def)
+        if sq == nil then return end
+        for _ = 1, 3 do addBloodSplat(sq, 4) end
+        sq:AddWorldInventoryItem("Base.AnimalBone", 0.4, 0.5, 0)
+        sq:AddWorldInventoryItem("Base.AnimalBone", 0.7, 0.2, 0)
+    end
+end
+
 local function onSeeRoom(room)
     if room == nil or not springfieldLoaded() then return end
     local name = roomName(room)
@@ -81,6 +110,9 @@ local function onSeeRoom(room)
     local data = store()
     if data.done[key] then return end
     data.done[key] = true
+    if name == "sgf_cavern" then
+        pcall(function() gowrowSigns(room, def, data) end)
+    end
     if ZombRand(100) >= rule.chance then return end
     local count = rule.least + ZombRand(rule.most - rule.least + 1)
     for _ = 1, count do
@@ -96,3 +128,7 @@ local function onSeeRoom(room)
 end
 
 Events.OnSeeNewRoom.Add(onSeeRoom)
+-- Dedicated servers: the client relays the rooms it sees (SpringfieldRoomSeen.lua).
+SpringfieldRoomSeen = SpringfieldRoomSeen or { handlers = {} }
+SpringfieldRoomSeen.handlers = SpringfieldRoomSeen.handlers or {}
+SpringfieldRoomSeen.handlers["caves"] = onSeeRoom

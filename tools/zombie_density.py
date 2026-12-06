@@ -1,8 +1,9 @@
 """Set the Springfield metro's zombie density, chunk by chunk, to vanilla Kentucky's for
 each kind of place: downtown, commercial strip, industrial, residential, farmsteads,
 open farmland, forest, the roads between towns, water, and the special places (malls,
-schools, prisons, military, hospitals, motels and resorts). Springfield city
-gets higher density, with the increase tapering at the edge of the city.
+schools, prisons, military, hospitals, motels and resorts), town by town: downtown
+Springfield as vanilla Louisville's busy core, the rest of the city easing to West Point,
+the bigger satellite towns as Muldraugh and the smallest as Rosewood (REGIONS).
 
     py -3 -I tools/zombie_density.py --write              plan and write SPRINGFIELD_LOTS
     py -3 -I tools/zombie_density.py --write --lots DIR   the same on another lots folder (tests)
@@ -32,12 +33,15 @@ and quiet patches are) is mapped through each kind's distribution, so every kind
 vanilla's share of each byte, and neighbouring chunks of a kind run high or low
 together, as vanilla's do, instead of salt and pepper.
 
-Special places set by other post tools keep their intended levels: the lake sites'
-density rects (tools/lake_*.json, as add_lake_resort resolved them and recorded in
-output/restamp/lake_resort_density.json) are a floor under the vanilla value. The
-mall, schools, prisons and hospitals use their room classifications. In Springfield
-city, the strongest increase is downtown and around the mall, commercial strips,
-and hospitals. The surrounding towns still use vanilla's distributions.
+Town kinds (downtown, strip, industrial, residential, road) take the shares of the vanilla
+town their place in the metro stands for (REGIONS, measured per town box on vanilla's
+map), mixed smoothly where one gives way to the next; the special places and the wild
+keep all of Kentucky's (VANILLA). Until 2026-12-05 the city got a flat boost on top
+(downtown 8..10, every street 4..8): two to four times vanilla's busiest, which Joe
+found far too many. Special places set by other post tools keep their intended levels:
+the lake sites' density rects (tools/lake_*.json, as add_lake_resort resolved them and
+recorded in output/restamp/lake_resort_density.json) are a floor under the vanilla
+value; without that record the bytes inside each site's bounds are kept.
 
 Idempotent. The first write of a cell copies its header to the backup folder; the
 record (--state/written.json) holds each written cell's hash (header and pack). The
@@ -615,38 +619,170 @@ def field(X: np.ndarray, Y: np.ndarray, octaves=None, salt: int = SALT) -> np.nd
     return _phi(total / math.sqrt(wsum))
 
 
-# The developed part of Springfield in live city tiles. The southern edge
-# falls short of Battlefield, and the other satellite towns lie outside it.
+# ---------------------------------------------------------------- vanilla's towns, one by one
+# Springfield is set town by town to vanilla's own towns (Joe, 2026-12-05: "on par with
+# vanilla", downtown the busiest, the outer towns quieter as they get smaller). The shares
+# are measured the same way as VANILLA, on the Muldraugh, KY map's chunks inside each
+# town's box (output/metro/zombie_density/vanilla_grids.npz, chunk boxes x0, y0, x1, y1):
+# Louisville's busy core (1500..1780, 140..300), all of Louisville (1480..1800, 120..460),
+# West Point (1340..1540, 800..900), Muldraugh (1280..1500, 1080..1360) and Rosewood
+# (940..1080, 1360..1520). Kinds a town has too few chunks of fall back to VANILLA.
+# Town means (downtown, strip, industrial, residential, road chunks together): Louisville
+# core 1.84, Louisville 1.66, West Point 1.03, Muldraugh 0.95, Rosewood 0.87.
+REGIONS = {
+    "louisville_core": {
+        "downtown": [0.1032, 0.0799, 0.3911, 0.1465, 0.2312, 0.0094, 0.0108, 0.0278],  # 3603 chunks, mean 2.533
+        "strip": [0.2153, 0.1574, 0.3893, 0.1188, 0.1109, 0.0022, 0.0022, 0.0039],  # 10758, 1.788
+        "industrial": [0.1875, 0.2031, 0.2865, 0.1146, 0.2083],  # 192, 1.953
+        "residential": [0.1581, 0.1451, 0.603, 0.0532, 0.0295, 0.0019, 0.0035, 0.0057],  # 13414, 1.699
+        "road": [0.2984, 0.1697, 0.2686, 0.2379, 0.0217, 0.0016, 0.0, 0.002],  # 2446, 1.530
+    },
+    "louisville": {
+        "downtown": [0.1032, 0.0799, 0.3911, 0.1465, 0.2312, 0.0094, 0.0108, 0.0278],  # 3603, 2.533
+        "strip": [0.2748, 0.1494, 0.362, 0.1219, 0.0841, 0.0021, 0.0021, 0.0036],  # 15391, 1.624
+        "industrial": [0.1875, 0.2031, 0.2865, 0.1146, 0.2083],  # 192, 1.953
+        "residential": [0.1816, 0.1575, 0.5903, 0.0523, 0.0124, 0.0011, 0.0017, 0.0031],  # 36242, 1.582
+        "road": [0.3926, 0.1581, 0.2646, 0.1718, 0.0113, 0.0007, 0.0, 0.0009],  # 5744, 1.258
+    },
+    "west_point": {
+        "downtown": [0.1032, 0.0799, 0.3911, 0.1465, 0.2312, 0.0094, 0.0108, 0.0278],  # Louisville's
+        "strip": [0.4716, 0.1542, 0.2805, 0.0721, 0.0105, 0.0032, 0.0042, 0.0037],  # 1900, 1.041
+        "residential": [0.3889, 0.2262, 0.3536, 0.0308, 0.0005],  # 3767, 1.028
+        "road": [0.8016, 0.1007, 0.0587, 0.0215, 0.0029, 0.0059, 0.0059, 0.0029],  # 1023, 0.379
+    },
+    "muldraugh": {
+        "downtown": [0.5262, 0.1874, 0.2284, 0.057, 0.0011],  # a small town's main street: its strip
+        "strip": [0.5262, 0.1874, 0.2284, 0.057, 0.0011],  # 4510, 0.820
+        "industrial": [0.651, 0.1667, 0.1823],  # Muldraugh + Riverside, 192, 0.531
+        "residential": [0.3068, 0.2647, 0.3877, 0.0275, 0.0134],  # 2546, 1.176
+        "road": [0.7359, 0.096, 0.126, 0.0418, 0.0003],  # 3540, 0.475
+    },
+    "rosewood": {
+        "downtown": [0.5562, 0.1116, 0.2545, 0.0668, 0.0108],  # its strip
+        "strip": [0.5562, 0.1116, 0.2545, 0.0668, 0.0108],  # 2499, 0.864
+        "industrial": [0.651, 0.1667, 0.1823],  # Muldraugh + Riverside
+        "residential": [0.4444, 0.1828, 0.3728],  # 558, 0.928
+        "road": [0.8797, 0.0332, 0.0328, 0.0272, 0.003, 0.0022, 0.0069, 0.0151],  # 2320, 0.350
+    },
+}
+REGION_NAMES = tuple(REGIONS)
+
+
+def region_cdf(region: str) -> np.ndarray:
+    """[kind, level] cumulative shares for a town: its own where measured, else VANILLA's."""
+    t = CDF.copy()
+    for k, v in REGIONS[region].items():
+        s = np.zeros(MAX_LEVEL + 1)
+        s[:len(v)] = v
+        t[KINDS.index(k)] = np.cumsum(s / s.sum())
+        t[KINDS.index(k), -1] = 1.0
+    return t
+
+
+REGION_CDF = np.stack([region_cdf(r) for r in REGION_NAMES])     # [region, kind, level]
+
+# The developed part of Springfield in live city tiles (an ellipse; Battlefield is in it,
+# the satellite towns are not). Inside CITY_CORE_RADIUS the city is Louisville's busy core,
+# easing to all of Louisville by CITY_INNER_RADIUS and to West Point by CITY_MID_RADIUS;
+# from CITY_FULL_RADIUS to the edge it eases out to the country.
 CITY_CENTER = (51800, 48700)
 CITY_RADII = (7200, 8100)
+CITY_CORE_RADIUS = 0.18
+CITY_INNER_RADIUS = 0.35
+CITY_MID_RADIUS = 0.55
 CITY_FULL_RADIUS = 0.72
-CITY_DENSITY = {
-    "downtown": (8, 10), "strip": (7, 10), "industrial": (5, 9),
-    "residential": (4, 8), "road": (4, 8), "open": (1, 4), "forest": (0, 2),
-    "mall": (9, 10), "hospital": (8, 10), "school": (5, 9), "lodging": (5, 9),
-}
-CITY_LOW = np.array([CITY_DENSITY.get(kind, (0, 0))[0] for kind in KINDS])
-CITY_HIGH = np.array([CITY_DENSITY.get(kind, (0, 0))[1] for kind in KINDS])
+# The satellite towns, by size (tools/wealth.py's tiers): the bigger ones as Muldraugh,
+# the smallest as Rosewood. Town kinds out in the country (a strip on a highway) are Rosewood's.
+TOWN_REGION = {"nixa": "muldraugh", "ozark": "muldraugh", "republic": "muldraugh",
+               "rogersville": "muldraugh", "willard": "rosewood", "strafford": "rosewood",
+               "caverns": "rosewood"}
+COUNTRY_REGION = "rosewood"
+TOWN_EDGE = 600     # tiles over which a town's own region eases out to the country's
+
+
+def _smooth(t: np.ndarray) -> np.ndarray:
+    t = np.clip(t, 0, 1)
+    return t * t * (3 - 2 * t)
+
+
+def _town_boxes() -> list:
+    """[(x0, y0, x1, y1, region)] live tiles, the towns' boxes and extra boxes."""
+    try:
+        towns = lots_target.towns()
+    except Exception:
+        return []
+    out = []
+    for t in towns:
+        r = TOWN_REGION.get(t.key)
+        if r:
+            out += [(*b, r) for b in (t.box,) + tuple(t.extra)]
+    return out
+
+
+_TOWNS = None
+
+
+def town_boxes() -> list:
+    global _TOWNS
+    if _TOWNS is None:
+        _TOWNS = _town_boxes()
+    return _TOWNS
+
+
+def region_weights(wx: np.ndarray, wy: np.ndarray) -> np.ndarray:
+    """[region, ...] mixing weights (summing to 1) at live tiles (wx, wy)."""
+    w = np.zeros((len(REGION_NAMES),) + wx.shape)
+    ix = {r: i for i, r in enumerate(REGION_NAMES)}
+    # Outside the city: the country, or a town (easing out over TOWN_EDGE past its box).
+    w[ix[COUNTRY_REGION]] = 1.0
+    for x0, y0, x1, y1, r in town_boxes():
+        dx = np.maximum(np.maximum(x0 - wx, wx - x1), 0)
+        dy = np.maximum(np.maximum(y0 - wy, wy - y1), 0)
+        t = _smooth(1 - np.hypot(dx, dy) / TOWN_EDGE)
+        t = np.minimum(t, w[ix[COUNTRY_REGION]])
+        w[ix[COUNTRY_REGION]] -= t
+        w[ix[r]] += t
+    # The city: core -> Louisville -> West Point by radius, eased into the outside at its edge.
+    radius = np.hypot((wx - CITY_CENTER[0]) / CITY_RADII[0], (wy - CITY_CENTER[1]) / CITY_RADII[1])
+    core = 1 - _smooth((radius - CITY_CORE_RADIUS) / (CITY_INNER_RADIUS - CITY_CORE_RADIUS))
+    mid = _smooth((radius - CITY_INNER_RADIUS) / (CITY_MID_RADIUS - CITY_INNER_RADIUS))
+    city = 1 - _smooth((radius - CITY_FULL_RADIUS) / (1 - CITY_FULL_RADIUS))
+    inside = np.zeros_like(w)
+    inside[ix["louisville_core"]] = core
+    inside[ix["louisville"]] = (1 - core) * (1 - mid)
+    inside[ix["west_point"]] = (1 - core) * mid
+    return city * inside + (1 - city) * w
 
 
 def levels_for(kinds: np.ndarray, ck) -> np.ndarray:
-    """Density in cell ck, [cy, cx], by kind, noise and proximity to Springfield."""
+    """Density in cell ck, [cy, cx]: each chunk's kind at its noise value, through the
+    shares of the vanilla town(s) its place in the metro stands for."""
     cx = np.arange(CHUNKS)
     X, Y = np.meshgrid(ck[0] * CHUNKS + cx, ck[1] * CHUNKS + cx)
     wild = np.isin(kinds, [KINDS.index(k) for k in WILD_KINDS])
     u = field(X, Y)
     if wild.any():
         u = np.where(wild, field(X, Y, WILD_OCTAVES, SALT ^ 0x3C3C_0F0F_7777_1111), u)
-    rows = CDF[kinds.astype(np.intp)]                       # [cy, cx, level]
-    base = (u[..., None] >= rows).sum(axis=-1).clip(0, MAX_LEVEL)
-
     wx, wy = (X + 0.5) * CHUNK, (Y + 0.5) * CHUNK
-    radius = np.hypot((wx - CITY_CENTER[0]) / CITY_RADII[0], (wy - CITY_CENTER[1]) / CITY_RADII[1])
-    weight = np.clip((1 - radius) / (1 - CITY_FULL_RADIUS), 0, 1)
-    weight = weight * weight * (3 - 2 * weight)
-    low, high = CITY_LOW[kinds], CITY_HIGH[kinds]
-    floor = low + np.floor(u * (high - low + 1))
-    return (base + np.rint(weight * np.maximum(floor - base, 0))).astype(np.uint8)
+    wts = region_weights(wx, wy)                                     # [region, cy, cx]
+    ki = kinds.astype(np.intp)
+    rows = np.einsum("ryx,ryxl->yxl", wts, REGION_CDF[:, ki])        # mixed CDF per chunk
+    return (u[..., None] >= rows).sum(axis=-1).clip(0, MAX_LEVEL).astype(np.uint8)
+
+
+# The lake sites (tools/lake_*.json): without add_lake_resort's rect record, the bytes inside
+# each site's bounds are kept as a floor (the resort set them; both lie outside the city).
+def site_boxes() -> list:
+    out = []
+    for f in sorted(TOOLS.glob("lake_*.json")):
+        try:
+            d = json.loads(f.read_text(encoding="utf-8"))
+            ax, ay = d["anchor"]
+            b0, b1, b2, b3 = d["bounds"]
+            out.append((ax + b0, ay + b1, ax + b2, ay + b3))
+        except Exception:
+            continue
+    return out
 
 
 # ---------------------------------------------------------------- the lake sites' floor
@@ -725,6 +861,17 @@ def floor_for(job: dict, ck, cur: np.ndarray) -> np.ndarray:
         own = Path(job["backup"]) / cell_names(ck)[0]
         pre = header_tail(own) if own.exists() else grid_tail(cur)
         return raised_floor(pre, header_tail(Path(job["resort_base"])))
+    if job.get("keep"):
+        own = Path(job["backup"]) / cell_names(ck)[0]
+        pre = tail_grid(header_tail(own)) if own.exists() else cur
+        out = np.zeros((CHUNKS, CHUNKS), np.uint8)
+        bx, by = ck[0] * CELL, ck[1] * CELL
+        for x0, y0, x1, y1 in job["keep"]:
+            cx0, cx1 = max(0, (x0 - bx) // CHUNK), min(CHUNKS, -(-(x1 - bx) // CHUNK))
+            cy0, cy1 = max(0, (y0 - by) // CHUNK), min(CHUNKS, -(-(y1 - by) // CHUNK))
+            if cx0 < cx1 and cy0 < cy1:
+                out[cy0:cy1, cx0:cx1] = np.maximum(out[cy0:cy1, cx0:cx1], pre[cy0:cy1, cx0:cx1])
+        return out
     return np.zeros((CHUNKS, CHUNKS), np.uint8)
 
 
@@ -777,6 +924,7 @@ def jobs_for(lots: Path, backup: Path, cells: list, write: bool, resort_density:
              resort_written: Path, resort_backup: Path) -> list:
     rects = load_resort_rects(resort_density)
     resort_cells = {tuple(int(v) for v in k.split("_")) for k in load_written(resort_written)}
+    sites = site_boxes() if rects is None else []
     jobs = []
     for ck in cells:
         j = {"ck": list(ck), "lots": str(lots), "backup": str(backup), "write": write}
@@ -787,6 +935,11 @@ def jobs_for(lots: Path, backup: Path, cells: list, write: bool, resort_density:
                 j["rects"] = mine
         elif tuple(ck) in resort_cells and (Path(resort_backup) / cell_names(ck)[0]).exists():
             j["resort_base"] = str(Path(resort_backup) / cell_names(ck)[0])
+        else:
+            keep = [b for b in sites if b[0] < (ck[0] + 1) * CELL and b[2] > ck[0] * CELL
+                    and b[1] < (ck[1] + 1) * CELL and b[3] > ck[1] * CELL]
+            if keep:
+                j["keep"] = keep
         jobs.append(j)
     return jobs
 

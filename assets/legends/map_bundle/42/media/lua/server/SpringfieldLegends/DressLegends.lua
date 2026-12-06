@@ -1,5 +1,5 @@
 -- Springfield Legends: put the custom bodies on the map's Legend stand-ins.
--- SpringfieldLegends.lua (map spawner) and the inspect lineup mark zombies
+-- SpringfieldLegends.lua (the map spawner) marks zombies
 -- with modData.sgfLegend and name animals Howler / Snawfus.
 --
 -- A living IsoZombie renders from its own ItemVisuals list; the corpse is
@@ -186,10 +186,6 @@ local function dressLegend(zed, title)
     if not ok then
         warnOnce("dress:" .. title, "dressing " .. title .. " failed: " .. tostring(res))
         return "fail"
-    end
-    if res == "done" and not diagDone["ok:" .. title] then
-        diagDone["ok:" .. title] = true
-        print(TAG .. title .. " dressed: visuals=" .. describeVisuals(zed))
     end
     return res
 end
@@ -385,7 +381,7 @@ end
 
 -- Old saves / old spawns used a vanilla wild boar or buck named Howler /
 -- Snawfus (spawner stand-ins). Only those exact stand-ins are upgraded:
--- right name AND vanilla type AND breed AND (lineup-tagged or wild), so a
+-- right name AND vanilla type AND breed AND wild, so a
 -- player's farm pig that happens to be named Howler is never touched.
 local STAND_INS = {
     Howler  = { kind = "boar", breed = "largeblack" },
@@ -398,8 +394,7 @@ local function isStandIn(animal, name)
     if si == nil or animal:getAnimalType() ~= si.kind then return false end
     local breed = animal:getBreed()
     if breed == nil or breed:getName() ~= si.breed then return false end
-    local md = animal:getModData()
-    return (md and md.sgfLineup == true) or animal:isWild()
+    return animal:isWild()
 end
 
 local function upgradeAnimal(animal)
@@ -422,10 +417,7 @@ local function upgradeAnimal(animal)
     local old = animal:getModData()
     local made = SpringfieldLegendsDress.spawnLegendAnimal(math.floor(animal:getX()), math.floor(animal:getY()), math.floor(animal:getZ()), name)
     if made == nil then return end
-    local md = made:getModData()
-    md.sgfLineup = old.sgfLineup
     animal:remove()
-    print(TAG .. "replaced vanilla " .. tostring(name) .. " stand-in with " .. kind)
 end
 
 local function scanAnimals()
@@ -511,4 +503,3 @@ Events.OnClothingUpdated.Add(function(chr)
     if not ok then warnOnce("playerguard", "player Legend-body guard failed: " .. tostring(err)) end
 end)
 Events.OnGameStart.Add(function() loadedCache = nil end)
-print(TAG .. "DressLegends ready (item-visual dressing)")

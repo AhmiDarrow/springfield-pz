@@ -1,0 +1,7 @@
+{
+    "Sandbox_SpringfieldMO": "Springfield",
+    "Sandbox_SpringfieldMO_LocalLegends": "Lokalne legendy",
+    "Sandbox_SpringfieldMO_LegendHours": "Spotkania z legendami: odstęp w godzinach",
+    "Sandbox_SpringfieldMO_LegendHours_tooltip": "Mniej więcej ile godzin gry mija między spotkaniami z legendami dla gracza na zewnątrz. Każda legenda trzyma się swojego terenu (jaskinie i strumienie dla Gowrow, północne lasy dla Howlera, zachodnie wzgórza dla Snawfusa i Blue Mana, Jordan Creek w centrum dla Ratmenów) i pokazuje się tam o swojej porze; częściej znajdziesz tylko jej ślad. Nigdy dwa razy w czasie krótszym niż połowa tej wartości. Mniej znaczy częściej. 0 zostawia tylko stałe miejsca.",
+    "Sandbox_SpringfieldMO_LocalLegends_tooltip": "Rzeczy, z których News-Leader żartował w lipcu 1993. Domyślnie włączone. Wyłączone: żadna z ośmiu się nie pojawia: Subject, Graft, Gowrow, Howler, the Kept, Snawfus, the Blue Man, Ratman. Kombinezony ochronne i fartuchy laboratoryjne to w bunkrze i tak zwykli martwi."
+}

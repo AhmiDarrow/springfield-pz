@@ -1,0 +1,47 @@
+Springfield, Missouri: the big-building update
+
+BUILDINGS
+* Big buildings laid out the way vanilla lays them out. The generator used to cut big buildings into hundreds of tiny rooms joined by winding one-square passages. More than 4,500 floors now have real layouts, built from the rooms and furniture of vanilla's own buildings (the room names, loot tables and furniture sets of Muldraugh, West Point and Louisville), not just open floors with shelves.
+* Factories have a walled front office block (reception, offices, a meeting room, break room, rest rooms, locker room, security), one big production hall fitted out like vanilla's own factory floors, and the support rooms round its walls in their own sizes: a metal shop, welding booths, a paint shop, a QC lab, a tool crib, machinery and parts stores. Electronics plants and cabinet works get their own mix.
+* Warehouses and distribution centres keep their racked floors, now with vanilla's front of house: the office block, a loading dock with staging lanes of loaded pallets, a caged store and cold rooms along the walls. Food warehouses are produce stores, cold rooms and freezers of mixed sizes on walkways.
+* Big-box stores have one layout: checkouts and a customer service desk by the doors, rest rooms, the manager's office and a break room beside them, the pharmacy in a front corner, a racetrack aisle, then departments of their own sizes (clothing, shoes, electronics, toys, housewares, hardware, garden), each once and stocked like the vanilla shop, the grocery block across the back with its coolers on the back wall, and the stockroom and receiving dock behind.
+* Upper floors and basements are offices, meeting rooms, records and store rooms on corridors, never racking. The few giant floors (KnoxMap blocks 300 squares across) are offices along the front and walled offices, meeting rooms, records and store rooms of mixed sizes behind, instead of thousands of closets. 
+* Buildings take their purpose from where each stands: downtown is offices, department stores and shops; the industrial belts are factories, works and warehouses.
+* The Springfield Underground (the business park in the old limestone mine under Kearney Street) is laid out like the real one: tenant warehouses, offices and cold storage in blocks along wide truck lanes, hung lamps over the lanes, its cave floor, rubble and work lamps left as they were. It was a honeycomb of more than 600 rooms on two levels.
+* The police station at Chestnut Expressway and Jefferson is no longer a spiral of 73 tiny rooms. It has a lobby, offices, holding cells, a locker room, an armory and evidence storage.
+* Sliver buildings removed. 352 free-standing buildings only 2-3 squares wide and dozens long (stretched houses, lone stair towers) are gone; the ground is grass again. Real sheds, barns and garages stay.
+* Every building has its walls: 439 holes of one to three squares in building walls are closed with the building's own wall; open barns, garages, carports, porches and pavilions stay open, stair wells stay open, and nothing underground is touched. 85,262 doubled pieces (the same roof, wall, trim or light twice on one square) are gone.
+* Every room has a way in. Rooms with no door, and upstairs flats cut off from their stairs, get a door to the hall or to a neighbouring room. Furniture that blocked a doorway makes way.
+
+STREETS AND LOTS
+* Street furniture out of the traffic lanes: benches, bins and street lights in a lane or a driveway move to the nearest sidewalk or verge (street lights to the curb); the ones in the middle of a wide road go. Car parks keep theirs.
+* Vacant lots grown over: 396 bare dirt lots and blank paved pads; 305 are now grassed lots with tall grass, scattered trees and bushes, the other 91 stay dirt or gravel with weeds.
+* Empty town land the game grows between houses and works gets more grass, trees and bushes.
+
+PERFORMANCE
+* Stutter under the Springfield Underground fixed at the source. Each of its two levels held 314 rooms, 5,100 containers and 400 lights in one building. It now has about 150 rooms, under 1,000 containers and two thirds of the lights a level.
+* Giant floors that the generator made as honeycombs of offices are laid out as offices, meeting rooms and records rooms of mixed sizes, instead of thousands of closets.
+* Repeated vanilla furniture sets bring their lamps once per room, not once per copy.
+* Fewer containers in the most crowded buildings: floors over 12 containers per 100 squares lose spare boxes, crates, shelves and counters (219,000 in all); every room keeps what makes it that room, and nothing underground is touched.
+* Lighter scripts: landmark signs check loaded squares faster, and one-off spawns stop listening once placed.
+
+LOOT
+* Furniture and containers fit the room, taken from vanilla's own rooms of the same name: racking and pallets in warehouses, workbenches and machinery on factory floors, lab benches in the QC lab, fridges and shelving in cold rooms, desks and filing cabinets in offices, lockers in locker rooms, shop shelving and fridges in store departments.
+* Rebuilt floors have about a quarter of their old container count (the old honeycombs had a shelf in every closet): 5.4 million containers on the rebuilt floors down to 1.4 million.
+* A hidden gun cache no longer prints its location to the console.
+* Loot hooks no longer throw errors when the game hands them something that is not a container (a burst of console errors seen in testing).
+
+ZOMBIES
+* Zombie density matches vanilla: downtown Springfield is as busy as Louisville's core, the rest of the city as West Point, and the small towns as Muldraugh and Rosewood.
+
+SPRINGFIELD LEGENDS
+* Legends have home ranges. Sightings happen when one is actually in view, and signs of them (tracks, leavings) turn up in the world.
+* The Gowrow lives in the caves: its leavings in the caverns, and very rarely the beast itself, now with a proper quadruped model and bite.
+* Removed the legends lineup test tool and its Ctrl+Shift hotkeys, along with other testing leftovers (KnoxMapResetLoot) and debug console spam.
+
+MULTIPLAYER AND COMPATIBILITY
+* Caves and sealed wings now fill with loot and zombies on dedicated servers. Clients report the special rooms they see to the server.
+* RV Interior compatibility: entering an RV is cancelled safely when its interior map is missing, instead of breaking the game.
+
+TRANSLATIONS
+* Sandbox options, map and paper names, legend notes and signs, items, recipes and tooltips are now in all 29 Build 42 languages.

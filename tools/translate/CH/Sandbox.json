@@ -1,0 +1,7 @@
+{
+    "Sandbox_SpringfieldMO": "Springfield",
+    "Sandbox_SpringfieldMO_LocalLegends": "本地傳說",
+    "Sandbox_SpringfieldMO_LegendHours": "傳說出沒：間隔小時數",
+    "Sandbox_SpringfieldMO_LegendHours_tooltip": "玩家在戶外時，兩次遇到傳說之間大約相隔多少遊戲小時。每個傳說都待在自己的地盤（Gowrow 在洞穴和溪流，Howler 在北邊的樹林，Snawfus 和 Blue Man 在西邊的山丘，Ratmen 在市中心的 Jordan Creek），並在自己的時辰現身；更多時候你只會發現它留下的痕跡。不會在一半時間內出現兩次。數值越低越頻繁。0 則只保留固定地點。",
+    "Sandbox_SpringfieldMO_LocalLegends_tooltip": "1993 年 7 月 News-Leader 拿來開玩笑的那些東西。預設開啟。關閉後，這八個都不會出現：Subject、Graft、Gowrow、Howler、the Kept、Snawfus、the Blue Man、Ratman。無論如何，掩體裡的防護服和白大褂都只是普通的死者。"
+}

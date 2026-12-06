@@ -1,0 +1,7 @@
+{
+    "Sandbox_SpringfieldMO": "Springfield",
+    "Sandbox_SpringfieldMO_LocalLegends": "Místní legendy",
+    "Sandbox_SpringfieldMO_LegendHours": "Výskyt legend: hodin mezi nimi",
+    "Sandbox_SpringfieldMO_LegendHours_tooltip": "Zhruba kolik herních hodin uplyne mezi setkáními s legendami pro hráče venku. Každá legenda se drží svého území (jeskyně a potoky pro Gowrow, severní lesy pro Howlera, západní kopce pro Snawfuse a Blue Mana, Jordan Creek v centru pro Ratmeny) a ukazuje se tam ve svou hodinu; častěji najdeš jen její stopu. Nikdy dvakrát během poloviny tohoto času. Nižší znamená častěji. 0 nechá jen pevná místa.",
+    "Sandbox_SpringfieldMO_LocalLegends_tooltip": "Věci, o kterých News-Leader v červenci 1993 vtipkoval. Ve výchozím stavu zapnuto. Vypnuto: žádná z osmi se neobjeví: Subject, Graft, Gowrow, Howler, the Kept, Snawfus, the Blue Man, Ratman. Ochranné obleky a laboratorní pláště jsou v bunkru tak jako tak obyčejní mrtví."
+}

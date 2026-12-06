@@ -9,6 +9,13 @@ if SpringfieldPapers and SpringfieldPapers.wired then return end
 SpringfieldPapers = SpringfieldPapers or {}
 SpringfieldPapers.wired = true
 
+-- The player's language when the Translate files have the key, else the English here.
+local function tr(key, fallback)
+    local text = getTextOrNull and getTextOrNull(key)
+    if text and text ~= "" and text ~= key then return text end
+    return fallback
+end
+
 local function issue(id, key, name)
     return {
         id = id,
@@ -46,15 +53,15 @@ local FLIERS = {
 -- One Kentucky town-map roll becomes one of these. The Map id matches
 -- LootMaps.Init in SpringfieldLootMaps.lua.
 local MAPS = {
-    { full = "SpringfieldMO.SgfMapSpringfield", name = "Map: Springfield" },
-    { full = "SpringfieldMO.SgfMapMetro", name = "Map: Springfield Area" },
-    { full = "SpringfieldMO.SgfMapNixa", name = "Map: Nixa" },
-    { full = "SpringfieldMO.SgfMapOzark", name = "Map: Ozark" },
-    { full = "SpringfieldMO.SgfMapWillard", name = "Map: Willard" },
-    { full = "SpringfieldMO.SgfMapRepublic", name = "Map: Republic" },
-    { full = "SpringfieldMO.SgfMapStrafford", name = "Map: Strafford" },
-    { full = "SpringfieldMO.SgfMapRogersville", name = "Map: Rogersville" },
-    { full = "SpringfieldMO.SgfMapCaverns", name = "Map: Fantastic Caverns" },
+    { full = "SpringfieldMO.SgfMapSpringfield", name = "Map: Springfield", key = "IGUI_SGF_Map_Springfield" },
+    { full = "SpringfieldMO.SgfMapMetro", name = "Map: Springfield Area", key = "IGUI_SGF_Map_Metro" },
+    { full = "SpringfieldMO.SgfMapNixa", name = "Map: Nixa", key = "IGUI_SGF_Map_Nixa" },
+    { full = "SpringfieldMO.SgfMapOzark", name = "Map: Ozark", key = "IGUI_SGF_Map_Ozark" },
+    { full = "SpringfieldMO.SgfMapWillard", name = "Map: Willard", key = "IGUI_SGF_Map_Willard" },
+    { full = "SpringfieldMO.SgfMapRepublic", name = "Map: Republic", key = "IGUI_SGF_Map_Republic" },
+    { full = "SpringfieldMO.SgfMapStrafford", name = "Map: Strafford", key = "IGUI_SGF_Map_Strafford" },
+    { full = "SpringfieldMO.SgfMapRogersville", name = "Map: Rogersville", key = "IGUI_SGF_Map_Rogersville" },
+    { full = "SpringfieldMO.SgfMapCaverns", name = "Map: Fantastic Caverns", key = "IGUI_SGF_Map_Caverns" },
 }
 
 local SWAP = {
@@ -125,7 +132,7 @@ local function stamp(item, picked)
         info = picked.infoKey,
         text = picked.textKey,
     }
-    item:setName(picked.name)
+    item:setName(tr(picked.titleKey, picked.name))
     item:setCustomName(true)
 end
 
@@ -181,13 +188,14 @@ local function fill(roomName, containerType, container)
             container:Remove(item)
             local md = sheet:getModData()
             md.sgfPaper = true
-            sheet:setName(picked.name)
+            sheet:setName(tr(picked.key, picked.name))
             sheet:setCustomName(true)
         end
     end
 end
 
 local function onFill(roomName, containerType, container)
+    if container == nil or not instanceof(container, "ItemContainer") then return end  -- B42 also fires this with a loot-table picker
     if busy or not springfieldOnly() or not container then return end
     busy = true
     local ok, err = pcall(fill, roomName, containerType, container)

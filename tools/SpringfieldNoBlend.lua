@@ -12,7 +12,7 @@
 -- sides as blended. A chunk marked so is never a source and never blends itself. The flags are the
 -- blending's own and are saved with the chunk. It changes no square. Off after its first error.
 local MAP = "Springfield, Missouri"
-local on, told = true, false
+local on = true
 
 local function here()
     local world = getWorld and getWorld()
@@ -36,10 +36,6 @@ Events.LoadChunk.Add(function(chunk)
     local ok, err = pcall(function()
         if here() then
             mark(chunk)
-            if not told then
-                told = true
-                print("[SpringfieldMO] ground blending and tree thinning off in this world")
-            end
         end
     end)
     if not ok then

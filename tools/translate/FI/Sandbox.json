@@ -1,0 +1,7 @@
+{
+    "Sandbox_SpringfieldMO": "Springfield",
+    "Sandbox_SpringfieldMO_LocalLegends": "Paikalliset legendat",
+    "Sandbox_SpringfieldMO_LegendHours": "Legendahavainnot: tunteja välissä",
+    "Sandbox_SpringfieldMO_LegendHours_tooltip": "Suunnilleen kuinka monta pelituntia kuluu legendakohtaamisten välillä ulkona olevalle pelaajalle. Jokainen legenda pysyy omalla alueellaan (luolat ja purot Gowrow'lle, pohjoiset metsät Howlerille, läntiset kukkulat Snawfusille ja Blue Manille, keskustan Jordan Creek Ratmeneille) ja näyttäytyy siellä omaan aikaansa; useammin löydät vain merkin siitä. Ei koskaan kahdesti puolessa tästä ajasta. Pienempi on useammin. 0 jättää vain kiinteät paikat.",
+    "Sandbox_SpringfieldMO_LocalLegends_tooltip": "Asiat, joista News-Leader vitsaili heinäkuussa 1993. Oletuksena päällä. Pois päältä: yksikään kahdeksasta ei ilmesty: Subject, Graft, Gowrow, Howler, the Kept, Snawfus, the Blue Man, Ratman. Suojapuvut ja laboratoriotakit ovat bunkkerissa joka tapauksessa tavallisia kuolleita."
+}

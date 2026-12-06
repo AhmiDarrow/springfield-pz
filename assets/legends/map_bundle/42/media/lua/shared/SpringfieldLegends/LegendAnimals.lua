@@ -145,9 +145,6 @@ local function define()
             def.healthLossMultiplier = (src.healthLossMultiplier or 0.05) * 0.6
         end)
     SpringfieldLegendAnimals.defined = okH and okS and okG
-    print("[SpringfieldLegends] animal types: " .. SpringfieldLegendAnimals.HOWLER .. "=" .. tostring(okH)
-        .. " " .. SpringfieldLegendAnimals.SNAWFUS .. "=" .. tostring(okS)
-        .. " " .. SpringfieldLegendAnimals.GOWROW .. "=" .. tostring(okG))
     return SpringfieldLegendAnimals.defined
 end
 SpringfieldLegendAnimals.define = define
