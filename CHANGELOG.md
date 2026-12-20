@@ -1,8 +1,30 @@
 # Changelog
 
-## Unreleased: the big-building update
+## 1.1.0 - Open Doors (2026-12-20)
 
-Everything since the public release.
+Back up your saves and start a new world. Existing worlds can retain old rooms and terrain. Server hosts should update the mod before creating a new world. Tested on Project Zomboid 42.22.2. ZombieBuddy is required. Project Viewpoint is optional.
+
+### Twelve new places to explore
+
+- Eight landmark signs now lead to buildings you can enter. Four more outdoor stops have furnished interiors. The original signs remain for wayfinding.
+- Visit the orrery at Dreary University Observatory, the miniature castle at Python Castle Tours, the bird rescue at Wanders Wildlife and the orchid displays at Happy Stroll Glasshouse.
+- Explore Green Park Ranger Post, the Signal 66 radio studio, North 66 Motor Works and West 66 Malt Shop. Look for the model watchtower, studio equipment, vintage fuel pump and jukebox.
+- Stop by McDaniel Trail Lodge, Lake Bean Coffee House, Fellows Swim Club and East Pier Sailing School.
+
+### Shops and landmarks
+
+- Mass Bro Shop has a refitted showroom, camping and tackle displays, canoes and a more detailed aquarium.
+- Batterfield Mall has new storefronts, kiosks, a furnished food court and store-specific stock, from clothing racks to toy displays.
+- Added wall and ceiling details around Park Central Square and across city businesses. Replaced repeated posters with displays and props suited to each location.
+- Added matching isometric art and Viewpoint models, including 72 new pieces for the visitor buildings.
+
+### Map fixes
+
+- Closed the ceiling seam in Fantastic Caverns. Replaced grass with planks inside both Fellows Lake boathouses and cleared the tree clipping through the west window.
+- Corrected ceiling coverage in 1,253 rooms, repaired four doorways and two staircases, and fixed a bedroom spawn.
+- Repaired 93,957 invalid room references across 70 cells. Of those, 93,849 were linked to rooms and 108 were cleared.
+
+## Earlier changes - The big-building update
 
 ### Buildings
 - **Big buildings laid out the way vanilla lays them out.** The generator used to cut big

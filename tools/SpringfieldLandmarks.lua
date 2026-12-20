@@ -52,7 +52,9 @@ local function onSquare(sq)
   local name = col[sq:getY()]
   if not name or already(sq, name) then return end
   if sq:getModData().sgfSign == name then return end
-  sq:AddTileObject(IsoObject.new(sq, name))
+  local sprite = getSprite(name)
+  if not sprite or sprite:getName() ~= name then return end
+  sq:AddTileObject(IsoObject.new(getCell(), sq, sprite))
   sq:getModData().sgfSign = name
 end
 

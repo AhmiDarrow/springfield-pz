@@ -84,6 +84,10 @@ $env:SPRINGFIELD_MOD = $staging
 & py -3 -I (Join-Path $Root 'tools\sync_mod.py') --mod-root $staging
 if ($LASTEXITCODE -ne 0) { Fail "sync_mod into the stage failed ($LASTEXITCODE); the game folder is untouched" }
 
+# Keep the extended Square sheet and the cave wall textures in step with SpringfieldDisplays.lua.
+& py -3 -I (Join-Path $Root 'tools\stage_landmarks.py')
+if ($LASTEXITCODE -ne 0) { Fail "landmark packs failed in staging; the game folder is untouched" }
+
 # 3. Back up the mod's files (not maps) and the installed map.
 robocopy $WorkshopMod (Join-Path $backup 'mod') /E /XD $MapsDir /NFL /NDL /NJH /NJS /NP | Out-Null
 if ($LASTEXITCODE -ge 8) { Fail "robocopy mod backup failed ($LASTEXITCODE); the game folder is untouched" }
@@ -141,6 +145,31 @@ if ($LASTEXITCODE -ne 0) { Remove-Item -LiteralPath $new -Recurse -Force; Fail "
 if ($LASTEXITCODE -ne 0) { Remove-Item -LiteralPath $new -Recurse -Force; Fail "zone_block failed ($LASTEXITCODE); the installed map is untouched" }
 & py -3 -I (Join-Path $Root 'tools\town_stations.py') --roofs $new --write
 if ($LASTEXITCODE -ne 0) { Remove-Item -LiteralPath $new -Recurse -Force; Fail "town_stations --roofs failed ($LASTEXITCODE); the installed map is untouched" }
+# The lot tools only write to local staging. Copy back the verified changed pairs.
+$cityTool = Join-Path $Root 'tools\city_landmarks.py'
+$cityCells = & py -3 -I $cityTool --list-cells
+if ($LASTEXITCODE -ne 0) { Fail "Could not list landmark cells" }
+$cityStage = Join-Path $Root ('output\metro\city-' + [guid]::NewGuid().ToString('N'))
+New-Item -ItemType Directory -Path $cityStage | Out-Null
+foreach ($cell in $cityCells) {
+    $header = Join-Path $new "$cell.lotheader"
+    if (Test-Path -LiteralPath $header) {
+        Copy-Item -LiteralPath $header,(Join-Path $new "world_$cell.lotpack") -Destination $cityStage -ErrorAction Stop
+    }
+}
+$priorLots = $env:SPRINGFIELD_LOTS
+try {
+    $env:SPRINGFIELD_LOTS = $cityStage
+    $report = Join-Path $cityStage 'placements.json'
+    & py -3 -I $cityTool --write --report $report
+    if ($LASTEXITCODE -ne 0) { Fail "Landmark placement failed. Installed map untouched" }
+    foreach ($cell in (Get-Content -Raw -LiteralPath $report | ConvertFrom-Json).cells) {
+        Copy-Item -LiteralPath (Join-Path $cityStage "$cell.lotheader"),(Join-Path $cityStage "world_$cell.lotpack") -Destination $new -ErrorAction Stop
+    }
+} finally {
+    $env:SPRINGFIELD_LOTS = $priorLots
+}
+
 #     A gate, not a mend: no chunk that holds a roof, a storey or a cave may have an empty ground square
 #     (the game clears such a chunk's other levels: tools/whole_chunks.py). pack_ground keeps them whole.
 & py -3 -I (Join-Path $Root 'tools\whole_chunks.py') $new --jobs 6

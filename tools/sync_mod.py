@@ -67,6 +67,7 @@ MANIFEST = [
     ("tools/SpringfieldCheese.lua", "common/media/lua/server/KnoxMap/"),
     # make_springfield_signs.py deploy()
     ("tools/SpringfieldLandmarks.lua", "common/media/lua/server/KnoxMap/"),
+    ("tools/SpringfieldDisplays.lua", "common/media/lua/server/KnoxMap/"),
     # add_life.py deploy_cars
     ("tools/SpringfieldCars.lua", "common/media/lua/shared/KnoxMap/"),
     # Springfield's stops for Map to Map Bus; idle without that mod

@@ -450,10 +450,22 @@ def run_dress(path: Path):
 # was rebuilt around clothing GUIDs (2026-11-14); this file's old scenario
 # described the first design.
 
+def registered_sprites(lua):
+    lua.execute("""
+        getCell = function() return {} end
+        getSprite = sprite
+        local new = IsoObject.new
+        IsoObject.new = function(cell, sq, registered)
+            return new(sq, registered:getName())
+        end
+    """)
+
+
 def test_landmarks():
     path = TOOLS / "SpringfieldLandmarks.lua"
     assert "51732:47543" in path.read_text(encoding="utf-8")
     lua = runtime()
+    registered_sprites(lua)
     load(lua, path)
     load(lua, path)
     assert count(lua, "LoadGridsquare") == 1, count(lua, "LoadGridsquare")
@@ -466,6 +478,49 @@ def test_landmarks():
     on(other)
     assert len(other.added) == 0
     print("landmarks ok")
+
+
+def test_landmark_displays():
+    path = TOOLS / "SpringfieldDisplays.lua"
+    lua = runtime()
+    registered_sprites(lua)
+    load(lua, path)
+    load(lua, path)
+    assert count(lua, "LoadGridsquare") == 1
+    on = handler(lua, "LoadGridsquare")
+    square = lua.eval("MockSquare")
+    for x, y, z, floor, obj in [
+        (51747, 47538, 0, "floors_exterior_tilesandstone_01_4", "furniture_seating_outdoor_01_9"),
+        (54263, 52593, 0, "location_shop_mall_01_22", "location_shop_mall_01_45"),
+        (51404, 50809, 0, "location_shop_generic_01_4", "square_sgf_01_21"),
+        (51401, 50799, 0, "location_shop_generic_01_4", "camping_01_2"),
+        (45704, 38924, -3, "cave_sgf_01_1", "camping_01_6"),
+    ]:
+        sq = square(x, y, z, None, floor)
+        on(sq)
+        assert lua_list(sq.added) == [obj]
+        sq.objs[2] = None  # a player removed the display
+        on(sq)
+        assert lua_list(sq.added) == [obj]
+        changed = square(x, y, z)
+        on(changed)
+        assert not len(changed.added)
+        occupied = square(x, y, z, None, floor)
+        occupied.objs[2] = lua.table()
+        on(occupied)
+        assert not len(occupied.added)
+
+    shop = square(51406, 50805, 0, None, "location_shop_generic_01_4")
+    on(shop)
+    assert not len(shop.worldItems)
+    shop.objs[2] = lua.eval("""{
+        getSprite = function() return sprite("furniture_tables_low_01_1") end,
+        getSurfaceOffsetNoTable = function() return 15 end
+    }""")
+    on(shop)
+    on(shop)
+    assert lua_list(shop.worldItems) == ["Base.Tacklebox"]
+
 
 
 def test_models_generator():
@@ -497,6 +552,7 @@ def main() -> int:
     test_papers()
     test_cars()
     test_landmarks()
+    test_landmark_displays()
     test_models_generator()
     print("all lua runtime tests passed")
     return 0

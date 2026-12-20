@@ -231,13 +231,14 @@ def pack_pages(sprites: dict) -> list:
     return pages
 
 
-def write_pack(pages: list, path: Path) -> None:
+def write_pack(pages: list, path: Path, sheet: str | None = None) -> None:
+    sheet = sheet or SHEET
     cw, ch = CELL
     out = BytesIO()
     out.write(b"PZPK")
     out.write(struct.pack("<ii", 1, len(pages)))
     for k, (img, entries) in enumerate(pages):
-        page = SHEET if k == 0 else f"{SHEET}_page{k + 1}"
+        page = sheet if k == 0 else f"{sheet}_page{k + 1}"
         raw = page.encode("utf-8")
         out.write(struct.pack("<i", len(raw)))
         out.write(raw)
@@ -369,14 +370,14 @@ def write_models(signs: list, folder: Path) -> int:
                 rear = ((b0, v_face), (b1, v_face), (b1, 1.0), (b0, 1.0))
                 if part["face"] == "south":
                     # Read from the south: west end on the left.
-                    mesh.add_quad([(x0, y1 + eps, z0), (x1, y1 + eps, z0), (x1, y1 + eps, z1), (x0, y1 + eps, z1)], front)
+                    mesh.add_decal([(x0, y1 + eps, z0), (x1, y1 + eps, z0), (x1, y1 + eps, z1), (x0, y1 + eps, z1)], front)
                     if double:
-                        mesh.add_quad([(x1, y0 - eps, z0), (x0, y0 - eps, z0), (x0, y0 - eps, z1), (x1, y0 - eps, z1)], rear)
+                        mesh.add_decal([(x1, y0 - eps, z0), (x0, y0 - eps, z0), (x0, y0 - eps, z1), (x1, y0 - eps, z1)], rear)
                 else:
                     # Read from the east: south end on the left.
-                    mesh.add_quad([(x1 + eps, y1, z0), (x1 + eps, y0, z0), (x1 + eps, y0, z1), (x1 + eps, y1, z1)], front)
+                    mesh.add_decal([(x1 + eps, y1, z0), (x1 + eps, y0, z0), (x1 + eps, y0, z1), (x1 + eps, y1, z1)], front)
                     if double:
-                        mesh.add_quad([(x0 - eps, y0, z0), (x0 - eps, y1, z0), (x0 - eps, y1, z1), (x0 - eps, y0, z1)], rear)
+                        mesh.add_decal([(x0 - eps, y0, z0), (x0 - eps, y1, z0), (x0 - eps, y1, z1), (x0 - eps, y0, z1)], rear)
             model = f"{stem}_{j}"
             mesh.write(folder / f"{model}.obj", f"{stem}.mtl")
             lines.append(f"model.{model}={model}.obj")

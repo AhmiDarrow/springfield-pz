@@ -136,7 +136,9 @@ def lumps(cell, along: str, base, seed: int, rough: float, strata: float) -> Non
     for i in range(n):
         a0, a1 = -0.5 + i / n, -0.5 + (i + 1) / n
         t = T + rnd.uniform(-rough, rough) * 0.5
-        top = H - rnd.uniform(0, rough)
+        # Viewpoint projects the sprite alpha onto the whole wall. A jagged
+        # top cuts holes through to daylight. Keep relief in the depth only.
+        top = H
         face = rock(art.face_pixels(1 / n, top), art.shade(base, rnd.uniform(0.9, 1.08)), seed * 31 + i, strata, 1)
         if along == "y":
             cell.box(-0.5, a0, 0, -0.5 + t, a1, top, base, south=face, east=face)
@@ -332,24 +334,29 @@ def preview(sprites: dict, path: Path) -> None:
     sheet.save(path)
 
 
-def main(argv=None) -> int:
+def build_pack(target: Path):
+    """Write the pack, tile definitions and Viewpoint bindings together."""
     sprites = {name(k): draw(k) for k in SPRITES}
-    ms.SHEET = SHEET  # the pack writer names its pages after the module's sheet
     pages = ms.pack_pages(sprites)
-    if STAGE.exists():
-        shutil.rmtree(STAGE)
-    pack = STAGE / "common" / "media" / "texturepacks" / f"{PACK_NAME}.pack"
-    ms.write_pack(pages, pack)
-    total = write_tiles(STAGE / "common" / "media" / f"{PACK_NAME}.tiles")
-    staged = STAGE / "42" / "media" / "modelpacks" / MODELPACK
+    pack = target / "common" / "media" / "texturepacks" / f"{PACK_NAME}.pack"
+    ms.write_pack(pages, pack, SHEET)
+    total = write_tiles(target / "common" / "media" / f"{PACK_NAME}.tiles")
+    staged = target / "42" / "media" / "modelpacks" / MODELPACK
     models = write_models(staged)
-    if PROJECT_MODELS.exists():
-        shutil.rmtree(PROJECT_MODELS)
-    shutil.copytree(staged, PROJECT_MODELS)
     if set(ms.read_pack(pack)) != set(sprites):
         raise SystemExit("pack does not hold exactly the drawn sprites")
+    return sprites, len(pages), total, models
+
+
+def main(argv=None) -> int:
+    if STAGE.exists():
+        shutil.rmtree(STAGE)
+    sprites, page_count, total, models = build_pack(STAGE)
+    if PROJECT_MODELS.exists():
+        shutil.rmtree(PROJECT_MODELS)
+    shutil.copytree(STAGE / "42" / "media" / "modelpacks" / MODELPACK, PROJECT_MODELS)
     preview(sprites, PREVIEW)
-    print(f"{len(sprites)} sprites on {len(pages)} page(s), tiledef slots {total}, {models} models; staged in {STAGE}; preview {PREVIEW}")
+    print(f"{len(sprites)} sprites on {page_count} page(s), tiledef slots {total}, {models} models; staged in {STAGE}; preview {PREVIEW}")
     return 0
 
 

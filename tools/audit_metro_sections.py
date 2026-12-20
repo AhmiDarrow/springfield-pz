@@ -181,6 +181,13 @@ def classify(name: str) -> tuple[int, bool, bool, bool, bool]:
     if kind is None and bits and name.startswith("walls_"):
         kind = "wall"           # walls_logs_* (audit_map.kind_of drops TallHoppable walls)
     floor = am.is_floor(name)
+    if name.startswith("cave_sgf_01_"):
+        # These custom sheets are outside the vanilla property database.
+        slot = name.rsplit("_", 1)[1]
+        floor |= slot in {"0", "1", "2", "20", "21"}
+        bits |= {"3": 2, "4": 1, "5": 3, "16": 2, "17": 1, "18": 3}.get(slot, 0)
+        if bits:
+            kind = "wall"
     road = ms.is_road_tile([name])
     struct_ = kind == "wall" or name.startswith("floors_interior")
     roof = kind == "roof"

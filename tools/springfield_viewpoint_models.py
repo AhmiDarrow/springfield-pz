@@ -1,11 +1,9 @@
 # -*- coding: utf-8 -*-
 """Low-poly Viewpoint models for Springfield's landmark signs and shop posters.
 
-Viewpoint reads an OBJ as Y-up: the second number is height, and the ground
-plane is XZ. A mesh whose height was written in the third number stands on
-its side and sinks through the floor. Call sites here say (x, south, up);
-Mesh writes that as (x, up, south). Nothing is below up = 0. One unit is one
-tile.
+Viewpoint 0.1.7 on Build 42.22.2 takes (east, south, up) in the OBJ.
+The importer converts to its internal axes. A second conversion in the
+writer lays fixtures on their backs. One unit is one tile.
 
 Each sign model is built from the same boxes the sprite is drawn from
 (make_springfield_signs.sign_parts), and carries the same lettered face, so
@@ -50,10 +48,10 @@ class Mesh:
             y0, y1 = y1, y0
         if z1 < z0:
             z0, z1 = z1, z0
-        # File vertex is (east, up, south). Bottom is the up=z0 face.
+        # The first four vertices form the footprint at z0.
         vs = [
-            (x0, z0, y0), (x1, z0, y0), (x1, z0, y1), (x0, z0, y1),
-            (x0, z1, y0), (x1, z1, y0), (x1, z1, y1), (x0, z1, y1),
+            (x0, y0, z0), (x1, y0, z0), (x1, y1, z0), (x0, y1, z0),
+            (x0, y0, z1), (x1, y0, z1), (x1, y1, z1), (x0, y1, z1),
         ]
         # bottom, top, north(-south), south(+south), west(-x), east(+x)
         quads = [
@@ -69,12 +67,17 @@ class Mesh:
             self.faces.append(tuple((base + vi + 1, tbase + k + 1) for k, vi in enumerate(q)))
 
     def add_quad(self, verts, uvs) -> None:
-        """`verts` are (east, south, up). The file stores (east, up, south)."""
+        """Keep geometric facets in their original winding order."""
         base = len(self.v)
         tbase = len(self.vt)
-        self.v.extend((x, up, south) for x, south, up in verts)
+        self.v.extend(verts)
         self.vt.extend(uvs)
         self.faces.append(tuple((base + i + 1, tbase + i + 1) for i in range(4)))
+
+    def add_decal(self, verts, uvs) -> None:
+        """A picture supplied bottom-left first needs its outward face visible."""
+        self.add_quad(verts, uvs)
+        self.faces[-1] = self.faces[-1][::-1]
 
     def tris(self) -> int:
         return sum(len(f) - 2 for f in self.faces)
@@ -137,10 +140,10 @@ def mesh_sign(index: int) -> tuple[Mesh, Image.Image]:
         eps = 0.004
         uv = ((0.0, v_face), (1.0, v_face), (1.0, 1.0), (0.0, 1.0))
         # South side, read from the south: west end on the left.
-        mesh.add_quad([(x0 + i, y1 + eps, z0 + i), (x1 - i, y1 + eps, z0 + i),
+        mesh.add_decal([(x0 + i, y1 + eps, z0 + i), (x1 - i, y1 + eps, z0 + i),
                        (x1 - i, y1 + eps, z1 - i), (x0 + i, y1 + eps, z1 - i)], uv)
         # North side, read from the north: east end on the left.
-        mesh.add_quad([(x1 - i, y0 - eps, z0 + i), (x0 + i, y0 - eps, z0 + i),
+        mesh.add_decal([(x1 - i, y0 - eps, z0 + i), (x0 + i, y0 - eps, z0 + i),
                        (x0 + i, y0 - eps, z1 - i), (x1 - i, y0 - eps, z1 - i)], uv)
     return mesh, tex
 
@@ -157,13 +160,13 @@ def mesh_poster(role: str, facing: str) -> tuple[Mesh, Image.Image]:
         x0, x1 = -0.5, -0.5 + depth
         mesh.add_box(x0, -half, z0, x1, half, z1, *rects[0])
         # Seen from the east: the south end is on the left.
-        mesh.add_quad([(x1 + eps, half - i, z0 + i), (x1 + eps, -half + i, z0 + i),
+        mesh.add_decal([(x1 + eps, half - i, z0 + i), (x1 + eps, -half + i, z0 + i),
                        (x1 + eps, -half + i, z1 - i), (x1 + eps, half - i, z1 - i)], uv)
     else:
         y0, y1 = -0.5, -0.5 + depth
         mesh.add_box(-half, y0, z0, half, y1, z1, *rects[0])
         # Seen from the south: the west end is on the left.
-        mesh.add_quad([(-half + i, y1 + eps, z0 + i), (half - i, y1 + eps, z0 + i),
+        mesh.add_decal([(-half + i, y1 + eps, z0 + i), (half - i, y1 + eps, z0 + i),
                        (half - i, y1 + eps, z1 - i), (-half + i, y1 + eps, z1 - i)], uv)
     return mesh, tex
 
